@@ -220,7 +220,7 @@ function view() {
     rows
       .map(t => {
         // A short row; pressing it opens the trade's notebook page (js/18i-trade-page.js).
-        const p = pnl(t) ?? fl(t),
+        const p = tPL(t),
           o = t.x == null,
           now = o ? lp(t) : null;
         return `<tr data-tpo="${t.id}"${o ? ' class="jopen"' : ""}><td class="mut" data-nt>${esc(t.d)}</td><td><b data-nt>${esc(t.t)}</b>${o ? nwTag(t.t) : ""}</td><td>${t.dir}</td><td class="rc"><span class="jrs${t.th ? "" : " empty"}">${t.th ? esc(t.th.slice(0, 60)) + (t.th.length > 60 ? "…" : "") : "Add reason"}</span></td><td data-nt>${$f(t.e, 2)}</td><td data-nt>${t.sh}</td><td>${o ? `<span class="jst">open</span>${now == null ? "" : ` <small class="mut" data-nt>${$f(now, 2)}</small>`}` : `<span data-nt>${$f(t.x, 2)}</span>`}</td><td class="${p > 0 ? "pos" : p < 0 ? "neg" : ""}" data-nt>${$f(p, 2)}</td><td>${rCell(t)}</td><td class="jgo">${o ? `<button class="ib ibc" data-a="cl" data-id="${t.id}" aria-label="${esc(tr("Close trade") + " " + t.t)}" title="${esc(tr("Close trade"))}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16.5 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}<button type="button" class="jopn" data-tpo="${t.id}" aria-label="${esc(tr("Open the page of") + " " + t.t)}"><span>Open</span> <span aria-hidden="true">›</span></button></td></tr>`;
@@ -335,7 +335,7 @@ function view() {
       )
       .join("");
     // Day traders: the "Day trading" card first (js/18j).
-    h = dayDash() + nwCard() + fxDash() + h;
+    h = rtCard() + dayDash() + wrCard() + eqCard() + nwCard() + fxDash() + nsCard() + h;
     if (S.fx && S.fx.d.length) fxLoad();
   }
   if (tab === "mon") {

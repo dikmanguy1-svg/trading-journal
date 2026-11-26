@@ -104,7 +104,7 @@ function monHTML() {
             from = st || t.e,
             sg = t.dir === "Short" ? -1 : 1,
             ch = now ? ((now - from) / from) * 100 * sg : null,
-            d = now ? (now - from) * t.sh * sg : null;
+            d = now ? (now - from) * rem(t) * sg : null;
           return `<tr><td><b data-nt>${esc(t.t)}</b><small class="mbf">${mine ? "Opened this month" : st ? "From the 1st" : "Since entry"}</small></td><td data-nt>${$f(from, 2)} → ${now ? $f(now, 2) : ym === mbNow() ? "…" : "–"}</td><td class="${ch == null ? "mut" : ch >= 0 ? "pos" : "neg"}" data-nt>${ch == null ? "–" : (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%"}</td><td class="${d == null ? "mut" : d >= 0 ? "pos" : "neg"}" data-nt>${d == null ? "–" : mbMoney(d)}</td></tr>`;
         })
         .join("")

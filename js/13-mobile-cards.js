@@ -52,7 +52,7 @@ function jCards(rows) {
     `<div class="jcards">` +
     rows
       .map(t => {
-        const p = pnl(t) ?? fl(t),
+        const p = tPL(t),
           o = t.x == null,
           now = o ? lp(t) : null;
         return `<article class="jc${o ? " jopen" : ""}" aria-label="${esc(t.t)}"><div class="jch"><span class="mut" data-nt>${esc(t.d)}</span><b data-n="${t.id}" role="button" tabindex="0" data-nt>${esc(t.t)}</b>${o ? nwTag(t.t) : ""}<span class="jdir">${t.dir}</span><span class="jpl ${p > 0 ? "pos" : p < 0 ? "neg" : ""}" data-nt>${$f(p, 2)}</span></div>

@@ -1188,3 +1188,301 @@ button.lnk {
     grid-template-columns: 92px minmax(0, 1fr) auto;
   }
 }
+
+/* ---- Stop on every trade, partial sales (js/18n) ---- */
+.nsw {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fdeeec;
+  border: 1.5px solid #e09b93;
+  color: #3b1310;
+  font-size: 14px;
+}
+.nsw p {
+  margin: 0;
+}
+.nsw b {
+  color: #7a1712;
+}
+.nsb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.nsin {
+  margin-top: 10px;
+}
+input.nsbad {
+  border: 2px solid #b3261e !important;
+  background-color: #fdeeec !important;
+}
+.nstag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f3c9c4;
+  color: #7a1712;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nsc,
+.rtc,
+.eqc,
+.wrc {
+  margin-bottom: 16px;
+}
+.nsc h2,
+.rtc h2,
+.eqc h2 {
+  margin-top: 0;
+}
+.nsg,
+.wrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 6px 0 10px;
+}
+.nsg div,
+.wrs div {
+  display: flex;
+  flex-direction: column;
+}
+.nsg small,
+.wrs small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.nsg b,
+.wrs b {
+  font-size: 22px;
+}
+.nsg span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.psl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.psl li {
+  display: grid;
+  grid-template-columns: 96px 1fr auto 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f2620;
+}
+.psf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 8px 10px;
+  margin-top: 6px;
+}
+.psm {
+  margin: 4px 0 0;
+  color: #b3261e;
+  font-size: 13px;
+}
+.psm:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .psf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- My returns, account vs S&P 500, my week (js/18o) ---- */
+.rtg {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.rtb {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--in);
+  border: 1.5px solid var(--line);
+}
+.rtb.on {
+  background: #b8a4ff;
+  border-color: #b8a4ff;
+}
+.rtb small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.rtb b {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.rtb span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.rtb em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.rtb.on :is(.pos, .neg) {
+  color: #0f2620;
+}
+.rtbars {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  height: 110px;
+}
+.rtm {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--mut);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+button.rtm:hover i {
+  filter: brightness(1.1);
+  outline: 2px solid #b8a4ff;
+}
+.rtm i {
+  display: block;
+  border-radius: 6px 6px 2px 2px;
+  background: rgba(15, 38, 32, 0.08);
+}
+.rtm i.pos {
+  background: #2f9e64;
+}
+.rtm i.neg {
+  background: #d0503f;
+}
+.rtm.off {
+  cursor: default;
+  opacity: 0.5;
+}
+.rtm.off i {
+  height: 3px;
+}
+.rtm span {
+  text-align: center;
+}
+.eqc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.eql {
+  fill: none;
+  stroke: #5a3fc0;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.eqs {
+  fill: none;
+  stroke: #9aa7a2;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+.eqdd {
+  fill: #d0503f;
+  opacity: 0.1;
+}
+.eqk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.eqk i {
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  vertical-align: middle;
+  margin-inline-end: 6px;
+}
+.eqkl {
+  background: #5a3fc0;
+}
+.eqks {
+  background: #9aa7a2;
+}
+.wrc.now {
+  border: 2px solid #b8a4ff;
+}
+.wrh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wrh h2 {
+  margin: 0;
+}
+.wrmk {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.wrl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.wrl textarea {
+  font-family: var(--hw);
+  font-size: 16px;
+  line-height: 30px;
+  color: #5a3fc0;
+  border: 0;
+  border-bottom: 1.5px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 2px;
+  resize: vertical;
+}
+:root.hw-on .wrl textarea {
+  font-size: 21px;
+}
+.wrl textarea:focus {
+  outline: none;
+  border-bottom-color: #7c5ce6;
+}
+@media (max-width: 900px) {
+  .rtg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rtg .rtb:last-child {
+    grid-column: 1 / -1;
+  }
+}

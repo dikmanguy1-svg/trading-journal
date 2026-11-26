@@ -110,8 +110,14 @@ function save() {
 }
 // Input value to number (empty = null).
 const num = v => (v === "" || v == null ? null : Number(v));
-// Profit / loss of a closed trade in $ (null while open).
-const pnl = t => (t.x == null ? null : (t.x - t.e) * t.sh * (t.dir === "Short" ? -1 : 1));
+// Partial sales (26.11, js/18n): t.ps = [{ n: shares, p: price, d: date }], sold before the end.
+// Shares sold in parts, shares still held, and the $ result of the parts.
+const psN = t => (t.ps || []).reduce((a, x) => a + x.n, 0),
+  rem = t => Math.max(0, t.sh - psN(t)),
+  psP = t => (t.ps || []).reduce((a, x) => a + (x.p - t.e) * x.n, 0) * (t.dir === "Short" ? -1 : 1);
+// Profit / loss of a closed trade in $ (null while open): the parts + the rest at the exit price.
+const pnl = t =>
+  t.x == null ? null : psP(t) + (t.x - t.e) * rem(t) * (t.dir === "Short" ? -1 : 1);
 // Money at risk: distance to stop x shares.
 const risk = t => (t.s == null ? null : Math.abs(t.e - t.s) * t.sh);
 // Reward / risk ratio.
@@ -124,13 +130,13 @@ const aR = t => {
 };
 // R for the Trade journal rows: closed trades, and open trades at the live price.
 const aRL = t => {
-  const p = pnl(t) ?? fl(t),
+  const p = tPL(t),
     r = risk(t);
   return p == null || !r ? null : p / r;
 };
 // R cell text: "–" without a stop (no risk to measure), live R for open trades.
 const rCell = t => {
-  if (!risk(t)) return t.s == null ? '<span class="mut">No stop</span>' : "–";
+  if (!risk(t)) return t.s == null ? '<span class="nstag">No stop</span>' : "–";
   const R = aRL(t);
   return R == null
     ? "–"
@@ -159,10 +165,11 @@ function gate(arr, msgOk, msgNo, n) {
 const pulseOK = () => S.pulse.every(x => x === "Yes"),
   scrOK = () => S.scr.a.every(x => x === "Yes");
 // Account math: realized P&L, account size, invested, long-term, free cash.
-const realz = () => S.trades.reduce((a, t) => a + (t.x != null ? pnl(t) : 0), 0),
+// Realized: closed trades, and the parts already sold of open trades.
+const realz = () => S.trades.reduce((a, t) => a + (t.x != null ? pnl(t) : psP(t)), 0),
   acct = () => S.set.pf + realz(),
   cost = t => t.e * t.sh,
-  inv = () => S.trades.reduce((a, t) => a + (t.x == null ? cost(t) : 0), 0),
+  inv = () => S.trades.reduce((a, t) => a + (t.x == null ? t.e * rem(t) : 0), 0),
   ltInvC = () => (S.lt && Array.isArray(S.lt.h) && S.lt.h.length ? ltTot().inv : 0),
   cash = () => acct() - inv() - ltInvC();
 // The risk calculator (position size from account, risk and stop).
@@ -227,10 +234,17 @@ const mktOpen = () => {
     return false;
   }
 };
+// A trade's whole result for the screen: closed = P&L; open = parts sold + the rest at the live price.
+const tPL = t => {
+  if (t.x != null) return pnl(t);
+  const f = fl(t),
+    p = psP(t);
+  return f == null ? (p ? p : null) : f + p;
+};
 // Open P&L of an open trade at the live price.
 const fl = t => {
   const n = lp(t);
-  return t.x != null || n == null ? null : (n - t.e) * t.sh * (t.dir === "Short" ? -1 : 1);
+  return t.x != null || n == null ? null : (n - t.e) * rem(t) * (t.dir === "Short" ? -1 : 1);
 };
 // Small CSV parser (quotes supported).
 function csv(s) {
@@ -316,6 +330,15 @@ var CT = (() => {
   }
 })();
 // Check and repair loaded data. Every field is limited to a safe type and size.
+// { "2026-11-26": 10473.5 } kept for days: valid dates, numbers above 0, the newest 1500.
+const dmap = (o, max) =>
+  Object.fromEntries(
+    Object.entries(o && typeof o === "object" ? o : {})
+      .filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && +v > 0 && +v < max)
+      .sort()
+      .slice(-1500)
+      .map(([k, v]) => [k, +v])
+  );
 function clean(d) {
   d = d && typeof d === "object" ? d : {};
   const n = v => {
@@ -366,6 +389,22 @@ function clean(d) {
     bd: Array.isArray(d.bd) ? d.bd.map(x => t(x, 20)).slice(0, 30) : null,
     pulse: Array.from({ length: (q1 || PQ).length }, (_, i) => yn(d.pulse, i)),
     pd: /^\d{4}-\d{2}-\d{2}$/.test(String(d.pd || "")) ? d.pd : "",
+    // Account value and SPY by day, weekly notes (js/18o).
+    eq: dmap(d.eq, 1e12),
+    eqs: dmap(d.eqs, 1e7),
+    wr: Object.fromEntries(
+      Object.entries(d.wr && typeof d.wr === "object" ? d.wr : {})
+        .filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && v && typeof v === "object")
+        .slice(-200)
+        .map(([k, v]) => [
+          k,
+          Object.fromEntries(
+            ["w", "n", "r"]
+              .filter(x => typeof v[x] === "string" && v[x])
+              .map(x => [x, v[x].slice(0, 500)])
+          )
+        ])
+    ),
     // Deposits, withdrawals and currency (js/18k): home currency, sync, rows.
     ...(d.fx && typeof d.fx === "object"
       ? {
@@ -461,6 +500,11 @@ function clean(d) {
         tm: /^\d{2}:\d{2}$/.test(x?.tm) ? x.tm : "",
         xt: /^\d{2}:\d{2}$/.test(x?.xt) ? x.xt : "",
         mk: Array.isArray(x?.mk) ? x.mk.filter(v => /^[a-z]{1,10}$/.test(v)).slice(0, 10) : [],
+        // Partial sales (js/18n): shares, price, date. Never more shares than the trade has.
+        ps: (Array.isArray(x?.ps) ? x.ps : [])
+          .filter(v => +v?.n > 0 && +v?.p > 0 && /^\d{4}-\d{2}-\d{2}$/.test(v?.d))
+          .slice(0, 20)
+          .map(v => ({ n: +v.n, p: +v.p, d: v.d })),
         rb: Array.isArray(x?.rb) ? x.rb.filter(v => /^[\w-]{1,40}$/.test(v)).slice(0, 10) : []
       }))
       .filter(x => x.e != null && x.sh != null),
