@@ -11,8 +11,15 @@
 // Theme: "l" light, "d" dark or "i" Ink (unlocked at level 10; saved on this device).
 var TH = (() => {
   try {
-    const v = localStorage.getItem("tj_theme");
-    return v === "d" || v === "i" || v === "p" || v === "e" || v === "n" ? v : "l";
+    let v = localStorage.getItem("tj_theme");
+    // Espresso is the only Pro look. Everyone sees it once; after that the theme button decides.
+    if (!localStorage.getItem("tj_esp1")) {
+      localStorage.setItem("tj_esp1", "1");
+      v = "e";
+      localStorage.setItem("tj_theme", "e");
+    }
+    if (v === "p" || v === "n") v = "e";
+    return v === "d" || v === "i" || v === "e" ? v : "l";
   } catch (e) {
     return "l";
   }
@@ -34,14 +41,10 @@ function thApply() {
         : TH === "d"
           ? ink
             ? "Ink"
-            : "Pro"
+            : "Espresso"
           : TH === "i"
-            ? "Pro"
-            : TH === "p"
-              ? "Espresso"
-              : TH === "e"
-                ? "Midnight"
-                : "Light";
+            ? "Espresso"
+            : "Light";
   }
   try {
     localStorage.setItem("tj_theme", TH);

@@ -61,20 +61,7 @@ function xpPerks() {
 let xpU = null;
 // Next theme for the theme button: light, dark, then Ink when unlocked.
 function thNext() {
-  TH =
-    TH === "l"
-      ? "d"
-      : TH === "d"
-        ? inkOk()
-          ? "i"
-          : "p"
-        : TH === "i"
-          ? "p"
-          : TH === "p"
-            ? "e"
-            : TH === "e"
-              ? "n"
-              : "l";
+  TH = TH === "l" ? "d" : TH === "d" ? (inkOk() ? "i" : "e") : TH === "i" ? "e" : "l";
   thApply();
 }
 // Wick's cap, drawn on top of the coach character (viewBox 0 0 120 150).

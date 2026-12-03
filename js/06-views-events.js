@@ -80,6 +80,15 @@ function heroSet() {
 // The previous tab (for the slide direction).
 let aplTab = null;
 // Draw the open tab into #v. Renders every tab; called after every change.
+// Pro look: the page title is the name of the open tab (no storybook headline).
+function proHead() {
+  try {
+    const h = $("hh1"),
+      on = $("nav") && $("nav").querySelector(".on");
+    if (!h || !on || !document.documentElement.classList.contains("th-p")) return;
+    h.textContent = on.textContent.replace(/^\s*\d+\.\s*/, "");
+  } catch (e) {}
+}
 function view() {
   // The P&L box first, so new prices show on every tab even if drawing the tab below fails.
   try {
@@ -129,6 +138,7 @@ function view() {
       n.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
     }
   }
+  proHead();
   document.body.classList.toggle("lo", !!(FB && !U));
   if (FB && !U) {
     $("hs").innerHTML = "";

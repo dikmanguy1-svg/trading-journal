@@ -359,3 +359,60 @@
     flex: 1 1 260px;
   }
 }
+
+/* ---- Pro: no storybook headline. Short page title, the action button, the P&L box ---- */
+:root.th-p:not(.ay-c) body:not(.lo) :is(#hkk, #hsb, #hst, .hq, .hqil) {
+  display: none !important;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero {
+  margin: 4px 0 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero > div:first-child {
+  flex: 1 1 320px;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.12;
+  margin: 0 0 14px;
+  letter-spacing: -0.015em;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero h1 br {
+  display: none;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero h1 span + span::before {
+  content: " ";
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero #hs {
+  flex: 0 1 300px;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .cta {
+  border-radius: 14px;
+  padding: 11px 20px;
+  font-size: 15px;
+}
+
+/* ---- Pro: numbers like the mockup (big serif figures on quiet glass tiles) ---- */
+:root.th-p:not(.ay-c) .kp .k {
+  background: var(--p-surf);
+  border: 1px solid var(--p-line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+:root.th-p:not(.ay-c) .kp .k b {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.01em;
+}
+:root.th-p:not(.ay-c) .kp .k small {
+  color: var(--p-mu);
+  letter-spacing: 0.02em;
+}
+:root.th-p:not(.ay-c) h2 {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
