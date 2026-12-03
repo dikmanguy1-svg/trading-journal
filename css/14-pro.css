@@ -257,3 +257,105 @@
   background: var(--p-tx);
   color: var(--p-on);
 }
+
+/* ---- Pro layout (from the mockup): glass side menu with the logo on top, from 900px ---- */
+@media (min-width: 900px) {
+  :root.th-p:not(.ay-c) body:not(.lo) main {
+    max-width: 1360px;
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: start;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) main > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) main > .top {
+    display: contents;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .top > .brand {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: 4px 6px 10px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .top > .tr {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 14px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .bnm {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    letter-spacing: -0.5px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) main > #nav {
+    grid-column: 1;
+    grid-row: 2 / span 40;
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--p-line);
+    border-radius: 22px;
+    background: var(--p-surf);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.7);
+    overflow: visible;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #nav button,
+  :root.th-p:not(.ay-c) body:not(.lo) #nav button.gh {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: start;
+    border: 0;
+    border-radius: 14px;
+    padding: 9px 14px;
+    font-weight: 600;
+  }
+}
+
+/* Logo in the side menu: the name with Wick next to it, not on top of it */
+@media (min-width: 900px) {
+  :root.th-p:not(.ay-c) body:not(.lo) .top > .brand {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+    direction: ltr;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .brand .bmk {
+    position: static;
+    width: 22px;
+    height: 38px;
+    transform: rotate(-8deg);
+    color: var(--p-tx);
+    flex: none;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .brand .bhd {
+    display: none;
+  }
+}
+/* Middle screens: headline on top, the two cards below it */
+@media (min-width: 900px) and (max-width: 1279px) {
+  :root.th-p:not(.ay-c) body:not(.lo) .hero {
+    flex-wrap: wrap;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .hero > div:first-child {
+    flex: 1 1 100%;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .hero > :not(:first-child) {
+    flex: 1 1 260px;
+  }
+}
