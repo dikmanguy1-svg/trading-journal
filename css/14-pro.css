@@ -534,3 +534,67 @@
 .pdh > .pdk {
   align-self: start;
 }
+
+/* ---- Pro: the P&L box becomes a slim strip (like the mockup, no tall box) ---- */
+@media (min-width: 900px) {
+  :root.th-p:not(.ay-c) body:not(.lo) .hero #hs {
+    flex: 1 1 100%;
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 30px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--p-line);
+    border-radius: 18px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > small {
+    flex: none;
+    margin: 0;
+    color: var(--p-mu);
+    font-weight: 600;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > b {
+    flex: none;
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > em {
+    flex: none;
+    margin: 0 -14px 0 0;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > div {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 84px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > div span {
+    font-size: 12px;
+    color: var(--p-mu);
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > div b {
+    font-size: 16px;
+  }
+}
+@media (min-width: 900px) {
+  :root.th-p:not(.ay-c) body:not(.lo) .hero #hs {
+    gap: 8px 22px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs > div {
+    min-width: 70px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #hs .hspx {
+    display: none;
+  }
+}

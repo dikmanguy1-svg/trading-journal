@@ -46,9 +46,9 @@ function proDash() {
   const chart = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Account value after each closed trade" style="direction:ltr"><defs><linearGradient id="pdg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--p-ac)" stop-opacity=".42"/><stop offset="1" stop-color="var(--p-ac)" stop-opacity="0"/></linearGradient><filter id="pdf" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>${pts.length > 1 ? `<path d="${line} L${lx} ${H} L${pad} ${H} Z" fill="url(#pdg)"/>` : ""}<path d="${line}" fill="none" stroke="var(--p-ac)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".55" filter="url(#pdf)" vector-effect="non-scaling-stroke"/><path d="${line}" fill="none" stroke="var(--p-ac2)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
   const chip = (t, cls) => `<span class="pdc ${cls || ""}">${t}</span>`,
     chips =
-      chip(`${mp >= 0 ? "+" : ""}${mpc.toFixed(1)}% ${tr("this month")}`, mp > 0 ? "up" : mp < 0 ? "dn" : "") +
+      chip(`<bdi>${mp >= 0 ? "+" : ""}${mpc.toFixed(1)}%</bdi> ${tr("this month")}`, mp > 0 ? "up" : mp < 0 ? "dn" : "") +
       chip(`${cl.length} ${tr("closed trades")}`, "") +
-      (avR == null ? "" : chip(`R ${avR >= 0 ? "+" : ""}${avR.toFixed(2)}`, avR > 0 ? "up" : "dn"));
+      (avR == null ? "" : chip(`<bdi>R ${avR >= 0 ? "+" : ""}${avR.toFixed(2)}</bdi>`, avR > 0 ? "up" : "dn"));
   const msg =
     stopPc == null
       ? tr("No trades yet. Log your first one and I will track your discipline here.")
