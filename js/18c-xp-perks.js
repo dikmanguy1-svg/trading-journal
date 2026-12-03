@@ -61,6 +61,7 @@ function xpPerks() {
 let xpU = null;
 // Next theme for the theme button: light, dark, then Ink when unlocked.
 function thNext() {
+  return; // one look only, for now
   TH = TH === "l" ? "d" : TH === "d" ? (inkOk() ? "i" : "e") : TH === "i" ? "e" : "l";
   thApply();
 }

@@ -804,3 +804,8 @@
   font-family: inherit;
   font-size: 14px;
 }
+
+/* One look for now: the theme button is hidden */
+#th {
+  display: none !important;
+}
