@@ -211,15 +211,19 @@ const wp = w => (S.px && S.px[w.t] != null ? S.px[w.t] : num(w.p));
 // SMA150 for a watchlist row (feature off).
 const sm = w => (S.sma && S.sma[w.t] != null ? S.sma[w.t] : num(w.m));
 // Is the US market open now (New York time).
+// The New York clock formatter is made once and reused (03.12).
+let mktNY;
 const mktOpen = () => {
   try {
-    const f = new Intl.DateTimeFormat("en-US", {
+    if (!mktNY)
+      mktNY = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/New_York",
         weekday: "short",
         hour: "numeric",
         minute: "numeric",
         hour12: false
-      }).formatToParts(new Date()),
+      });
+    const f = mktNY.formatToParts(new Date()),
       g = k => (f.find(p => p.type === k) || {}).value,
       x = (+g("hour") % 24) * 60 + +g("minute");
     return !["Sat", "Sun"].includes(g("weekday")) && x >= 570 && x < 960;

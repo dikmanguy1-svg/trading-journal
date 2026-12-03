@@ -53,13 +53,19 @@ const fxNow = () => {
   return n ? n[0] : null;
 };
 // Money in the home currency.
+// The formatter is made once per language and currency and reused (03.12).
+const fxNF = {};
 function fxMoney(v, c) {
   try {
-    return new Intl.NumberFormat(LANG === "he" ? "he-IL" : "en-US", {
-      style: "currency",
-      currency: c || fxD().cur,
-      maximumFractionDigits: 0
-    }).format(v);
+    const l = LANG === "he" ? "he-IL" : "en-US",
+      cu = c || fxD().cur;
+    if (!fxNF[l + cu])
+      fxNF[l + cu] = new Intl.NumberFormat(l, {
+        style: "currency",
+        currency: cu,
+        maximumFractionDigits: 0
+      });
+    return fxNF[l + cu].format(v);
   } catch (e) {
     return Math.round(v).toLocaleString() + " " + (c || fxD().cur);
   }

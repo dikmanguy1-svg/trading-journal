@@ -32,11 +32,13 @@ const tk = v =>
     .replace(/[^\p{L}\p{N}.\-^:]/gu, "")
     .slice(0, 10);
 // Format a number as money: $1,234.50 ("–" when empty).
+// The number formatter is made once per number of decimals and reused (faster, same result; 03.12).
+const $fN = {};
+const $fF = d =>
+  $fN[d] ||
+  ($fN[d] = new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }));
 const $f = (n, d = 0) =>
-  n == null || isNaN(n)
-    ? "–"
-    : (n < 0 ? "-$" : "$") +
-      Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  n == null || isNaN(n) ? "–" : (n < 0 ? "-$" : "$") + $fF(d).format(Math.abs(n));
 // Default Daily pulse questions (swing / day traders).
 const PQ = [
   "Am I mentally clear, not acting out of anger, fear, financial pressure or greed (FOMO)?",

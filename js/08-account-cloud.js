@@ -48,6 +48,7 @@ const FB = {
   appId: "1:140544760726:web:f63699ccf2bbc2030b5bb7"
 };
 // Firebase library version.
+// When changing the version, change the three modulepreload lines in index.html too.
 const FBV = "10.14.1";
 // Account state: U = logged-in user.
 var LOCAL = null,
