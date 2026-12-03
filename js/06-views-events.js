@@ -90,6 +90,11 @@ function proHead() {
       return;
     }
     h.textContent = on.textContent.replace(/^\s*\d+\.\s*/, "");
+    // Menu without the numbers (like the mockup).
+    document.querySelectorAll("#nav button").forEach(b => {
+      const n = b.firstChild;
+      if (n && n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^\s*\d+\.\s*/, "");
+    });
   } catch (e) {}
   try {
     document.documentElement.dataset.tab = tab;

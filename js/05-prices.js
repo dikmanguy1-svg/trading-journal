@@ -226,7 +226,12 @@ async function getPx() {
     jr = tab === "jr",
     fst = new Set(jr ? opn : lts),
     need = [
-      ...new Set([...(jr ? [...opn, ...lts] : [...lts, ...opn]), ...S.wl.map(w => w.t)])
+      ...new Set([
+        ...(jr ? [...opn, ...lts] : [...lts, ...opn]),
+        ...S.wl.map(w => w.t),
+        // The Pro price strip also shows the indices and the big stocks (js/18n-pro-dash.js).
+        ...(document.documentElement.classList.contains("th-p") && typeof PRO_MKT !== "undefined" ? PRO_MKT : [])
+      ])
     ].filter(Boolean);
   S.px = S.px || {};
   S.pxT = S.pxT || {};

@@ -948,3 +948,57 @@
   border-color: var(--p-dn);
   color: #1d0608;
 }
+
+/* ---- Pro: same arrangement as the mockup (menu on the left, cards left to right) ---- */
+@media (min-width: 900px) {
+  :root.th-p:not(.ay-c) body:not(.lo) main {
+    grid-template-columns: minmax(0, 1fr) 236px;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) main > * {
+    grid-column: 1;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) main > #pdtk {
+    grid-column: 1 / -1;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .top > .brand {
+    grid-column: 2;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) .top > .tr {
+    grid-column: 1;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) main > #nav {
+    grid-column: 2;
+  }
+}
+.pdh,
+.pd3,
+.pdh2 {
+  direction: ltr;
+}
+.pdh > *,
+.pd3 > *,
+.pdh2 > * {
+  direction: rtl;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero {
+  display: none;
+}
+.pdbl {
+  display: block;
+  margin: 16px 0 8px;
+}
+.pdbars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 90px;
+  direction: ltr;
+}
+.pdbars i {
+  flex: 1;
+  border-radius: 6px 6px 3px 3px;
+  background: color-mix(in srgb, var(--p-up) 38%, transparent);
+}
+.pdbars i.no {
+  background: var(--p-dn);
+}

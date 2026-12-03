@@ -10,6 +10,10 @@
  *
  * All js/*.js files share one global scope and run in the order index.html lists them.
  */
+// Indices first, then big stocks: shown in the price strip after your own stocks.
+const PRO_IDX = ["SPY", "QQQ"],
+  PRO_BIG = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA"],
+  PRO_MKT = [...PRO_IDX, ...PRO_BIG];
 function proDash() {
   if (!document.documentElement.classList.contains("th-p")) return "";
   const cl = S.trades.filter(t => t.x != null).sort((a, b) => (a.d < b.d ? -1 : 1)),
@@ -46,6 +50,10 @@ function proDash() {
     stopPc == null
       ? tr("No trades yet.")
       : `${tr("A stop on")} ${stopPc}% ${tr("of your trades.")}`;
+  const last12 = cl.slice(-12),
+    bars = last12.length
+      ? `<small class="mut pdbl">${tr("Stop set on the last")} ${last12.length} ${tr("closed trades")}</small><div class="pdbars">${last12.map(t => `<i class="${t.s == null ? "no" : ""}" style="height:${t.s == null ? 28 : 100}%"></i>`).join("")}</div>`
+      : "";
   const wick = `<svg class="pdw" viewBox="0 0 64 100" aria-hidden="true" focusable="false"><path d="M32 4v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="16" width="48" height="66" rx="20" fill="var(--p-ac)"/><circle cx="23" cy="44" r="4" fill="var(--p-acx)"/><circle cx="41" cy="44" r="4" fill="var(--p-acx)"/><path d="M22 58q10 9 20 0" stroke="var(--p-acx)" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 82v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/></svg>`;
   // Row 2: three figures, the last 14 days, open positions.
   const W2 = cl.filter(t => pnl(t) > 0).length,
@@ -96,7 +104,7 @@ function proDash() {
           .join("")
       : `<p class="mut">${tr("No open trades.")}</p>`;
   const row2 = `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><div class="pdt2"><h2>${tr("Last 14 days")}</h2></div><div class="pcal">${cal}</div></div><div class="card"><h2>${tr("Open trades")}</h2>${ops}</div></div>`;
-  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div></div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div></div></div>${row2}`;
+  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div></div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div>${bars}</div></div>${row2}`;
 }
 
 // The price strip at the top of every page in the Pro look (your open trades and watchlist).
@@ -108,9 +116,8 @@ function proTicker() {
     if (el) el.remove();
     return;
   }
-  const syms = [...new Set([...S.trades.filter(t => t.x == null).map(t => t.t), ...S.wl.map(w => w.t)])]
-      .filter(t => S.px && +S.px[t] > 0)
-      .slice(0, 14),
+  const own = [...new Set([...S.trades.filter(t => t.x == null).map(t => t.t), ...S.wl.map(w => w.t)])],
+    syms = [...new Set([...PRO_IDX, ...own, ...PRO_BIG])].filter(t => S.px && +S.px[t] > 0).slice(0, 16),
     base = syms.length ? Array.from({ length: Math.max(1, Math.ceil(12 / syms.length)) }, () => syms).flat() : [],
     html = syms.length
       ? `<div>${[...base, ...base].map(t => {

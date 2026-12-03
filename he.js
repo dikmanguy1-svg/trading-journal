@@ -95,6 +95,7 @@ window.HE_EXT = {
   "Dark": "כהה",
   "Pro": "מקצועי",
   "Espresso": "אספרסו",
+  "Stop set on the last": "סטופ מוגדר, בעסקאות האחרונות:",
   "Profit / loss this month": "רווח/הפסד החודש",
   "from": "מתוך",
   "Max drawdown": "משיכה מקסימלית",
