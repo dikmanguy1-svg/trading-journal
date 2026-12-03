@@ -908,3 +908,43 @@
 .pdp:last-child {
   border-bottom: 0;
 }
+:root.th-p:not(.ay-c) body:not(.lo) #v .card > small.mut {
+  display: none;
+}
+:root.th-p:not(.ay-c) body:not(.lo) #v .pds > small.mut {
+  display: block;
+}
+
+/* Yes / No pills */
+:root.th-p .ynh {
+  display: none !important;
+}
+.ynp {
+  display: inline-flex;
+  gap: 8px;
+  flex: none;
+}
+.ynp .yn {
+  min-width: 52px;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--p-line);
+  background: var(--p-surf2);
+  color: var(--p-tx);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ynp .yn:hover {
+  border-color: var(--p-ac);
+}
+.ynp .yn.on.y {
+  background: var(--p-up);
+  border-color: var(--p-up);
+  color: #06150e;
+}
+.ynp .yn.on.n {
+  background: var(--p-dn);
+  border-color: var(--p-dn);
+  color: #1d0608;
+}

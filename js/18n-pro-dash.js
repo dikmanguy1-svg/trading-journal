@@ -131,3 +131,47 @@ function proTicker() {
   }
   el.hidden = !html;
 }
+
+// Pro look: Yes / No questions are two pill buttons (like the mockup) instead of a drop-down.
+// The <select> stays in the page, hidden, and gets the same "change" event, so nothing else changes.
+function proYN() {
+  if (!document.documentElement.classList.contains("th-p")) return;
+  document.querySelectorAll("#v select:not([data-yn])").forEach(s => {
+    const o = [...s.options].map(x => x.value).join("|");
+    if (o !== "|Yes|No") return;
+    s.dataset.yn = "1";
+    s.classList.add("ynh");
+    const g = document.createElement("span");
+    g.className = "ynp";
+    g.setAttribute("role", "group");
+    g.setAttribute("aria-label", s.getAttribute("aria-label") || "");
+    [["No", s.options[2].textContent], ["Yes", s.options[1].textContent]].forEach(([v, l]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = l;
+      b.dataset.v = v;
+      b.className = "yn" + (s.value === v ? " on " + (v === "Yes" ? "y" : "n") : "");
+      b.setAttribute("aria-pressed", s.value === v ? "true" : "false");
+      b.addEventListener("click", () => {
+        s.value = s.value === v ? "" : v;
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      g.appendChild(b);
+    });
+    s.after(g);
+  });
+}
+{
+  let yt = null;
+  const mo = new MutationObserver(() => {
+    clearTimeout(yt);
+    yt = setTimeout(proYN, 30);
+  });
+  const go = () => {
+    const v = document.getElementById("v");
+    if (v) mo.observe(v, { childList: true, subtree: true });
+    proYN();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
+  else go();
+}
