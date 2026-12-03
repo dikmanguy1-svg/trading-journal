@@ -809,3 +809,102 @@
 #th {
   display: none !important;
 }
+
+/* ---- Pro: no explanatory sentences. Titles, figures and controls only ---- */
+:root.th-p:not(.ay-c) body:not(.lo) main :is(.card, details) > p.mut:not(.keep),
+:root.th-p:not(.ay-c) body:not(.lo) main :is(.card, details) > .mut:is(p):not(.keep),
+:root.th-p:not(.ay-c) body:not(.lo) main #v > p.mut:not(.keep),
+:root.th-p:not(.ay-c) body:not(.lo) main :is(.hk, .jpg, .qhint, .hint) {
+  display: none;
+}
+/* the dashboard row 2 and the mockup-style pieces (js/18n-pro-dash.js) */
+.pd3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 14px;
+}
+@media (max-width: 640px) {
+  .pd3 {
+    grid-template-columns: 1fr;
+  }
+}
+.pds .pdv {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.1;
+  margin: 6px 0 4px;
+  direction: ltr;
+  text-align: end;
+}
+.pdv.up {
+  color: var(--p-up);
+}
+.pdv.dn {
+  color: var(--p-dn);
+}
+.pdh2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 0 0 14px;
+}
+@media (max-width: 899px) {
+  .pdh2 {
+    grid-template-columns: 1fr;
+  }
+}
+.pdt2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.pdt2 h2,
+.pdh2 h2 {
+  margin: 0 0 12px;
+}
+.pdt2 h2 {
+  margin: 0;
+}
+.pcal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  direction: ltr;
+}
+.pcal div {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--p-surf2);
+  font: 600 11px Georgia, serif;
+  display: grid;
+  place-items: center;
+  color: var(--p-mu);
+}
+.pcal .g1 {
+  background: color-mix(in srgb, var(--p-up) 20%, transparent);
+  color: var(--p-up);
+}
+.pcal .g2 {
+  background: var(--p-up);
+  color: #06150e;
+}
+.pcal .r1 {
+  background: color-mix(in srgb, var(--p-dn) 20%, transparent);
+  color: var(--p-dn);
+}
+.pcal .r2 {
+  background: var(--p-dn);
+  color: #1d0608;
+}
+.pdp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--p-line);
+}
+.pdp:last-child {
+  border-bottom: 0;
+}

@@ -44,10 +44,59 @@ function proDash() {
       (avR == null ? "" : chip(`<bdi>R ${avR >= 0 ? "+" : ""}${avR.toFixed(2)}</bdi>`, avR > 0 ? "up" : "dn"));
   const msg =
     stopPc == null
-      ? tr("No trades yet. Log your first one and I will track your discipline here.")
-      : `${tr("A stop on")} ${stopPc}% ${tr("of your trades.")} ${stopPc === 100 ? tr("Keep it that way.") : tr("Set one on every trade before you enter.")}`;
+      ? tr("No trades yet.")
+      : `${tr("A stop on")} ${stopPc}% ${tr("of your trades.")}`;
   const wick = `<svg class="pdw" viewBox="0 0 64 100" aria-hidden="true" focusable="false"><path d="M32 4v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="16" width="48" height="66" rx="20" fill="var(--p-ac)"/><circle cx="23" cy="44" r="4" fill="var(--p-acx)"/><circle cx="41" cy="44" r="4" fill="var(--p-acx)"/><path d="M22 58q10 9 20 0" stroke="var(--p-acx)" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 82v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/></svg>`;
-  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div>${cl.length ? "" : `<p class="mut pdnote">${tr("The line fills in after your first closed trade.")}</p>`}</div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div></div></div>`;
+  // Row 2: three figures, the last 14 days, open positions.
+  const W2 = cl.filter(t => pnl(t) > 0).length,
+    wr = cl.length ? Math.round((W2 / cl.length) * 100) : null;
+  let pk = pts[0],
+    dd = 0;
+  pts.forEach(v => {
+    pk = Math.max(pk, v);
+    dd = Math.min(dd, pk ? ((v - pk) / pk) * 100 : 0);
+  });
+  const mcl = cl.filter(t => t.d.slice(0, 7) === mo),
+    tile = (l, v, sub, cls) =>
+      `<div class="card pds"><small class="pdl">${l}</small><div class="pdv ${cls || ""}" data-nt><bdi>${v}</bdi></div><small class="mut">${sub}</small></div>`,
+    tiles =
+      tile(tr("Profit / loss this month"), (mp >= 0 ? "+" : "-") + $f(Math.abs(mp)), `${tr("from")} ${mcl.length} ${tr("closed trades")}`, mp > 0 ? "up" : mp < 0 ? "dn" : "") +
+      tile(tr("Win rate"), wr == null ? "–" : wr + "%", wr == null ? "" : `${W2} ${tr("of")} ${cl.length}`, "") +
+      tile(tr("Max drawdown"), dd ? dd.toFixed(1) + "%" : "0%", tr("from the peak"), dd < -0.05 ? "dn" : "");
+  const byDay = {};
+  cl.forEach(t => {
+    const k = t.xd || t.d;
+    byDay[k] = (byDay[k] || 0) + pnl(t);
+  });
+  const dk = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`,
+    days = Array.from({ length: 14 }, (_, i) => {
+      const x = new Date();
+      x.setDate(x.getDate() - (13 - i));
+      return x;
+    }),
+    big = Math.max(1, ...days.map(x => Math.abs(byDay[dk(x)] || 0))),
+    cal = days
+      .map(x => {
+        const v = byDay[dk(x)],
+          c = v == null ? "" : (v > 0 ? "g" : "r") + (Math.abs(v) > big * 0.5 ? "2" : "1");
+        return `<div class="${c}"${v == null ? "" : ` title="${esc(dk(x))}: ${v > 0 ? "+" : "-"}${$f(Math.abs(v))}"`}>${x.getDate()}</div>`;
+      })
+      .join(""),
+    opn = S.trades.filter(t => t.x == null).slice(0, 6),
+    ops = opn.length
+      ? opn
+          .map(t => {
+            const L = typeof lp === "function" ? lp(t) : null,
+              chipT = t.s == null ? tr("No stop") : L == null ? tr("Stop set") : (() => {
+                const r = risk(t) ? ((L - t.e) * (t.dir === "Short" ? -1 : 1)) / (Math.abs(t.e - t.s)) : null;
+                return r == null ? tr("Stop set") : `R ${r >= 0 ? "+" : ""}${r.toFixed(1)}`;
+              })();
+            return `<div class="pdp"><b data-nt>${esc(t.t)}</b><span class="pdc ${t.s == null ? "dn" : ""}"><bdi>${chipT}</bdi></span></div>`;
+          })
+          .join("")
+      : `<p class="mut">${tr("No open trades.")}</p>`;
+  const row2 = `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><div class="pdt2"><h2>${tr("Last 14 days")}</h2></div><div class="pcal">${cal}</div></div><div class="card"><h2>${tr("Open trades")}</h2>${ops}</div></div>`;
+  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div></div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div></div></div>${row2}`;
 }
 
 // The price strip at the top of every page in the Pro look (your open trades and watchlist).
