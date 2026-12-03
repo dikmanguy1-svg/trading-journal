@@ -12,7 +12,7 @@
 var TH = (() => {
   try {
     const v = localStorage.getItem("tj_theme");
-    return v === "d" || v === "i" ? v : "l";
+    return v === "d" || v === "i" || v === "p" || v === "e" || v === "n" ? v : "l";
   } catch (e) {
     return "l";
   }
@@ -21,10 +21,28 @@ var TH = (() => {
 function thApply() {
   document.documentElement.classList.toggle("th-l", TH === "l");
   document.documentElement.classList.toggle("th-i", TH === "i");
+  // Pro themes (css/14-pro.css): p = forest, e = espresso, n = midnight.
+  document.documentElement.classList.toggle("th-p", TH === "p" || TH === "e" || TH === "n");
+  document.documentElement.classList.toggle("pe", TH === "e");
+  document.documentElement.classList.toggle("pn", TH === "n");
   const b = $("th");
-  if (b)
+  if (b) {
+    const ink = typeof inkOk === "function" && inkOk();
     b.textContent =
-      TH === "l" ? "Dark" : TH === "d" && typeof inkOk === "function" && inkOk() ? "Ink" : "Light";
+      TH === "l"
+        ? "Dark"
+        : TH === "d"
+          ? ink
+            ? "Ink"
+            : "Pro"
+          : TH === "i"
+            ? "Pro"
+            : TH === "p"
+              ? "Espresso"
+              : TH === "e"
+                ? "Midnight"
+                : "Light";
+  }
   try {
     localStorage.setItem("tj_theme", TH);
   } catch (e) {}

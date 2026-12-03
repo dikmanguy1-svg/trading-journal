@@ -1,0 +1,259 @@
+/*
+ * 14-pro.css — part of the TradeInk styles.
+ *
+ * "Pro" themes (4.12): a calmer, more professional look next to the paper-and-ink design.
+ * Three palettes, picked with the theme button: Pro (forest), Espresso, Midnight.
+ * Classes on <html>: th-p (all three), pe (espresso), pn (midnight). Set in js/09 thApply.
+ * Nothing here applies unless one of those classes is on. Turn off: remove this file's <link>.
+ *
+ * The css/*.css files are loaded in order by index.html. Order matters: later rules win.
+ */
+
+/* ---- Palettes ---- */
+:root.th-p {
+  --p-tx: #eef3ea;
+  --p-rgb: 238, 243, 234;
+  --p-mu: #97b0a4;
+  --p-line: rgba(238, 243, 234, 0.13);
+  --p-surf: rgba(255, 255, 255, 0.055);
+  --p-surf2: rgba(255, 255, 255, 0.085);
+  --p-ac: #b8a4ff;
+  --p-ac2: #d6caff;
+  --p-acs: rgba(184, 164, 255, 0.17);
+  --p-up: #4ade80;
+  --p-dn: #ff6b6b;
+  --p-g1: #081a15;
+  --p-g2: #0d2820;
+  --p-gl1: rgba(184, 164, 255, 0.22);
+  --p-gl2: rgba(74, 222, 128, 0.09);
+  --p-on: #0d2820;
+  --p-acx: #160e33;
+  --p-nav: #0b211b;
+}
+:root.th-p.pe {
+  --p-tx: #f6ecde;
+  --p-rgb: 246, 236, 222;
+  --p-mu: #b9a38a;
+  --p-line: rgba(245, 235, 221, 0.14);
+  --p-surf: rgba(255, 236, 210, 0.055);
+  --p-surf2: rgba(255, 236, 210, 0.09);
+  --p-ac: #e3a857;
+  --p-ac2: #f3d197;
+  --p-acs: rgba(227, 168, 87, 0.17);
+  --p-up: #9ad7a8;
+  --p-dn: #f2806e;
+  --p-g1: #140e0a;
+  --p-g2: #271a10;
+  --p-gl1: rgba(227, 168, 87, 0.22);
+  --p-gl2: rgba(176, 104, 52, 0.12);
+  --p-on: #271a10;
+  --p-acx: #1d1206;
+  --p-nav: #1c130c;
+}
+:root.th-p.pn {
+  --p-tx: #eaf0ff;
+  --p-rgb: 234, 240, 255;
+  --p-mu: #97a6cc;
+  --p-line: rgba(220, 230, 255, 0.14);
+  --p-surf: rgba(200, 215, 255, 0.055);
+  --p-surf2: rgba(200, 215, 255, 0.09);
+  --p-ac: #8fb4ff;
+  --p-ac2: #c4d7ff;
+  --p-acs: rgba(143, 180, 255, 0.17);
+  --p-up: #5fe3b0;
+  --p-dn: #ff7b8b;
+  --p-g1: #0a1020;
+  --p-g2: #16204a;
+  --p-gl1: rgba(143, 180, 255, 0.24);
+  --p-gl2: rgba(110, 90, 255, 0.1);
+  --p-on: #0f1838;
+  --p-acx: #091433;
+  --p-nav: #0c1530;
+}
+
+/* ---- Base variables the rest of the app reads ---- */
+:root.th-p {
+  --navbg: var(--p-nav);
+  --ink: var(--p-tx);
+  --rgb: var(--p-rgb);
+  --mut: var(--p-mu);
+  --line: var(--p-line);
+  --pen: var(--p-ac);
+  --ac: var(--p-ac);
+  --g: var(--p-up);
+  --r: var(--p-dn);
+  --gb: color-mix(in srgb, var(--p-up) 15%, transparent);
+  --rb: color-mix(in srgb, var(--p-dn) 15%, transparent);
+  --card: var(--p-surf);
+  --in: var(--p-surf2);
+  --paper: var(--p-g1);
+  --note: var(--p-ac);
+  --hl: var(--p-ac2);
+  --on: var(--p-acx);
+  --ph: var(--p-mu);
+  --bg:
+    radial-gradient(760px 520px at 90% -6%, var(--p-gl1), transparent 70%),
+    radial-gradient(640px 520px at -5% 30%, var(--p-gl2), transparent 70%),
+    linear-gradient(180deg, var(--p-g1) 0%, var(--p-g2) 100%);
+  --candle: 0.2;
+  color-scheme: dark;
+}
+
+/* ---- Cards: glass instead of cream paper ---- */
+:root.th-p:not(.ay-c) :is(.card, .nd-w, #hs, .ls-steps > .ls-ch, .plc, .jc) {
+  --ink: var(--p-tx);
+  --rgb: var(--p-rgb);
+  --mut: var(--p-mu);
+  --line: var(--p-line);
+  --card: var(--p-surf);
+  --in: var(--p-surf2);
+  --g: var(--p-up);
+  --r: var(--p-dn);
+  --hl: var(--p-ac2);
+  --pen: var(--p-ac);
+  --ph: var(--p-mu);
+  color-scheme: dark;
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) .card {
+  background: var(--p-surf);
+  border: 1px solid var(--p-line);
+  border-radius: 22px;
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+:root.th-p:not(.ay-c) #hs {
+  background: var(--p-surf);
+  border: 1px solid var(--p-line);
+  border-top: 3px solid var(--p-ac);
+}
+:root.th-p:not(.ay-c) .card .card {
+  background: var(--p-surf2);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+:root.th-p:not(.ay-c) .bnm {
+  background: var(--p-surf2);
+  color: var(--p-tx);
+  border: 1px solid var(--p-line);
+}
+:root.th-p:not(.ay-c) .bnm b {
+  color: var(--p-ac);
+}
+:root.th-p:not(.ay-c) .bhd {
+  background: var(--p-ac);
+  box-shadow: 0 0 0 1px var(--p-g1);
+}
+
+/* ---- Menu: the tab you are on is a light pill ---- */
+:root.th-p:not(.ay-c) #nav button.on {
+  background: var(--p-tx);
+  color: var(--p-on);
+  border-color: var(--p-tx);
+}
+
+/* ---- Notebook leftovers: no ruled lines, no bookmark colors ---- */
+:root.th-p:not(.ay-c) .ql {
+  background-image: none;
+}
+:root.th-p:not(.ay-c) :is(.jwrap, .rdash) {
+  border-top: 3px solid var(--p-ac);
+}
+:root.th-p:not(.ay-c) .jt tbody tr.jopen {
+  background: var(--p-acs);
+}
+:root.th-p:not(.ay-c) :is(.jt, .wlt) tbody tr:hover td {
+  background: var(--p-surf2);
+}
+
+/* ---- Buttons and drop-downs follow the palette ---- */
+:root.th-p:not(.ay-c) :is(button.gh, label.bl):not(nav *):not(.on):not([aria-pressed="true"]) {
+  background: var(--p-acs);
+  border: 1px solid var(--p-line);
+  box-shadow: none;
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) :is(button.gh, label.bl):not(nav *):not(.on):not([aria-pressed="true"]):hover {
+  background: var(--p-ac);
+  border-color: var(--p-ac);
+  color: var(--p-acx);
+}
+:root.th-p:not(.ay-c) select:not([multiple]) {
+  border: 1px solid var(--p-line);
+  background-color: var(--p-surf2);
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) select:not([multiple]):hover {
+  border-color: var(--p-ac);
+  box-shadow: 0 0 0 3px var(--p-acs);
+}
+:root.th-p:not(.ay-c) :is(input, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background: var(--p-surf2);
+  border-color: var(--p-line);
+  color: var(--p-tx);
+}
+
+/* ---- Computer: side menu ---- */
+@media (min-width: 1100px) {
+  :root.th-p:not(.ay-c) body:not(.lo) #nav button,
+  :root.th-p:not(.ay-c) body:not(.lo) #nav button.gh {
+    background: transparent;
+    color: var(--p-mu);
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #nav button:hover {
+    background: var(--p-surf2);
+    color: var(--p-tx);
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) #nav button.on {
+    background: var(--p-tx);
+    color: var(--p-on);
+  }
+}
+
+/* ---- Phone: the content sheet becomes glass, cards stay quiet sections ---- */
+@media (max-width: 640px) {
+  :root.th-p:not(.ay-c) .jc {
+    background: var(--p-surf);
+    border-color: var(--p-line);
+    box-shadow: none;
+  }
+  :root.th-p:not(.ay-c) body:not(.lo) :is(#v:not(:has(.jcards)), #v:not(:has(.jcards)) ~ *) {
+    --ink: var(--p-tx);
+    --rgb: var(--p-rgb);
+    --mut: var(--p-mu);
+    --line: var(--p-line);
+    --card: var(--p-surf);
+    --in: var(--p-surf2);
+    --g: var(--p-up);
+    --r: var(--p-dn);
+    --hl: var(--p-ac2);
+    --pen: var(--p-ac);
+    --ph: var(--p-mu);
+    color-scheme: dark;
+    color: var(--p-tx);
+    background: var(--p-g2);
+  }
+}
+
+/* ---- Landing page: glass step cards and plan cards ---- */
+:root.th-p:not(.ay-c) .ls-steps > .ls-ch {
+  background: var(--p-surf);
+  border: 1px solid var(--p-line);
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.7);
+}
+:root.th-p:not(.ay-c) .ls-steps .ls-k {
+  color: var(--p-ac2);
+}
+:root.th-p:not(.ay-c) .plc {
+  background: var(--p-surf);
+  border: 1px solid var(--p-line);
+  box-shadow: 0 14px 34px -24px rgba(0, 0, 0, 0.7);
+}
+:root.th-p:not(.ay-c) .plc.rec {
+  border: 2px solid var(--p-ac);
+}
+:root.th-p:not(.ay-c) .plsw button.on {
+  background: var(--p-tx);
+  color: var(--p-on);
+}
