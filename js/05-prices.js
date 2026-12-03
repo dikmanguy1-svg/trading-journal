@@ -181,6 +181,8 @@ function pxCacheLoad() {
         S.px[t] = +c.p[t];
         if (!S.pxT[t]) S.pxT[t] = +(c.t || {})[t] || 0;
       }
+    S.pxD = S.pxD || {};
+    for (const t in c.d || {}) if (S.pxD[t] == null && typeof c.d[t] === "number") S.pxD[t] = c.d[t];
   } catch (e) {}
 }
 // Last known prices of the user's own tickers (open trades, long-term, watchlist), saved with the journal.
@@ -204,7 +206,7 @@ function pxFromCloud(o) {
 }
 function pxCacheSave() {
   try {
-    localStorage.setItem("tj_px", JSON.stringify({ p: S.px || {}, t: S.pxT || {} }));
+    localStorage.setItem("tj_px", JSON.stringify({ p: S.px || {}, t: S.pxT || {}, d: S.pxD || {} }));
   } catch (e) {}
 }
 async function getPx() {
@@ -368,6 +370,9 @@ async function pxLoop(todo, key, open, el, fst) {
       if (d && d.c > 0) {
         S.px[t] = d.c;
         S.pxT[t] = Date.now();
+        // Daily change in percent, for the price strip in the Pro look (js/18n-pro-dash.js).
+        S.pxD = S.pxD || {};
+        if (typeof d.dp === "number") S.pxD[t] = d.dp;
         ok++;
         rt = 0;
       } else {

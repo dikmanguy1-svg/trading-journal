@@ -22,13 +22,6 @@ function proDash() {
     avR = Rs.length ? Rs.reduce((a, b) => a + b, 0) / Rs.length : null,
     withStop = S.trades.filter(t => t.s != null).length,
     stopPc = S.trades.length ? Math.round((withStop / S.trades.length) * 100) : null;
-  // The price strip: your own stocks (open trades and watchlist), last known price.
-  const syms = [...new Set([...S.trades.filter(t => t.x == null).map(t => t.t), ...S.wl.map(w => w.t)])]
-      .filter(t => S.px && +S.px[t] > 0)
-      .slice(0, 14),
-    strip = syms.length
-      ? `<div class="pdt" aria-label="Your stocks"><div>${[...syms, ...syms].map(t => `<span><b>${esc(t)}</b> ${$f(+S.px[t], 2)}</span>`).join("")}</div></div>`
-      : "";
   // The equity line: account value after each closed trade.
   let c = S.set.pf;
   const pts = [c, ...P.map(p => (c += p))],
@@ -54,5 +47,38 @@ function proDash() {
       ? tr("No trades yet. Log your first one and I will track your discipline here.")
       : `${tr("A stop on")} ${stopPc}% ${tr("of your trades.")} ${stopPc === 100 ? tr("Keep it that way.") : tr("Set one on every trade before you enter.")}`;
   const wick = `<svg class="pdw" viewBox="0 0 64 100" aria-hidden="true" focusable="false"><path d="M32 4v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="16" width="48" height="66" rx="20" fill="var(--p-ac)"/><circle cx="23" cy="44" r="4" fill="var(--p-acx)"/><circle cx="41" cy="44" r="4" fill="var(--p-acx)"/><path d="M22 58q10 9 20 0" stroke="var(--p-acx)" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 82v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/></svg>`;
-  return `${strip}<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div>${cl.length ? "" : `<p class="mut pdnote">${tr("The line fills in after your first closed trade.")}</p>`}</div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div></div></div>`;
+  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div>${cl.length ? "" : `<p class="mut pdnote">${tr("The line fills in after your first closed trade.")}</p>`}</div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div></div></div>`;
+}
+
+// The price strip at the top of every page in the Pro look (your open trades and watchlist).
+function proTicker() {
+  const on = document.documentElement.classList.contains("th-p"),
+    m = document.querySelector("main");
+  let el = document.getElementById("pdtk");
+  if (!on || !m || !S) {
+    if (el) el.remove();
+    return;
+  }
+  const syms = [...new Set([...S.trades.filter(t => t.x == null).map(t => t.t), ...S.wl.map(w => w.t)])]
+      .filter(t => S.px && +S.px[t] > 0)
+      .slice(0, 14),
+    base = syms.length ? Array.from({ length: Math.max(1, Math.ceil(12 / syms.length)) }, () => syms).flat() : [],
+    html = syms.length
+      ? `<div>${[...base, ...base].map(t => {
+        const d = S.pxD && typeof S.pxD[t] === "number" ? S.pxD[t] : null;
+        return `<span><b>${esc(t)}</b> ${$f(+S.px[t], 2)}${d == null ? "" : ` <i class="${d > 0 ? "u" : d < 0 ? "d" : ""}">${d > 0 ? "+" : ""}${d.toFixed(1)}%</i>`}</span>`;
+      }).join("")}</div>`
+      : "";
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "pdtk";
+    el.className = "pdt";
+    el.setAttribute("aria-label", "Your stocks");
+    m.insertBefore(el, m.firstChild);
+  }
+  if (el.dataset.k !== html) {
+    el.dataset.k = html;
+    el.innerHTML = html;
+  }
+  el.hidden = !html;
 }

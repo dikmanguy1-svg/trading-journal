@@ -85,8 +85,15 @@ function proHead() {
   try {
     const h = $("hh1"),
       on = $("nav") && $("nav").querySelector(".on");
-    if (!h || !on || !document.documentElement.classList.contains("th-p")) return;
+    if (!h || !on || !document.documentElement.classList.contains("th-p")) {
+      proTicker();
+      return;
+    }
     h.textContent = on.textContent.replace(/^\s*\d+\.\s*/, "");
+  } catch (e) {}
+  try {
+    document.documentElement.dataset.tab = tab;
+    proTicker();
   } catch (e) {}
 }
 function view() {

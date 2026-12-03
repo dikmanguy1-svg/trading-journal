@@ -598,3 +598,209 @@
     display: none;
   }
 }
+
+/* ---- Pro: like the mockup, every page starts with the price strip, then the content ---- */
+:root.th-p:not(.ay-c) body:not(.lo) main > #pdtk {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0 0 16px;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .top > .brand {
+  grid-row: 2;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .top > .tr {
+  grid-row: 2;
+}
+:root.th-p:not(.ay-c) body:not(.lo) main > #nav {
+  grid-row: 3 / span 40;
+}
+/* no headline block: the tab name is in the menu, the figures are in the cards */
+:root.th-p:not(.ay-c) body:not(.lo) .hero > div:first-child {
+  display: none;
+}
+:root.th-p:not(.ay-c) body:not(.lo) .hero {
+  margin: 0 0 14px;
+}
+:root.th-p:not([data-tab="dash"]):not(.ay-c) body:not(.lo) .hero {
+  display: none;
+}
+/* cards and fields, tighter like the mockup */
+:root.th-p:not(.ay-c) .card {
+  padding: 20px 22px;
+}
+:root.th-p:not(.ay-c) :is(input, select):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 8px 14px;
+}
+:root.th-p:not(.ay-c) label {
+  color: var(--p-mu);
+  font-size: 13px;
+}
+:root.th-p:not(.ay-c) .jt th,
+:root.th-p:not(.ay-c) .wlt th {
+  color: var(--p-mu);
+  font-weight: 600;
+  font-size: 13px;
+  border-bottom: 1px solid var(--p-line);
+  background: transparent;
+}
+:root.th-p:not(.ay-c) .jt td,
+:root.th-p:not(.ay-c) .wlt td {
+  border-bottom: 1px solid var(--p-line);
+  padding-block: 14px;
+}
+.pdt i {
+  font-style: normal;
+  font-weight: 700;
+  margin-inline-start: 4px;
+}
+.pdt i.u {
+  color: var(--p-up);
+}
+.pdt i.d {
+  color: var(--p-dn);
+}
+
+/* ---- Pro: no purple left over from the old design ---- */
+:root.th-p:not(.ay-c) {
+  --lglv: var(--p-ac);
+}
+:root.th-p:not(.ay-c) :is(.jrs, .lnk, a:not(.tlk)) {
+  color: var(--p-ac2);
+}
+:root.th-p:not(.ay-c) .jt button.gh,
+:root.th-p:not(.ay-c) .jt .gh {
+  background: var(--p-acs);
+  color: var(--p-ac2);
+}
+:root.th-p:not(.ay-c) select:not([multiple]) {
+  background-image: none;
+}
+:root.th-p:not(.ay-c) .wick-sel,
+:root.th-p:not(.ay-c) .ds-ar {
+  color: var(--p-ac);
+}
+
+/* ---- Pro: the trade page is a clean dark panel, not a notebook sheet ---- */
+:root.th-p:not(.ay-c) .tpov {
+  background: rgba(6, 4, 2, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+:root.th-p:not(.ay-c) .tpd {
+  background-color: var(--p-nav);
+  background-image: none;
+  color: var(--p-tx);
+  border: 1px solid var(--p-line);
+  border-top: 3px solid var(--p-ac);
+  padding: 18px 28px 22px;
+  --hw: inherit;
+  --ink: var(--p-tx);
+  --mut: var(--p-mu);
+  --in: var(--p-surf2);
+  --line: var(--p-line);
+  --rgb: var(--p-rgb);
+  color-scheme: dark;
+}
+:root.th-p:not(.ay-c) [dir="rtl"] .tpd {
+  padding: 18px 28px 22px;
+}
+:root.th-p:not(.ay-c) .tpd::before {
+  display: none;
+}
+:root.th-p:not(.ay-c) .tptop .hk {
+  color: var(--p-ac2);
+  font-style: normal;
+  font-size: 13px;
+}
+:root.th-p:not(.ay-c) .tpx {
+  background: var(--p-surf2);
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) .tpd .tpx:hover {
+  background: var(--p-acs);
+}
+:root.th-p:not(.ay-c) .tphd h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+}
+:root.th-p:not(.ay-c) .tpb {
+  border: 1px solid var(--p-line);
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) .tpb.tpo {
+  background: var(--p-acs);
+  border-color: transparent;
+  color: var(--p-ac2);
+}
+:root.th-p:not(.ay-c) .tpb.tpc {
+  background: color-mix(in srgb, var(--p-up) 16%, transparent);
+  border-color: transparent;
+  color: var(--p-up);
+}
+:root.th-p:not(.ay-c) .tpd .pos {
+  color: var(--p-up);
+}
+:root.th-p:not(.ay-c) .tpd .neg {
+  color: var(--p-dn);
+}
+:root.th-p:not(.ay-c) .tps h3 {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--p-tx);
+  letter-spacing: 0.01em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--p-line);
+}
+:root.th-p:not(.ay-c) .tpd :is(input, select, textarea) {
+  background-color: var(--p-surf2);
+  color: var(--p-tx);
+  border: 1px solid var(--p-line);
+}
+:root.th-p:not(.ay-c) .tpd :is(input, textarea):focus {
+  border-color: var(--p-ac);
+  box-shadow: 0 0 0 3px var(--p-acs);
+}
+:root.th-p:not(.ay-c) .tpw textarea {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--p-tx);
+  background-image: none;
+  padding: 10px 14px;
+}
+:root.th-p:not(.ay-c) .tpw .rk {
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) .tpft {
+  border-top: 1px solid var(--p-line);
+}
+:root.th-p:not(.ay-c) .tpd button.gh {
+  color: var(--p-tx);
+}
+:root.th-p:not(.ay-c) .tpd .tpdel:hover {
+  background: color-mix(in srgb, var(--p-dn) 22%, transparent);
+  border-color: var(--p-dn);
+}
+@media (max-width: 640px) {
+  :root.th-p:not(.ay-c) .tpd,
+  :root.th-p:not(.ay-c) [dir="rtl"] .tpd {
+    padding: 14px 16px 20px;
+  }
+}
+:root.th-p:not(.ay-c) .jgo,
+:root.th-p:not(.ay-c) .jopn {
+  background: var(--p-acs);
+  color: var(--p-ac2);
+  border: 0;
+}
+:root.th-p:not(.ay-c) .tpw textarea {
+  font-weight: 400;
+}
+:root.th-p:not(.ay-c) .jrs {
+  color: var(--p-mu);
+  font-family: inherit;
+  font-size: 14px;
+}
