@@ -345,7 +345,7 @@ function view() {
       )
       .join("");
     // Day traders: the "Day trading" card first (js/18j).
-    h = dayDash() + nwCard() + fxDash() + h;
+    h = proDash() + dayDash() + nwCard() + fxDash() + h;
     if (S.fx && S.fx.d.length) fxLoad();
   }
   if (tab === "mon") {
