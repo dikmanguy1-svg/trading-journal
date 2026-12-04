@@ -383,7 +383,7 @@ function view() {
     const tp = cl.reduce((s, t) => s + pnl(t), 0);
     h = `<div class='card wrap' tabindex='0' role='region' aria-label='Table, scrollable'><h2>Monthly summary</h2><p class='mut'>Closed trades grouped by entry month. Return is measured against your portfolio size.</p><table style='min-width:560px'><thead><tr><th>Month</th><th>Trades</th><th>P&amp;L</th><th>Return</th><th>Cumulative</th><th>Win rate</th><th>Avg R</th></tr></thead><tbody>${rows || `<tr><td colspan='7' class='mut'>No closed trades yet.</td></tr>`}<tr><td><b>Total</b></td><td><b>${cl.length}</b></td><td class='${tp > 0 ? "pos" : "neg"}'><b>${$f(tp, 2)}</b></td><td colspan='4'></td></tr></tbody></table></div>`;
     // The month calendar first (js/18g), then the table of all months.
-    h = monHTML() + h;
+    h = proMon() + monHTML() + h;
   }
   if (tab === "wl") {
     const sig = w => {

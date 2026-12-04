@@ -14,6 +14,13 @@
 const PRO_IDX = ["SPY", "QQQ"],
   PRO_BIG = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA"],
   PRO_MKT = [...PRO_IDX, ...PRO_BIG];
+let pcOff = 0; // months back from this month, for the calendar on the Dashboard
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-pcm]");
+  if (!b || b.disabled) return;
+  pcOff = Math.min(0, pcOff + +b.dataset.pcm);
+  view();
+});
 function proDash() {
   if (!document.documentElement.classList.contains("th-p")) return "";
   const cl = S.trades.filter(t => t.x != null).sort((a, b) => (a.d < b.d ? -1 : 1)),
@@ -77,19 +84,29 @@ function proDash() {
     byDay[k] = (byDay[k] || 0) + pnl(t);
   });
   const dk = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`,
-    days = Array.from({ length: 14 }, (_, i) => {
-      const x = new Date();
-      x.setDate(x.getDate() - (13 - i));
-      return x;
-    }),
-    big = Math.max(1, ...days.map(x => Math.abs(byDay[dk(x)] || 0))),
-    cal = days
-      .map(x => {
-        const v = byDay[dk(x)],
+    base0 = new Date(),
+    first = new Date(base0.getFullYear(), base0.getMonth() + pcOff, 1),
+    nDays = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(),
+    mk = `${first.getFullYear()}-${String(first.getMonth() + 1).padStart(2, "0")}`,
+    mvals = Object.keys(byDay)
+      .filter(k => k.slice(0, 7) === mk)
+      .map(k => Math.abs(byDay[k])),
+    big = Math.max(1, ...mvals),
+    mtot = Object.keys(byDay)
+      .filter(k => k.slice(0, 7) === mk)
+      .reduce((a, k) => a + byDay[k], 0),
+    heads = ["א", "ב", "ג", "ד", "ה", "ו", "ש"].map(d => `<span class="ph">${d}</span>`).join(""),
+    blanks = Array.from({ length: first.getDay() }, () => "<div class=\"pe\"></div>").join(""),
+    cal =
+      heads +
+      blanks +
+      Array.from({ length: nDays }, (_, i) => {
+        const x = new Date(first.getFullYear(), first.getMonth(), i + 1),
+          v = byDay[dk(x)],
           c = v == null ? "" : (v > 0 ? "g" : "r") + (Math.abs(v) > big * 0.5 ? "2" : "1");
-        return `<div class="${c}"${v == null ? "" : ` title="${esc(dk(x))}: ${v > 0 ? "+" : "-"}${$f(Math.abs(v))}"`}>${x.getDate()}</div>`;
-      })
-      .join(""),
+        return `<div class="${c}"${v == null ? "" : ` title="${esc(dk(x))}: ${v > 0 ? "+" : "-"}${$f(Math.abs(v))}"`}>${i + 1}</div>`;
+      }).join(""),
+    mname = first.toLocaleDateString(typeof LANG !== "undefined" && LANG === "he" ? "he-IL" : "en-US", { month: "long", year: "numeric" }),
     opn = S.trades.filter(t => t.x == null).slice(0, 6),
     ops = opn.length
       ? opn
@@ -103,7 +120,7 @@ function proDash() {
           })
           .join("")
       : `<p class="mut">${tr("No open trades.")}</p>`;
-  const row2 = `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><div class="pdt2"><h2>${tr("Last 14 days")}</h2></div><div class="pcal">${cal}</div></div><div class="card"><h2>${tr("Open trades")}</h2>${ops}</div></div>`;
+  const row2 = `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><div class="pdt2"><h2>${esc(mname)}</h2><span class="pcn"><button class="gh" data-pcm="-1" aria-label="${tr("Previous month")}">&lsaquo;</button><button class="gh" data-pcm="1" aria-label="${tr("Next month")}"${pcOff >= 0 ? " disabled" : ""}>&rsaquo;</button><b class="pcs ${mtot > 0 ? "up" : mtot < 0 ? "dn" : ""}"><bdi>${mtot >= 0 ? "+" : "-"}${$f(Math.abs(mtot))}</bdi></b></span></div><div class="pcal">${cal}</div></div><div class="card"><h2>${tr("Open trades")}</h2>${ops}</div></div>`;
   return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div></div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div>${bars}</div></div>${row2}`;
 }
 
@@ -181,4 +198,41 @@ function proYN() {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
   else go();
+}
+
+// Monthly report, top part in the Pro look (like the mockup): three figures, profit by weekday, Wick's note.
+function proMon() {
+  if (!document.documentElement.classList.contains("th-p")) return "";
+  const all = S.trades.filter(t => t.x != null),
+    last = all.map(t => (t.xd || t.d).slice(0, 7)).sort().pop() || new Date().toISOString().slice(0, 7),
+    cl = all.filter(t => (t.xd || t.d).slice(0, 7) === last),
+    net = cl.reduce((a, t) => a + pnl(t), 0),
+    Y = cl.filter(t => t.rk === "y").length,
+    N = cl.filter(t => t.rk === "n"),
+    sc = Y + N.length ? Math.round((Y / (Y + N.length)) * 100) : null,
+    cost = N.reduce((a, t) => a + pnl(t), 0),
+    wr = cl.length ? Math.round((cl.filter(t => pnl(t) > 0).length / cl.length) * 100) : null,
+    dn = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"],
+    en = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    he = typeof LANG !== "undefined" && LANG === "he",
+    by = [1, 2, 3, 4, 5].map(d => ({
+      n: he ? dn[d] : en[d],
+      v: cl.filter(t => new Date((t.xd || t.d) + "T12:00:00").getDay() === d).reduce((a, t) => a + pnl(t), 0)
+    })),
+    mx = Math.max(1, ...by.map(x => Math.abs(x.v))),
+    fm = v => (v >= 0 ? "+" : "-") + $f(Math.abs(v)),
+    tile = (l, v, sub, c) =>
+      `<div class="card pds"><small class="pdl">${l}</small><div class="pdv ${c || ""}" data-nt><bdi>${v}</bdi></div><small class="mut">${sub}</small></div>`,
+    tiles =
+      tile(`${tr("Profit / loss")} ${last}`, fm(net), `${cl.length} ${tr("closed trades")}`, net > 0 ? "up" : net < 0 ? "dn" : "") +
+      tile(tr("Discipline score"), sc == null ? "–" : sc + "%", sc == null ? tr("Not marked") : `${Y} ${tr("of")} ${Y + N.length}`, "") +
+      tile(tr("Cost of broken rules"), N.length ? fm(cost) : "$0", `${N.length} ${tr("closed trades")}`, cost < 0 ? "dn" : ""),
+    bars = by
+      .map(
+        x =>
+          `<div class="pwr"><span>${x.n}</span><div class="pwt"><i class="${x.v < 0 ? "dn" : "up"}" style="width:${Math.max(2, (Math.abs(x.v) / mx) * 100)}%"></i></div><b class="${x.v < 0 ? "dn" : "up"}"><bdi>${fm(x.v)}</bdi></b></div>`
+      )
+      .join(""),
+    note = wr == null ? tr("No trades yet.") : `${tr("Win rate")} ${wr}% · ${cl.length} ${tr("closed trades")}`;
+  return `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><h2>${tr("Profit by weekday")}</h2>${bars}</div><div class="card"><h2>${tr("Wick's summary")}</h2><p class="pdbb">${esc(note)}</p></div></div>`;
 }

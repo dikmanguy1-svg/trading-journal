@@ -1026,3 +1026,102 @@
 :root.th-p:not(.ay-c) .jsimple .jt tbody tr {
   cursor: pointer;
 }
+
+/* ---- Pro: month calendar with month buttons ---- */
+.pcal {
+  direction: rtl;
+}
+.pcal .ph {
+  text-align: center;
+  font-size: 11px;
+  color: var(--p-mu);
+  padding-bottom: 2px;
+}
+.pcal .pe {
+  background: transparent;
+}
+.pcn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pcn .gh {
+  min-width: 34px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 18px;
+  line-height: 1;
+}
+.pcn .gh:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.pcs {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-inline-start: 6px;
+}
+.pcs.up {
+  color: var(--p-up);
+}
+.pcs.dn {
+  color: var(--p-dn);
+}
+.pcal > div:not(.ph) {
+  aspect-ratio: 1.5;
+}
+.pwr {
+  display: grid;
+  grid-template-columns: 70px 1fr 74px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.pwt {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--p-surf2);
+  overflow: hidden;
+  direction: rtl;
+}
+.pwt i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+.pwt i.up {
+  background: var(--p-up);
+}
+.pwt i.dn {
+  background: var(--p-dn);
+}
+.pwr b {
+  font-weight: 600;
+  text-align: end;
+}
+.pwr b.up {
+  color: var(--p-up);
+}
+.pwr b.dn {
+  color: var(--p-dn);
+}
+
+/* Pro: leftover purple pieces become gold */
+:root.th-p:not(.ay-c) .mbm.on {
+  background: var(--p-ac);
+  color: var(--p-acx);
+}
+:root.th-p:not(.ay-c) .bg,
+:root.th-p:not(.ay-c) .jst {
+  background: var(--p-acs);
+  color: var(--p-ac2);
+}
+:root.th-p:not(.ay-c) .jt tbody tr.jopen td {
+  background: color-mix(in srgb, var(--p-ac) 9%, transparent);
+}
+:root.th-p:not(.ay-c) .bhd,
+:root.th-p:not(.ay-c) .bmk {
+  color: var(--p-ac);
+}
