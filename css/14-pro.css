@@ -1562,3 +1562,7 @@
 :root.th-p[data-tab="jr"] #v > :has(table) tr.open, :root.th-p[data-tab="jr"] #v > :has(table) tr:first-child td { background: transparent; }
 :root.th-p[data-tab="jr"] #v table :is(tr, td, th) { background: transparent !important; }
 :root.th-p[data-tab="jr"] #v table tr { border-bottom: 1px solid var(--p-line); }
+.ntt { margin: 6px 0 0; }
+.ntt .sg.on { background: var(--p-ac); color: var(--p-acx); border-color: var(--p-ac); }
+.ntq.ntt { direction: ltr; justify-content: flex-start; }
+.ntq.ntt button.sg.on { background: var(--p-ac) !important; color: var(--p-acx) !important; border-color: var(--p-ac) !important; }

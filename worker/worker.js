@@ -294,7 +294,7 @@ async function prices(req, env, ch) {
 }
 
 /* ---------- daily candles for the New trade chart ----------
- * GET /candles?s=NVDA – signed-in users only. Returns { c: [[open, high, low, close], ...] } (oldest first, up to 45 days).
+ * GET /candles?s=NVDA&i=1day – signed-in users only (i: 5min, 15min, 1h, 4h, 1day, 1week). Returns { c: [[open, high, low, close], ...] } (oldest first, up to 60 candles).
  * Data from Twelve Data (secret TWELVEDATA_API_KEY). One shared cache for everyone: the same ticker is asked at most
  * once in 6 hours, so the free plan limit is shared safely. Only symbols and prices, nothing about the user. */
 const CD = new Map(); // ticker -> { c, at }
@@ -305,17 +305,21 @@ async function candles(req, env, ch) {
   if (!env.TWELVEDATA_API_KEY) return json(503, { e: "no key" }, ch);
   const t = String(new URL(req.url).searchParams.get("s") || "").toUpperCase().trim();
   if (!PX_RE.test(t)) return json(400, { e: "input" }, ch);
-  const hit = CD.get(t);
-  if (hit && Date.now() - hit.at < 6 * 3600e3) return json(200, { c: hit.c }, ch);
+  const IV = { "5min": 5, "15min": 15, "1h": 60, "4h": 240, "1day": 1440, "1week": 10080 },
+    iv = String(new URL(req.url).searchParams.get("i") || "1day");
+  if (!IV[iv]) return json(400, { e: "input" }, ch);
+  const key = t + "|" + iv, ttl = iv === "1day" || iv === "1week" ? 6 * 3600e3 : IV[iv] * 30e3,
+    hit = CD.get(key);
+  if (hit && Date.now() - hit.at < ttl) return json(200, { c: hit.c }, ch);
   try {
-    const r = await fetch("https://api.twelvedata.com/time_series?symbol=" + encodeURIComponent(t) + "&interval=1day&outputsize=45&apikey=" + encodeURIComponent(env.TWELVEDATA_API_KEY));
+    const r = await fetch("https://api.twelvedata.com/time_series?symbol=" + encodeURIComponent(t) + "&interval=" + iv + "&outputsize=60&apikey=" + encodeURIComponent(env.TWELVEDATA_API_KEY));
     const d = await r.json();
     if (d && d.code === 429) return json(429, { e: "busy" }, ch);
     if (!d || !Array.isArray(d.values)) return json(404, { e: "none" }, ch);
     const c = d.values.slice().reverse().map(v => [+v.open, +v.high, +v.low, +v.close]).filter(x => x.every(Number.isFinite));
     if (!c.length) return json(404, { e: "none" }, ch);
     if (CD.size > 500) CD.clear();
-    CD.set(t, { c, at: Date.now() });
+    CD.set(key, { c, at: Date.now() });
     return json(200, { c }, ch);
   } catch { return json(502, { e: "upstream" }, ch); }
 }

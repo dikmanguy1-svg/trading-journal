@@ -289,6 +289,7 @@ function proNew() {
     <label>${tr("Stop")}<input id="nt-s" type="number" step="any" value="${esc(NT.s)}" required></label></div>
     <div class="ntl"><span>${tr("Stop distance")}</span><b id="nt-sv"></b></div>
     <input id="nt-sl" class="ntsl" type="range" min="0" max="15" step="0.1" value="${NT.pc}" aria-label="${tr("Stop distance")}">
+    <div class="ntq ntt">${NTF.map(f => `<button type="button" class="sg${(NT.tf || "1day") === f ? " on" : ""}" data-ntf="${f}">${NTFL[f]}</button>`).join("")}</div>
     <svg id="nt-ch" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="ntg">${lbl("Shares", "–", "nt-sh")}${lbl("Position size", "–", "nt-ps")}${lbl("Risk", "–", "nt-rk")}${lbl("Reward / risk", "–", "nt-rr")}</div>
     <ul class="ntc">${ck.map((x, i) => `<li id="nt-c${i}"><i></i>${x}</li>`).join("")}</ul>
@@ -318,7 +319,7 @@ function ntUpd() {
   // The ladder: target, entry, stop.
   const e = c.e,
     lv = [c.tg, e, c.sOk ? c.s : null].filter(x => x != null),
-    cd = NTC[(NT.t || "").toUpperCase()];
+    cd = NTC[ntK()];
   if (NT.t.length > 1 && cd === undefined) ntCandles(NT.t);
   let svg = "";
   if (e && lv.length > 1) {
@@ -349,7 +350,7 @@ function ntUpd() {
       (c.sOk ? ln(c.s, tr("Stop"), "var(--p-dn)") : "");
   }
   if (!svg) svg = [["Target", 30, "var(--p-up)"], ["Entry", 75, "var(--p-ac)"], ["Stop", 120, "var(--p-dn)"]].map(([n, y, col]) => `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="5 7" opacity=".4" vector-effect="non-scaling-stroke"/><text x="590" y="${y - 5}" text-anchor="end" fill="${col}" opacity=".6" font-size="12">${tr(n)}</text>`).join("");
-  const er = NTE[(NT.t || "").toUpperCase()];
+  const er = NTE[ntK()];
   if (er && !cd) svg += `<text x="10" y="144" fill="var(--p-mu)" font-size="11">${tr("No candles")}: ${er === 503 ? "no server key" : er === 401 ? "sign in again" : er === 404 ? "no data for this ticker" : er === 429 ? "limit, try later" : er}</text>`;
   $i("nt-ch").innerHTML = svg;
   $i("nt-wk").innerHTML = document.querySelector(".pdw") ? "" : "";
@@ -490,12 +491,15 @@ function proStr() {
 // Daily candles for the New trade chart, from our server (/candles). Cached per ticker while the page is open.
 const NTC = {},
   NTE = {};
+const NTF = ["5min", "15min", "1h", "4h", "1day", "1week"],
+  NTFL = { "5min": "5m", "15min": "15m", "1h": "1H", "4h": "4H", "1day": "1D", "1week": "1W" };
+const ntK = () => (NT.t || "").toUpperCase() + "|" + (NT.tf || "1day");
 async function ntCandles(t) {
-  t = (t || "").toUpperCase();
-  if (!t || NTC[t] !== undefined || typeof U === "undefined" || !U || !U.getIdToken || typeof CO_URL === "undefined" || !CO_URL) return;
+  t = ntK();
+  if (!NT.t || NTC[t] !== undefined || typeof U === "undefined" || !U || !U.getIdToken || typeof CO_URL === "undefined" || !CO_URL) return;
   NTC[t] = null;
   try {
-    const r = await fetch(`${CO_URL}/candles?s=${encodeURIComponent(t)}`, { headers: { Authorization: "Bearer " + (await U.getIdToken()) } }),
+    const r = await fetch(`${CO_URL}/candles?s=${encodeURIComponent(NT.t.toUpperCase())}&i=${NT.tf || "1day"}`, { headers: { Authorization: "Bearer " + (await U.getIdToken()) } }),
       d = r.ok ? await r.json() : null;
     if (d && Array.isArray(d.c) && d.c.length) NTC[t] = d.c;
     else {
@@ -508,3 +512,11 @@ async function ntCandles(t) {
   }
   ntUpd();
 }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-ntf]");
+  if (!b) return;
+  NT.tf = b.dataset.ntf;
+  document.querySelectorAll("[data-ntf]").forEach(x => x.classList.toggle("on", x === b));
+  ntUpd();
+});
