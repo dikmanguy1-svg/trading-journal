@@ -349,6 +349,8 @@ function ntUpd() {
       (c.sOk ? ln(c.s, tr("Stop"), "var(--p-dn)") : "");
   }
   if (!svg) svg = [["Target", 30, "var(--p-up)"], ["Entry", 75, "var(--p-ac)"], ["Stop", 120, "var(--p-dn)"]].map(([n, y, col]) => `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="5 7" opacity=".4" vector-effect="non-scaling-stroke"/><text x="590" y="${y - 5}" text-anchor="end" fill="${col}" opacity=".6" font-size="12">${tr(n)}</text>`).join("");
+  const er = NTE[(NT.t || "").toUpperCase()];
+  if (er && !cd) svg += `<text x="10" y="144" fill="var(--p-mu)" font-size="11">${tr("No candles")}: ${er === 503 ? "no server key" : er === 401 ? "sign in again" : er === 404 ? "no data for this ticker" : er === 429 ? "limit, try later" : er}</text>`;
   $i("nt-ch").innerHTML = svg;
   $i("nt-wk").innerHTML = document.querySelector(".pdw") ? "" : "";
   const bub = !NT.t.trim() ? tr("Pick a ticker.") : !c.e ? tr("Enter the price.") : !c.sOk ? tr("No stop, no trade. Set the stop first.") : c.sh < 1 ? tr("The stop is too far for your risk limit.") : `${tr("Risk")} ${$f(c.realRisk)} · ${(c.realRisk / S.set.pf * 100).toFixed(2)}% ${tr("of the account")}`;
@@ -486,7 +488,8 @@ function proStr() {
 }
 
 // Daily candles for the New trade chart, from our server (/candles). Cached per ticker while the page is open.
-const NTC = {};
+const NTC = {},
+  NTE = {};
 async function ntCandles(t) {
   t = (t || "").toUpperCase();
   if (!t || NTC[t] !== undefined || typeof U === "undefined" || !U || !U.getIdToken || typeof CO_URL === "undefined" || !CO_URL) return;
@@ -495,8 +498,12 @@ async function ntCandles(t) {
     const r = await fetch(`${CO_URL}/candles?s=${encodeURIComponent(t)}`, { headers: { Authorization: "Bearer " + (await U.getIdToken()) } }),
       d = r.ok ? await r.json() : null;
     if (d && Array.isArray(d.c) && d.c.length) NTC[t] = d.c;
-    else if (r.status === 429 || r.status >= 500) delete NTC[t];
+    else {
+      NTE[t] = r.status;
+      if (r.status === 429 || r.status >= 500) delete NTC[t];
+    }
   } catch (e) {
+    NTE[t] = "net";
     delete NTC[t];
   }
   ntUpd();

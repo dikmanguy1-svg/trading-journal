@@ -200,6 +200,7 @@ window.HE_EXT = {
   "Account size from my deposits": "גודל החשבון לפי ההפקדות שלי",
   Deposit: "הפקדה",
   Withdrawal: "משיכה",
+  "No candles": "אין נרות",
   "Profile": "פרופיל",
   Style: "סגנון",
   "Risk per trade": "סיכון לעסקה",
