@@ -485,19 +485,17 @@ function proStr() {
   <details class="card pstd"${S.qp || S.qs ? "" : " open"}><summary>${tr("Edit strategy")}</summary>${form.replace('<div class="card">', "<div>")}</details>`;
 }
 
-// Daily candles for the New trade chart (Twelve Data, only when you added a free key). Cached per ticker for a day.
+// Daily candles for the New trade chart, from our server (/candles). Cached per ticker while the page is open.
 const NTC = {};
 async function ntCandles(t) {
   t = (t || "").toUpperCase();
-  if (!t || !S.td || S.tdBad || NTC[t] !== undefined) return;
+  if (!t || NTC[t] !== undefined || typeof U === "undefined" || !U || !U.getIdToken || typeof CO_URL === "undefined" || !CO_URL) return;
   NTC[t] = null;
   try {
-    const r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(t)}&interval=1day&outputsize=45&apikey=${encodeURIComponent(S.td)}`),
-      d = await r.json();
-    if (d && (d.code === 401 || d.code === 403)) S.tdBad = true;
-    else if (d && Array.isArray(d.values))
-      NTC[t] = d.values.slice().reverse().map(v => [+v.open, +v.high, +v.low, +v.close]).filter(c => c.every(isFinite));
-    else delete NTC[t];
+    const r = await fetch(`${CO_URL}/candles?s=${encodeURIComponent(t)}`, { headers: { Authorization: "Bearer " + (await U.getIdToken()) } }),
+      d = r.ok ? await r.json() : null;
+    if (d && Array.isArray(d.c) && d.c.length) NTC[t] = d.c;
+    else if (r.status === 429 || r.status >= 500) delete NTC[t];
   } catch (e) {
     delete NTC[t];
   }

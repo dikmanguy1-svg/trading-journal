@@ -293,6 +293,33 @@ async function prices(req, env, ch) {
   return json(200, { p, old, miss: s.filter(t => p[t] == null), busy }, ch);
 }
 
+/* ---------- daily candles for the New trade chart ----------
+ * GET /candles?s=NVDA – signed-in users only. Returns { c: [[open, high, low, close], ...] } (oldest first, up to 45 days).
+ * Data from Twelve Data (secret TWELVEDATA_API_KEY). One shared cache for everyone: the same ticker is asked at most
+ * once in 6 hours, so the free plan limit is shared safely. Only symbols and prices, nothing about the user. */
+const CD = new Map(); // ticker -> { c, at }
+async function candles(req, env, ch) {
+  let su = null;
+  try { su = await verifyIdToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.FIREBASE_PROJECT); } catch { return json(503, { e: "keys" }, ch); }
+  if (!su) return json(401, { e: "auth" }, ch);
+  if (!env.TWELVEDATA_API_KEY) return json(503, { e: "no key" }, ch);
+  const t = String(new URL(req.url).searchParams.get("s") || "").toUpperCase().trim();
+  if (!PX_RE.test(t)) return json(400, { e: "input" }, ch);
+  const hit = CD.get(t);
+  if (hit && Date.now() - hit.at < 6 * 3600e3) return json(200, { c: hit.c }, ch);
+  try {
+    const r = await fetch("https://api.twelvedata.com/time_series?symbol=" + encodeURIComponent(t) + "&interval=1day&outputsize=45&apikey=" + encodeURIComponent(env.TWELVEDATA_API_KEY));
+    const d = await r.json();
+    if (d && d.code === 429) return json(429, { e: "busy" }, ch);
+    if (!d || !Array.isArray(d.values)) return json(404, { e: "none" }, ch);
+    const c = d.values.slice().reverse().map(v => [+v.open, +v.high, +v.low, +v.close]).filter(x => x.every(Number.isFinite));
+    if (!c.length) return json(404, { e: "none" }, ch);
+    if (CD.size > 500) CD.clear();
+    CD.set(t, { c, at: Date.now() });
+    return json(200, { c }, ch);
+  } catch { return json(502, { e: "upstream" }, ch); }
+}
+
 /* ---------- earnings dates and news headlines for the journal (17.11) ----------
  * GET /earn?s=AAPL,MSFT  (up to 40) – next 30 days of earnings reports from Finnhub /calendar/earnings.
  *   Returns { e: [{ s, d, h: "bmo"|"amc"|"", eps, q }] }. The whole calendar is fetched once and kept
@@ -479,6 +506,7 @@ export default {
       return new Response(data, { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, max-age=3600", ...ch } });
     }
     if (req.method === "GET" && new URL(req.url).pathname === "/px") return prices(req, env, ch);
+    if (req.method === "GET" && new URL(req.url).pathname === "/candles") return candles(req, env, ch);
     if (req.method === "GET" && new URL(req.url).pathname === "/earn") return earnings(req, env, ch);
     if (req.method === "GET" && new URL(req.url).pathname === "/news") return news(req, env, ch);
     if (req.method !== "POST") return json(405, { e: "method" }, ch);
