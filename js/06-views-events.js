@@ -135,13 +135,18 @@ function view() {
         `<button class="${tab === t[0] ? "on" : "gh"}${N.more.includes(t) ? " nm" : ""}" data-t="${t[0]}"${tab === t[0] ? ' aria-current="page"' : ""}>${t[1]}</button>`,
       showM = NAVM || N.more.some(t => t[0] === tab);
     // Pro look: "New trade" sits in the menu between the risk calculator and the journal.
-    const NMAIN = N.main.slice();
-    if (document.documentElement.classList.contains("th-p") && !NMAIN.some(t => t[0] === "nt")) {
-      const ji = NMAIN.findIndex(t => t[0] === "jr");
-      NMAIN.splice(ji < 0 ? NMAIN.length : ji, 0, ["nt", "New trade"]);
+    const PRO = document.documentElement.classList.contains("th-p"),
+      NMAIN = N.main.slice();
+    if (PRO) {
+      // Every tab is in the menu (no "More"); the CSS puts them in the mockup's order.
+      N.more.forEach(t => NMAIN.push(t));
+      N.more = [];
+      if (!NMAIN.some(t => t[0] === "nt")) NMAIN.push(["nt", "New trade"]);
+      if (!NMAIN.some(t => t[0] === "pf")) NMAIN.push(["pf", "Portfolio"]);
     }
     $("nav").innerHTML =
       NMAIN.map(bt).join("") +
+      (PRO ? '<button class="gh" data-co="t" data-nt="0">Wick</button>' : "") +
       (N.more.length
         ? `<button class="gh nmb" data-a="nmore" aria-expanded="${showM}">${showM ? "Less ▴" : "More ▾"}</button>` +
           (showM ? N.more.map(bt).join("") : "")

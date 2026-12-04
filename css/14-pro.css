@@ -1330,3 +1330,37 @@
   background: transparent;
   border-color: transparent;
 }
+
+/* ---- Pro: menu order as in the mockup ---- */
+@media (min-width: 900px) {
+  :root.th-p #nav button[data-t="dash"] { order: 1; }
+  :root.th-p #nav button[data-t="str"] { order: 2; }
+  :root.th-p #nav button[data-t="pulse"] { order: 3; }
+  :root.th-p #nav button[data-t="scr"] { order: 4; }
+  :root.th-p #nav button[data-t="calc"] { order: 5; }
+  :root.th-p #nav button[data-t="nt"] { order: 6; }
+  :root.th-p #nav button[data-t="jr"] { order: 7; }
+  :root.th-p #nav button[data-t="mon"] { order: 8; }
+  :root.th-p #nav button[data-t="wl"] { order: 9; }
+  :root.th-p #nav button[data-t="scan"] { order: 10; }
+  :root.th-p #nav button[data-t="news"] { order: 11; }
+  :root.th-p #nav button[data-t="pf"] { order: 12; }
+  :root.th-p #nav button[data-co] { order: 13; }
+}
+
+/* Pro: floating windows are solid, not see-through */
+:root.th-p:not(.ay-c) .cow {
+  background: var(--p-nav);
+  color: var(--p-tx);
+  border-color: var(--p-line);
+  --ink: var(--p-tx);
+  --mut: var(--p-mu);
+  --line: var(--p-line);
+  --in: var(--p-surf2);
+  color-scheme: dark;
+}
+:root.th-p:not(.ay-c) :is(#toast, .sel-l, .selw) {
+  background: var(--p-nav);
+  color: var(--p-tx);
+  border: 1px solid var(--p-line);
+}
