@@ -1372,5 +1372,10 @@ window.HE_EXT = {
     "אני יודע את הגבוה והנמוך של הפרה-מרקט ושל אתמול, והכניסה שלי לא צמודה אליהם?",
   "9 / 20 EMA (1-5 min)": "EMA 9 / 20 (1-5 דקות)",
   "Is price on the right side of the 9 and 20 EMA on the 1 or 5-minute chart?":
-    "המחיר בצד הנכון של EMA 9 ו-20 בגרף של 1 או 5 דקות?"
+    "המחיר בצד הנכון של EMA 9 ו-20 בגרף של 1 או 5 דקות?",
+  "Average R": "R ממוצע",
+  "Biggest drop from a high": "הירידה הגדולה מהשיא",
+  "Team lead": "ראש צוות",
+  "Your balance with open trades and long-term holdings, live. Your journal in your pocket.":
+    "היתרה שלך עם העסקאות הפתוחות וההשקעות לטווח ארוך, בזמן אמת. היומן שלך בכיס."
 };

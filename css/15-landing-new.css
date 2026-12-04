@@ -457,7 +457,7 @@ button.lndoor.lndark {
   }
 }
 
-/* ---- The opening: a city of candles (js/18q-candle-city.js) ---- */
+/* ---- The opening: scroll scenes (".lc...", shared) + the laptop reveal (".dv...", js/18r-device-reveal.js) ---- */
 .lc {
   position: relative;
   height: 520vh;
@@ -471,37 +471,6 @@ button.lndoor.lndark {
   height: 100vh;
   overflow: hidden;
   background: #120c08;
-}
-.lcs canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-/* Darker at the text's side and at the bottom, so the words read well over the city. */
-.lcv {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(12, 8, 5, 0.82) 0%,
-      rgba(12, 8, 5, 0.25) 55%,
-      rgba(12, 8, 5, 0) 75%
-    ),
-    linear-gradient(0deg, rgba(12, 8, 5, 0.7) 0%, rgba(12, 8, 5, 0) 30%);
-  pointer-events: none;
-}
-[dir="rtl"] .lcv {
-  background:
-    linear-gradient(
-      270deg,
-      rgba(12, 8, 5, 0.82) 0%,
-      rgba(12, 8, 5, 0.25) 55%,
-      rgba(12, 8, 5, 0) 75%
-    ),
-    linear-gradient(0deg, rgba(12, 8, 5, 0.7) 0%, rgba(12, 8, 5, 0) 30%);
 }
 .lcx {
   position: absolute;
@@ -582,31 +551,6 @@ button.lcdown {
     transform: translateY(6px);
   }
 }
-.lcb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 34px;
-}
-.lcb span {
-  display: flex;
-  flex-direction: column;
-}
-.lcb small {
-  font-size: 13px;
-  color: #cdb79c;
-}
-.lcb b {
-  font-family: "Young Serif", Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(34px, 4vw, 52px);
-  direction: ltr;
-  text-align: start;
-  color: #f3d197;
-}
-.lcb .lcbn b {
-  color: #f2806e;
-  font-size: clamp(24px, 2.6vw, 34px);
-}
 .lcm {
   position: absolute;
   inset-inline-end: 20px;
@@ -641,22 +585,6 @@ button.lcdown {
 @media (max-width: 760px) {
   .lc {
     height: 440vh;
-  }
-  .lcv {
-    background: linear-gradient(
-      0deg,
-      rgba(12, 8, 5, 0.9) 0%,
-      rgba(12, 8, 5, 0.55) 45%,
-      rgba(12, 8, 5, 0.1) 75%
-    );
-  }
-  [dir="rtl"] .lcv {
-    background: linear-gradient(
-      0deg,
-      rgba(12, 8, 5, 0.9) 0%,
-      rgba(12, 8, 5, 0.55) 45%,
-      rgba(12, 8, 5, 0.1) 75%
-    );
   }
   .lcx {
     top: auto;
@@ -712,4 +640,421 @@ button.lcdown {
 }
 :root.ay-m :is(.lcd, button.lcdown) {
   display: none;
+}
+
+/* The laptop and phone (js/18r-device-reveal.js). Real markup, drawn sharp at any size. */
+.dv .lcs {
+  background: #0f0a07;
+}
+.dvbg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 70% 48%, rgba(227, 168, 87, 0.2), transparent 70%),
+    radial-gradient(40% 40% at 72% 92%, rgba(242, 128, 110, 0.08), transparent 70%),
+    linear-gradient(180deg, #17100b 0%, #0f0a07 100%);
+}
+[dir="rtl"] .dvbg {
+  background:
+    radial-gradient(60% 55% at 30% 48%, rgba(227, 168, 87, 0.2), transparent 70%),
+    radial-gradient(40% 40% at 28% 92%, rgba(242, 128, 110, 0.08), transparent 70%),
+    linear-gradient(180deg, #17100b 0%, #0f0a07 100%);
+}
+.dvstage {
+  --w: min(780px, 50vw);
+  position: absolute;
+  top: 50%;
+  inset-inline-end: max(2vw, calc((100vw - 1320px) / 2));
+  width: var(--w);
+  height: calc(var(--w) * 0.66);
+  margin-top: calc(var(--w) * -0.36);
+  perspective: 2400px;
+  perspective-origin: 50% 30%;
+  font-size: calc(var(--w) / 62);
+  pointer-events: none;
+}
+.dvrig {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.dvlap {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.dvlid {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  border-radius: 1.4em 1.4em 0.5em 0.5em;
+  background: #050403;
+  padding: 1.3em 1.3em 1.6em;
+  box-shadow:
+    0 0 0 1px #3a2f26,
+    0 0 0 0.25em #1c1612,
+    0 3em 6em rgba(0, 0, 0, 0.55),
+    0 0 8em rgba(227, 168, 87, 0.12);
+  will-change: transform;
+}
+/* The lid's back: shows while it is closed. */
+.dvlid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(243, 209, 151, 0.25) 0 1.4em, transparent 1.5em),
+    linear-gradient(160deg, #3a3029, #1d1813);
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden;
+}
+.dvscr {
+  position: relative;
+  height: 100%;
+  border-radius: 0.4em;
+  overflow: hidden;
+  background: #1a120c;
+  color: #f6ecde;
+  backface-visibility: hidden;
+}
+.dvscr::after {
+  /* Glass reflection. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 38%);
+  pointer-events: none;
+}
+.dvbase {
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  top: 100%;
+  height: calc(var(--w) * 0.68);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  border-radius: 0.6em 0.6em 2em 2em;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 10%),
+    radial-gradient(90% 40% at 50% 80%, #2b231d, transparent),
+    linear-gradient(180deg, #3b3129, #231c17);
+  box-shadow:
+    inset 0 0 0 1px #4b3f35,
+    0 0 6em rgba(0, 0, 0, 0.6);
+}
+.dvbase::before {
+  /* Keyboard. */
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 8%;
+  height: 46%;
+  border-radius: 0.4em;
+  background:
+    repeating-linear-gradient(90deg, #15100c 0 5.2%, transparent 5.2% 6.2%),
+    repeating-linear-gradient(0deg, transparent 0 4%, #2b231d 4% 20%);
+  opacity: 0.85;
+}
+.dvbase::after {
+  /* Trackpad. */
+  content: "";
+  position: absolute;
+  left: 34%;
+  right: 34%;
+  top: 60%;
+  height: 30%;
+  border-radius: 0.6em;
+  background: #2e2620;
+  box-shadow: inset 0 0 0 1px #4b3f35;
+}
+
+/* The screens. */
+.dvsc {
+  position: absolute;
+  inset: 0;
+  padding: 1.6em 1.8em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+  direction: ltr;
+  text-align: left;
+}
+[dir="rtl"] .dvsc {
+  direction: rtl;
+  text-align: right;
+}
+.dvsc.on {
+  opacity: 1;
+  transform: none;
+}
+.dvsc .pos {
+  color: #9ad7a8;
+}
+.dvsc .neg {
+  color: #f2806e;
+}
+.dvsc small {
+  color: #bfa98f;
+  font-size: 0.9em;
+}
+.dvtop {
+  display: flex;
+  gap: 2em;
+  font-size: 0.9em;
+  color: #cdb79c;
+  border-bottom: 1px solid #3a2c22;
+  padding-bottom: 0.9em;
+}
+.dvdash {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1em;
+  min-height: 0;
+}
+.dvdash svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.dvbig {
+  display: block;
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 3.6em;
+  line-height: 1.1;
+  color: #f3d197;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: inherit;
+}
+.dvchips {
+  display: flex;
+  gap: 0.8em;
+  flex-wrap: wrap;
+  margin-top: 0.4em;
+}
+.dvchips > span {
+  padding: 0.3em 0.8em;
+  border-radius: 99px;
+  background: #2a1e15;
+  font-size: 0.9em;
+}
+.dvtiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8em;
+}
+.dvtiles span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.8em 1em;
+  border-radius: 0.7em;
+  background: #23180f;
+  border: 1px solid #3a2c22;
+}
+.dvtiles b {
+  font-size: 1.6em;
+  direction: ltr;
+  text-align: inherit;
+}
+.dvnt {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 1.2em;
+  min-height: 0;
+}
+.dvch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 1em;
+  border-radius: 0.8em;
+  background: #130d09;
+  border: 1px solid #3a2c22;
+  min-height: 0;
+}
+.dvch svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  direction: ltr;
+}
+.dvside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  padding: 1.1em;
+  border-radius: 0.8em;
+  background: #23180f;
+  border: 1px solid #3a2c22;
+}
+.dvside > b {
+  font-size: 1.4em;
+  margin-bottom: 0.3em;
+}
+.dvside p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.35em 0;
+  border-bottom: 1px solid #33261c;
+}
+.dvside p span {
+  color: #cdb79c;
+}
+.dvside p b {
+  direction: ltr;
+}
+.dvok {
+  margin-top: auto;
+  padding: 0.5em 0.8em;
+  border-radius: 0.6em;
+  background: rgba(154, 215, 168, 0.12);
+  color: #9ad7a8;
+  font-weight: 700;
+  text-align: center;
+}
+.dvteam > b {
+  display: block;
+  font-size: 1.8em;
+  margin-bottom: 0.2em;
+}
+.dvteam {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.dvgrid {
+  flex: 1;
+  margin-top: 1.1em;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9em;
+}
+.dvtr {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1em 1.1em;
+  border-radius: 0.8em;
+  background: #23180f;
+  border: 1px solid #3a2c22;
+}
+.dvtr b {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 2.2em;
+  direction: ltr;
+  text-align: inherit;
+}
+.dvtr.bad {
+  border-color: rgba(242, 128, 110, 0.7);
+  box-shadow: 0 0 1.6em rgba(242, 128, 110, 0.18);
+}
+
+/* The phone. */
+.dvph {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 9 / 19;
+  inset-inline-end: -5%;
+  bottom: -10%;
+  padding: 0.6em;
+  border-radius: 2.6em;
+  background: #050403;
+  box-shadow:
+    0 0 0 1px #4b3f35,
+    0 0 0 0.3em #1c1612,
+    0 2.4em 5em rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.dvphs {
+  height: 100%;
+  border-radius: 2.1em;
+  background: #1a120c;
+  color: #f6ecde;
+  padding: 2.8em 1.2em 1em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  overflow: hidden;
+}
+.dvphs > b {
+  font-size: 1.35em;
+  margin-bottom: 0.4em;
+}
+.dvphs p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75em 0.8em;
+  border-radius: 0.7em;
+  background: #23180f;
+  font-size: 1.05em;
+}
+.dvphs .pos {
+  color: #9ad7a8;
+}
+.dvphs .neg {
+  color: #f2806e;
+}
+/* The words sit on the side away from the laptop, and stay readable. */
+.dv .lcx {
+  width: min(560px, calc(46vw - 40px));
+}
+
+@media (max-width: 760px) {
+  .dvstage {
+    --w: 86vw;
+    top: 9vh;
+    inset-inline-end: 7vw;
+    margin-top: 0;
+  }
+  .dvbg,
+  [dir="rtl"] .dvbg {
+    background:
+      radial-gradient(80% 40% at 50% 26%, rgba(227, 168, 87, 0.22), transparent 70%),
+      linear-gradient(180deg, #17100b 0%, #0f0a07 100%);
+  }
+  .dv .lcx {
+    width: calc(100vw - 40px);
+  }
+  :root .ls .dv .lcx h1 {
+    font-size: 44px;
+  }
+  :root .ls .dv .lcx h2 {
+    font-size: 36px;
+  }
+  .dvph {
+    inset-inline-end: -2%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dvstage {
+    position: relative;
+    top: auto;
+    inset: auto;
+    margin: 0 auto 40px;
+  }
+}
+:root.ay-m .dvstage {
+  position: relative;
+  top: auto;
+  inset: auto;
+  margin: 0 auto 40px;
 }
