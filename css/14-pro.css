@@ -1566,3 +1566,5 @@
 .ntt .sg.on { background: var(--p-ac); color: var(--p-acx); border-color: var(--p-ac); }
 .ntq.ntt { direction: ltr; justify-content: flex-start; }
 .ntq.ntt button.sg.on { background: var(--p-ac) !important; color: var(--p-acx) !important; border-color: var(--p-ac) !important; }
+.ntcap { font-size: 12px; color: var(--p-mu); min-height: 18px; margin: 8px 0 0; text-align: start; }
+#nt-ch { touch-action: none; user-select: none; }

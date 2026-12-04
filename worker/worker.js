@@ -316,7 +316,7 @@ async function candles(req, env, ch) {
     const d = await r.json();
     if (d && d.code === 429) return json(429, { e: "busy" }, ch);
     if (!d || !Array.isArray(d.values)) return json(404, { e: "none" }, ch);
-    const c = d.values.slice().reverse().map(v => [+v.open, +v.high, +v.low, +v.close]).filter(x => x.every(Number.isFinite));
+    const c = d.values.slice().reverse().map(v => [+v.open, +v.high, +v.low, +v.close, String(v.datetime || "")]).filter(x => x.slice(0, 4).every(Number.isFinite));
     if (!c.length) return json(404, { e: "none" }, ch);
     if (CD.size > 500) CD.clear();
     CD.set(key, { c, at: Date.now() });

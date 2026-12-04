@@ -289,8 +289,9 @@ function proNew() {
     <label>${tr("Stop")}<input id="nt-s" type="number" step="any" value="${esc(NT.s)}" required></label></div>
     <div class="ntl"><span>${tr("Stop distance")}</span><b id="nt-sv"></b></div>
     <input id="nt-sl" class="ntsl" type="range" min="0" max="15" step="0.1" value="${NT.pc}" aria-label="${tr("Stop distance")}">
-    <div class="ntq ntt">${NTF.map(f => `<button type="button" class="sg${(NT.tf || "1day") === f ? " on" : ""}" data-ntf="${f}">${NTFL[f]}</button>`).join("")}</div>
-    <svg id="nt-ch" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="ntq ntt"><button type="button" class="sg" data-ntz="1" aria-label="Zoom in">+</button><button type="button" class="sg" data-ntz="-1" aria-label="Zoom out">−</button>${NTF.map(f => `<button type="button" class="sg${(NT.tf || "1day") === f ? " on" : ""}" data-ntf="${f}">${NTFL[f]}</button>`).join("")}</div>
+    <div class="ntcap" id="nt-cap" dir="ltr"></div>
+    <svg id="nt-ch" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="${tr("Drag the lines to set entry, target and stop")}"></svg>
     <div class="ntg">${lbl("Shares", "–", "nt-sh")}${lbl("Position size", "–", "nt-ps")}${lbl("Risk", "–", "nt-rk")}${lbl("Reward / risk", "–", "nt-rr")}</div>
     <ul class="ntc">${ck.map((x, i) => `<li id="nt-c${i}"><i></i>${x}</li>`).join("")}</ul>
     <label>${tr("Reason for entry")}<textarea id="nt-th" rows="2">${esc(NT.th)}</textarea></label>
@@ -319,16 +320,24 @@ function ntUpd() {
   // The ladder: target, entry, stop.
   const e = c.e,
     lv = [c.tg, e, c.sOk ? c.s : null].filter(x => x != null),
-    cd = NTC[ntK()];
+    cd = ntVis();
   if (NT.t.length > 1 && cd === undefined) ntCandles(NT.t);
   let svg = "";
-  if (e && lv.length > 1) {
-    const all = cd ? lv.concat(cd.flat()) : lv,
-      hi = Math.max(...all),
-      lo = Math.min(...all),
-      sp = hi - lo || 1,
-      Y = v => 16 + ((hi - v) / sp) * 110,
-      cw = cd ? 600 / cd.length : 0,
+  if ((e && lv.length > 1) || cd) {
+    const all2 = cd ? lv.concat(cd.map(k => k.slice(0, 4)).flat()) : lv;
+    let hi = Math.max(...all2),
+      lo = Math.min(...all2);
+    const pad = (hi - lo) * 0.08 || hi * 0.01;
+    hi += pad;
+    lo -= pad;
+    if (NT._frz) {
+      hi = NT._frz.hi;
+      lo = NT._frz.lo;
+    }
+    const sp = hi - lo || 1,
+      Y = v => 8 + ((hi - v) / sp) * 134;
+    NT._sc = { hi, lo, sp };
+    const cw = cd ? 600 / cd.length : 0,
       candles = cd
         ? cd.map(([o, h, l, k], i) => {
             const x = i * cw + cw / 2,
@@ -343,13 +352,16 @@ function ntUpd() {
       `<rect x="0" width="600" y="${Math.min(Y(a), Y(b))}" height="${Math.abs(Y(a) - Y(b))}" fill="${col}" opacity=".13"/>`;
     svg =
       candles +
-      (c.tg != null ? zone(c.tg, e, "var(--p-up)") : "") +
+      (c.tg != null && e ? zone(c.tg, e, "var(--p-up)") : "") +
       (c.sOk ? zone(e, c.s, "var(--p-dn)") : "") +
       (c.tg != null ? ln(c.tg, tr("Target"), "var(--p-up)") : "") +
-      ln(e, tr("Entry"), "var(--p-ac)") +
+      (e ? ln(e, tr("Entry"), "var(--p-ac)") : "") +
       (c.sOk ? ln(c.s, tr("Stop"), "var(--p-dn)") : "");
   }
   if (!svg) svg = [["Target", 30, "var(--p-up)"], ["Entry", 75, "var(--p-ac)"], ["Stop", 120, "var(--p-dn)"]].map(([n, y, col]) => `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="5 7" opacity=".4" vector-effect="non-scaling-stroke"/><text x="590" y="${y - 5}" text-anchor="end" fill="${col}" opacity=".6" font-size="12">${tr(n)}</text>`).join("");
+  const fd = d => String(d || "").replace(/:00$/, "").slice(0, 16),
+    cap = $i("nt-cap");
+  if (cap && !NT._hv) cap.textContent = cd && cd[0] && cd[0][4] ? `${tr("First candle")}: ${fd(cd[0][4])} · ${tr("Last")}: ${fd(cd[cd.length - 1][4])}` : "";
   const er = NTE[ntK()];
   if (er && !cd) svg += `<text x="10" y="144" fill="var(--p-mu)" font-size="11">${tr("No candles")}: ${er === 503 ? "no server key" : er === 401 ? "sign in again" : er === 404 ? "no data for this ticker" : er === 429 ? "limit, try later" : er}</text>`;
   $i("nt-ch").innerHTML = svg;
@@ -493,6 +505,12 @@ const NTC = {},
   NTE = {};
 const NTF = ["5min", "15min", "1h", "4h", "1day", "1week"],
   NTFL = { "5min": "5m", "15min": "15m", "1h": "1H", "4h": "4H", "1day": "1D", "1week": "1W" };
+const ntVis = () => {
+  const a = NTC[ntK()];
+  if (!a) return a;
+  const n = Math.max(10, Math.min(a.length, NT.zm || a.length));
+  return a.slice(-n);
+};
 const ntK = () => (NT.t || "").toUpperCase() + "|" + (NT.tf || "1day");
 async function ntCandles(t) {
   t = ntK();
@@ -517,6 +535,129 @@ document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-ntf]");
   if (!b) return;
   NT.tf = b.dataset.ntf;
+  NT.zm = 0;
   document.querySelectorAll("[data-ntf]").forEach(x => x.classList.toggle("on", x === b));
   ntUpd();
 });
+
+// Chart: drag the target / entry / stop lines, hover for open-high-low-close.
+{
+  const val = (svg, ev) => {
+      const r = svg.getBoundingClientRect(),
+        sc = NT._sc;
+      if (!sc || !r.height) return null;
+      const y = ((ev.clientY - r.top) / r.height) * 150;
+      return { v: sc.hi - ((y - 8) / 134) * sc.sp, y, px: ev.clientY - r.top, r };
+    },
+    near = (svg, ev) => {
+      const g = val(svg, ev);
+      if (!g) return null;
+      const c = ntCalc(),
+        sc = NT._sc,
+        pxOf = v => ((8 + ((sc.hi - v) / sc.sp) * 134) / 150) * g.r.height,
+        L = [["s", c.sOk ? c.s : null], ["g", c.tg], ["e", c.e]].filter(x => x[1] != null);
+      let best = null;
+      L.forEach(([k, v]) => {
+        const d = Math.abs(pxOf(v) - g.px);
+        if (d <= 14 && (!best || d < best.d)) best = { k, d };
+      });
+      return best && best.k;
+    },
+    setLine = (k, v) => {
+      const e = ntN(NT.e),
+        L = NT.dir !== "Short",
+        f = x => String(Math.max(0.01, +x.toFixed(2))),
+        $i = id => document.getElementById(id);
+      if (k === "e") {
+        NT.e = f(v);
+        $i("nt-e").value = NT.e;
+      } else if (k === "g") {
+        NT.g = f(v);
+        $i("nt-g").value = NT.g;
+      } else {
+        NT.s = f(v);
+        $i("nt-s").value = NT.s;
+        const c = ntCalc();
+        NT.pc = c.sOk ? Math.min(15, +(Math.abs(c.e - c.s) / c.e * 100).toFixed(1)) : 0;
+        $i("nt-sl").value = NT.pc;
+      }
+      ntUpd();
+      ntFace();
+    };
+  let drag = null;
+  document.addEventListener("pointerdown", ev => {
+    const svg = ev.target.closest && ev.target.closest("#nt-ch");
+    if (!svg) return;
+    let k = near(svg, ev);
+    const g = val(svg, ev);
+    if (!g) return;
+    if (!k) {
+      const c = ntCalc();
+      if (!c.e) k = "e";
+      else if (!c.sOk) k = "s";
+      else return;
+    }
+    ev.preventDefault();
+    drag = { k, svg };
+    NT._frz = { hi: NT._sc.hi, lo: NT._sc.lo };
+    svg.setPointerCapture && svg.setPointerCapture(ev.pointerId);
+    setLine(k, g.v);
+  });
+  document.addEventListener("pointermove", ev => {
+    const svg = drag ? drag.svg : ev.target.closest && ev.target.closest("#nt-ch");
+    if (!svg) return;
+    if (drag) {
+      const g = val(svg, ev);
+      if (g) setLine(drag.k, Math.min(NT._frz.hi, Math.max(NT._frz.lo, g.v)));
+      return;
+    }
+    const k = near(svg, ev),
+      c = ntCalc();
+    svg.style.cursor = k ? "ns-resize" : !c.e || !c.sOk ? "crosshair" : "default";
+    const cd = ntVis(),
+      cap = document.getElementById("nt-cap");
+    if (!cd || !cap) return;
+    const r = svg.getBoundingClientRect(),
+      i = Math.min(cd.length - 1, Math.max(0, Math.floor(((ev.clientX - r.left) / r.width) * cd.length))),
+      k2 = cd[i];
+    NT._hv = true;
+    cap.textContent = `${String(k2[4] || "").replace(/:00$/, "").slice(0, 16)}  ${tr("Open price")} ${k2[0].toFixed(2)} · ${tr("High price")} ${k2[1].toFixed(2)} · ${tr("Low price")} ${k2[2].toFixed(2)} · ${tr("Close price")} ${k2[3].toFixed(2)}`;
+  });
+  document.addEventListener("pointerleave", () => {}, true);
+  const end = () => {
+    if (drag) {
+      drag = null;
+      NT._frz = null;
+      ntUpd();
+    }
+  };
+  document.addEventListener("pointerup", end);
+  document.addEventListener("pointercancel", end);
+  document.addEventListener("pointerout", ev => {
+    if (ev.target.id === "nt-ch" && !drag) {
+      NT._hv = false;
+      ntUpd();
+    }
+  });
+}
+
+// Zoom: mouse wheel over the chart or the + / − buttons (how many candles are shown; the newest stay on the right).
+{
+  const zoom = dir => {
+    const a = NTC[ntK()];
+    if (!a) return;
+    const n = Math.max(10, Math.min(a.length, NT.zm || a.length));
+    NT.zm = Math.max(10, Math.min(a.length, Math.round(n * (dir > 0 ? 0.7 : 1.4))));
+    if (NT.zm >= a.length) NT.zm = 0;
+    ntUpd();
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-ntz]");
+    if (b) zoom(+b.dataset.ntz);
+  });
+  document.addEventListener("wheel", e => {
+    if (!(e.target.closest && e.target.closest("#nt-ch"))) return;
+    e.preventDefault();
+    zoom(e.deltaY < 0 ? 1 : -1);
+  }, { passive: false });
+}
