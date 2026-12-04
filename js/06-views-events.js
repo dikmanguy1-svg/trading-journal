@@ -198,7 +198,7 @@ function view() {
     return;
   }
   let h = "";
-  if (tab === "str") h = strPage();
+  if (tab === "str") h = document.documentElement.classList.contains("th-p") && typeof proStr === "function" ? proStr() : strPage();
   if (tab === "scan") h = scanPage();
   if (tab === "news") h = nwPage();
   if (tab === "pf") {

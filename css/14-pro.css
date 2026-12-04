@@ -1549,3 +1549,8 @@
 #pside .pbar { height: 8px; border-radius: 99px; background: var(--p-surf2); margin-top: 14px; overflow: hidden; direction: ltr; }
 #pside .pbar i { display: block; height: 100%; background: var(--p-ac); border-radius: 99px; }
 :root.th-p[data-tab="pulse"] .qn, :root.th-p[data-tab="pulse"] .q > b:first-child { display: none; }
+.pstd { margin-top: 16px; }
+.pstd > summary { cursor: pointer; font-weight: 700; }
+.pstr h2 { margin: 6px 0 12px; }
+.pstr #rules > p.mut, .pstd p.mut:not(.keep), .pstd > summary + div > p.mut { display: none; }
+.pstr #rules > h2 { font-size: 15px; }

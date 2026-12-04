@@ -455,3 +455,19 @@ function proSide() {
   }
   if (c.parentNode !== v) v.appendChild(c);
 }
+
+// Strategy page in the Pro look: your rules + a profile card; the long setup form is folded away.
+function proStr() {
+  const st = S.st || {},
+    sty = STY[st.style] ? tr(STY[st.style]) : tr("Not set"),
+    prof = (S.prof || []).map(k => tr(PRN[k] || k)).join(" · "),
+    pct = v => `${(v * 100).toFixed(v * 100 % 1 ? 1 : 0)}%`,
+    row = (a, b) => `<div class="pdp"><span>${a}</span><b>${b}</b></div>`,
+    full = strPage(),
+    rc = rulesCard(),
+    form = full.slice(0, full.length - rc.length - pcard().length),
+    rules = rc.replace('<div class="card" id="rules">', '<div id="rules">');
+  return `<div class="pdh ntw"><div class="card pstr"><small class="pdl">${tr("Your strategy")}</small><h2>${esc(prof || sty)}${prof ? ` <span class="mut">· ${esc(sty)}</span>` : ""}</h2>${rules}</div>
+  <div class="card pdk"><small class="pdl">${tr("Profile")}</small>${row(tr("Style"), esc(sty))}${row(tr("Risk per trade"), pct(S.set.mr))}${row(tr("Min reward / risk"), S.set.rr + ":1")}${row(tr("Max position size"), pct(S.set.al))}${row(tr("Tools chosen"), (st.tools || []).length + (st.custom || []).length)}</div></div>
+  <details class="card pstd"${S.qp || S.qs ? "" : " open"}><summary>${tr("Edit strategy")}</summary>${form.replace('<div class="card">', "<div>")}</details>`;
+}
