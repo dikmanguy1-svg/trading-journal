@@ -130,7 +130,8 @@ window.HE_EXT = {
   "Account balance": "יתרת החשבון",
   "this month": "החודש",
   "closed trades": "עסקאות",
-  "No trades yet. Log your first one and I will track your discipline here.": "עוד אין עסקאות. כשתרשום את הראשונה, אמדוד כאן את המשמעת שלך.",
+  "No trades yet. Log your first one and I will track your discipline here.":
+    "עוד אין עסקאות. כשתרשום את הראשונה, אמדוד כאן את המשמעת שלך.",
   "A stop on": "סטופ קבוע ב-",
   "of your trades.": "מהעסקאות שלך.",
   "Keep it that way.": "תמשיך ככה.",
@@ -277,6 +278,90 @@ window.HE_EXT = {
   "Market headlines": "כותרות השוק",
   "Headlines and earnings dates from Finnhub. Links open the original article.":
     "כותרות ומועדי דוחות מ-Finnhub. הקישורים פותחים את הכתבה המקורית.",
+  "Individual": "פרטי",
+  "Four plans for swing, day and long-term traders.":
+    "ארבע תוכניות לסוחרי סווינג, מסחר יומי וטווח ארוך.",
+  "See individual plans": "לתוכניות האישיות",
+  "Early access": "גישה מוקדמת",
+  "Team": "צוות",
+  "per trader / month": "לסוחר לחודש",
+  "Everything in Master for each trader, plus:": "כל מה שיש במאסטר לכל סוחר, ועוד:",
+  "Team lead dashboard": "מסך מנהל לצוות",
+  "Shared risk rules": "כללי סיכון משותפים",
+  "Roles and permissions": "הרשאות לפי תפקיד",
+  "Report export": "ייצוא דוחות",
+  "Organization": "ארגון",
+  "Custom": "בהתאמה אישית",
+  "Prop firms, funds, trading schools and courses, advisors and portfolio managers. More than 20 traders.":
+    "חברות פרופ, קרנות, בתי ספר וקורסים למסחר, יועצים ומנהלי תיקים. מעל 20 סוחרים.",
+  "Everything in Team, plus settings for your needs.": "כל מה שבצוות, ועוד הגדרות לפי הצורך.",
+  "Contact us": "דברו איתנו",
+  "14-day free trial on every paid plan. First 50 sign-ups: 3 months free, then 50% off for as long as you stay subscribed.":
+    "14 ימי ניסיון בכל תוכנית בתשלום. ל-50 הנרשמים הראשונים: 3 חודשים חינם, ואחר כך 50% הנחה כל עוד המנוי פעיל.",
+  "Individual plans only.": "המבצע לתוכניות האישיות בלבד.",
+  "Individual plans": "התוכניות האישיות",
+  "Professional trading journal · for traders and teams": "יומן מסחר מקצועי · לסוחרים ולצוותים",
+  "Every trade with its plan, risk and stop. A private trader gets a coach. A team lead gets one view of every trader.":
+    "כל עסקה עם התוכנית, הסיכון והסטופ שלה. סוחר פרטי מקבל מאמן. מנהל צוות מקבל תמונה אחת של כל הסוחרים.",
+  "For teams and organizations": "לצוותים ולארגונים",
+  "Not investment advice.": "לא ייעוץ השקעות.",
+  "Example: account balance card": "דוגמה: כרטיס יתרת החשבון",
+  "Example": "דוגמה",
+  "Stop on": "סטופ ב-",
+  "of trades": "מהעסקאות",
+  "What do you want to do?": "מה תרצו לעשות?",
+  "The same journal, and what each person needs to see.": "אותו יומן, ומה שכל אחד צריך לראות.",
+  "I trade": "אני סוחר",
+  "Run my trading seriously": "לנהל את המסחר שלי ברצינות",
+  "Journal, risk calculator, stop on every trade, reports, long-term portfolio and an AI coach.":
+    "יומן, מחשבון סיכון, סטופ בכל עסקה, דוחות, תיק לטווח ארוך ומאמן AI.",
+  "Swing": "סווינג",
+  "I run a team or an organization": "אני מנהל צוות או ארגון",
+  "See every trader in one place": "לראות את כל הסוחרים במקום אחד",
+  "Trading teams and small funds, prop firms, trading schools, advisors and portfolio managers.":
+    "צוותי מסחר וקרנות קטנות, חברות פרופ, בתי ספר למסחר, יועצים ומנהלי תיקים.",
+  "For the whole desk": "לשולחן כולו",
+  "One team lead screen: who risks too much, who trades without a stop, and who keeps the rules. Shared risk rules and a report for every trader.":
+    "מסך מנהל אחד: מי מסכן יותר מדי, מי עובד בלי סטופ ומי שומר על הכללים. כללי סיכון משותפים ודוח לכל סוחר.",
+  "Example team overview": "דוגמה: תמונת מצב של צוות",
+  "Rules broken": "שבר כללים",
+  "Trader A": "סוחר א׳",
+  "Trader B": "סוחר ב׳",
+  "Trader C": "סוחר ג׳",
+  "Example figures. The team lead screen is coming soon.": "נתונים לדוגמה. מסך המנהל בקרוב.",
+  "Teams and organizations": "צוותים וארגונים",
+  "Early access for teams opens soon. Tell us about your team and we will be in touch.":
+    "הגישה המוקדמת לצוותים נפתחת בקרוב. ספרו לנו על הצוות שלכם ונחזור אליכם.",
+  "Contact details are coming soon.": "פרטי יצירת קשר יפורסמו בקרוב.",
+  "Write to us": "כתבו לנו",
+  "Paid plans are not on sale yet.": "התוכניות בתשלום עוד לא במכירה.",
+  "One trade, one account, one desk": "עסקה אחת, חשבון אחד, שולחן שלם",
+  "Illustration: a trade with entry, stop and target; an account curve with and without stops; a team lead screen with twelve traders.":
+    "איור: עסקה עם כניסה, סטופ ויעד; גרף חשבון עם סטופ ובלי; מסך מנהל עם שנים-עשר סוחרים.",
+  "01 · One trade": "01 · עסקה אחת",
+  "Start to finish, on paper first.": "מההתחלה ועד הסוף, קודם על הנייר.",
+  "Entry, stop and target before you buy. Size from your risk. No stop, no save.":
+    "כניסה, סטופ ויעד לפני שקונים. גודל הפוזיציה מתוך הסיכון. בלי סטופ אין שמירה.",
+  "02 · Your account": "02 · החשבון שלך",
+  "Discipline compounds.": "משמעת מצטברת.",
+  "Every trade adds up. See your account with your rules, and what it looks like without a stop.":
+    "כל עסקה מצטרפת. ראו את החשבון עם החוקים שלכם, ואיך הוא נראה בלי סטופ.",
+  "03 · The whole desk": "03 · השולחן כולו",
+  "From one trader to the whole desk.": "מסוחר אחד לשולחן שלם.",
+  "The same journal for every trader. One screen for the team lead: risk, stops and rules.":
+    "אותו יומן לכל סוחר. מסך אחד למנהל הצוות: סיכון, סטופים וחוקים.",
+  "Desk": "שולחן",
+  "traders": "סוחרים",
+  "with a stop": "עם סטופ",
+  "risk alerts": "התראות סיכון",
+  "With a stop": "עם סטופ",
+  "Without a stop": "בלי סטופ",
+  "Every trade with its plan, risk and stop. For one trader, and for the whole desk.":
+    "כל עסקה עם התוכנית, הסיכון והסטופ שלה. לסוחר אחד, ולשולחן שלם.",
+  "Scroll to see the story": "גללו כדי לראות את הסיפור",
+  "Your account": "החשבון שלך",
+  "Same trades, no stops": "אותן עסקאות, בלי סטופים",
+  "You": "אתה",
   "Entry time": "שעת כניסה",
   "Exit time": "שעת יציאה",
   "Mistakes in this trade": "טעויות בעסקה הזו",
@@ -1287,5 +1372,12 @@ window.HE_EXT = {
     "אני יודע את הגבוה והנמוך של הפרה-מרקט ושל אתמול, והכניסה שלי לא צמודה אליהם?",
   "9 / 20 EMA (1-5 min)": "EMA 9 / 20 (1-5 דקות)",
   "Is price on the right side of the 9 and 20 EMA on the 1 or 5-minute chart?":
-    "המחיר בצד הנכון של EMA 9 ו-20 בגרף של 1 או 5 דקות?"
+    "המחיר בצד הנכון של EMA 9 ו-20 בגרף של 1 או 5 דקות?",
+  "Average R": "R ממוצע",
+  "Biggest drop from a high": "הירידה הגדולה מהשיא",
+  "Team lead": "ראש צוות",
+  "Your balance with open trades and long-term holdings, live. Your journal in your pocket.":
+    "היתרה שלך עם העסקאות הפתוחות וההשקעות לטווח ארוך, בזמן אמת. היומן שלך בכיס.",
+  "Price runs to the target. The trade closes at +2R, and the journal remembers why you took it.":
+    "המחיר רץ ליעד. העסקה נסגרת ב-‎+2R, והיומן זוכר למה נכנסת אליה."
 };
