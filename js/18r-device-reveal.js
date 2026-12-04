@@ -20,7 +20,7 @@
 
 // The made-up chart: 30 candles of history, then the trade's candles up to the target.
 const DVW = 520,
-  DVH = 230,
+  DVH = 360,
   DVN = 30, // history candles; the trade starts after them
   DVX = i => 6 + i * 9.2,
   DVY = v => DVH - ((v - 166) / 34) * DVH,
@@ -65,11 +65,11 @@ function dvChart() {
     }).join(""),
     x0 = DVX(DVN) - 2,
     ln = (v, col, lab, id) =>
-      `<g class="dvln" id="${id}"><line x1="${x0}" x2="${x0}" y1="${DVY(v)}" y2="${DVY(v)}" stroke="${col}" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${DVW - 6}" y="${DVY(v) - 6}" text-anchor="end" fill="${col}" font-size="12" font-weight="700">${esc(tr(lab))} $${v}</text></g>`,
+      `<g class="dvln" id="${id}"><line x1="${x0}" x2="${x0}" y1="${DVY(v)}" y2="${DVY(v)}" stroke="${col}" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${DVW - 6}" y="${DVY(v) - 6}" text-anchor="end" fill="${col}" font-size="13" font-weight="700">${esc(tr(lab))} $${v}</text></g>`,
     zone = (a, b, col, id) =>
       `<rect class="dvz" id="${id}" x="${x0}" y="${DVY(Math.max(a, b))}" width="0" height="${DVY(Math.min(a, b)) - DVY(Math.max(a, b))}" fill="${col}"/>`,
     ex = DVX(DVD.length - 1) + 3;
-  return `<svg viewBox="0 0 ${DVW} ${DVH}" preserveAspectRatio="none" aria-hidden="true">${zone(DVP.e, DVP.t, "rgba(154,215,168,.13)", "dvzt")}${zone(DVP.s, DVP.e, "rgba(242,128,110,.15)", "dvzs")}${k}${ln(DVP.t, "#f3d197", "Target", "dvlt")}${ln(DVP.e, "#f6ecde", "Entry", "dvle")}${ln(DVP.s, "#f2806e", "Stop", "dvls")}<g id="dvhit" opacity="0"><circle cx="${ex}" cy="${DVY(DVP.t)}" r="6" fill="#f3d197"/><circle cx="${ex}" cy="${DVY(DVP.t)}" r="13" fill="none" stroke="#f3d197" stroke-width="1.5"/><rect x="${ex - 84}" y="${DVY(DVP.t) + 12}" width="62" height="24" rx="12" fill="#9ad7a8"/><text x="${ex - 53}" y="${DVY(DVP.t) + 29}" text-anchor="middle" fill="#120c08" font-size="13" font-weight="800">+2.0R</text></g></svg>`;
+  return `<svg viewBox="0 0 ${DVW} ${DVH}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${zone(DVP.e, DVP.t, "rgba(154,215,168,.13)", "dvzt")}${zone(DVP.s, DVP.e, "rgba(242,128,110,.15)", "dvzs")}${k}${ln(DVP.t, "#f3d197", "Target", "dvlt")}${ln(DVP.e, "#f6ecde", "Entry", "dvle")}${ln(DVP.s, "#f2806e", "Stop", "dvls")}<g id="dvhit" opacity="0"><circle cx="${ex}" cy="${DVY(DVP.t)}" r="6" fill="#f3d197"/><circle cx="${ex}" cy="${DVY(DVP.t)}" r="13" fill="none" stroke="#f3d197" stroke-width="1.5"/><rect x="${ex - 84}" y="${DVY(DVP.t) + 12}" width="62" height="24" rx="12" fill="#9ad7a8"/><text x="${ex - 53}" y="${DVY(DVP.t) + 29}" text-anchor="middle" fill="#120c08" font-size="13" font-weight="800">+2.0R</text></g></svg>`;
 }
 // The account line on the dashboard screen.
 const DVLINE =
@@ -233,10 +233,24 @@ function dvFrame() {
     b.textContent =
       "$" + Math.round(10920 + 4000 * dvE(rm ? 1 : dvK(p, 0.58, 0.74))).toLocaleString("en-US");
 }
-addEventListener("scroll", () => requestAnimationFrame(dvFrame), { passive: true });
+// One drawing per screen frame, however many scroll events come in.
+let DVraf = 0,
+  DVw = innerWidth;
+const dvTick = () => {
+  if (DVraf) return;
+  DVraf = requestAnimationFrame(() => {
+    DVraf = 0;
+    dvFrame();
+  });
+};
+addEventListener("scroll", dvTick, { passive: true });
+// A phone's address bar changes only the height: no full redraw for that.
 addEventListener("resize", () => {
-  DVlast = -1;
-  dvFrame();
+  if (innerWidth !== DVw) {
+    DVw = innerWidth;
+    DVlast = -1;
+  }
+  dvTick();
 });
 let DVnode = null;
 new MutationObserver(() => {
