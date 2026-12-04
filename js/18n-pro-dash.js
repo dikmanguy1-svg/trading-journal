@@ -291,7 +291,7 @@ function proNew() {
     <input id="nt-sl" class="ntsl" type="range" min="0" max="15" step="0.1" value="${NT.pc}" aria-label="${tr("Stop distance")}">
     <div class="ntq ntt"><button type="button" class="sg" data-ntz="1" aria-label="Zoom in">+</button><button type="button" class="sg" data-ntz="-1" aria-label="Zoom out">−</button>${NTF.map(f => `<button type="button" class="sg${(NT.tf || "1day") === f ? " on" : ""}" data-ntf="${f}">${NTFL[f]}</button>`).join("")}</div>
     <div class="ntcap" id="nt-cap" dir="ltr"></div>
-    <svg id="nt-ch" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="${tr("Drag the lines to set entry, target and stop")}"></svg>
+    <div class="ntcw"><svg id="nt-ch" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="${tr("Drag the lines to set entry, target and stop")}"></svg><div id="nt-lb" dir="ltr"></div></div>
     <div class="ntg">${lbl("Shares", "–", "nt-sh")}${lbl("Position size", "–", "nt-ps")}${lbl("Risk", "–", "nt-rk")}${lbl("Reward / risk", "–", "nt-rr")}</div>
     <ul class="ntc">${ck.map((x, i) => `<li id="nt-c${i}"><i></i>${x}</li>`).join("")}</ul>
     <label>${tr("Reason for entry")}<textarea id="nt-th" rows="2">${esc(NT.th)}</textarea></label>
@@ -326,6 +326,7 @@ function ntUpd() {
     NT._tm = setTimeout(() => ntCandles(NT.t), 450);
   }
   let svg = "";
+  const labs = [];
   if ((e && lv.length > 1) || cd) {
     const all2 = cd ? lv.concat(cd.map(k => k.slice(0, 4)).flat()) : lv;
     let hi = Math.max(...all2),
@@ -349,8 +350,10 @@ function ntUpd() {
             return `<line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.4" vector-effect="non-scaling-stroke"/><rect x="${x - cw * 0.3}" width="${cw * 0.6}" y="${Math.min(Y(o), Y(k))}" height="${Math.max(1.5, Math.abs(Y(o) - Y(k)))}" fill="${col}"/>`;
           }).join("")
         : "",
-      ln = (v, nm, col) =>
-        `<line x1="0" x2="600" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/><text x="590" y="${Y(v) - 5}" text-anchor="end" fill="${col}" font-size="12" style="direction:ltr">${nm} ${$f(v, 2)}</text>`;
+      ln = (v, nm, col) => {
+        labs.push(`<span class="ntl" style="top:${(Y(v) / 150) * 100}%;color:${col}"><bdi>${esc(nm)}</bdi> <bdi>${$f(v, 2)}</bdi></span>`);
+        return `<line x1="0" x2="600" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>`;
+      };
     const zone = (a, b, col) =>
       `<rect x="0" width="600" y="${Math.min(Y(a), Y(b))}" height="${Math.abs(Y(a) - Y(b))}" fill="${col}" opacity=".13"/>`;
     svg =
@@ -361,13 +364,17 @@ function ntUpd() {
       (e ? ln(e, tr("Entry"), "var(--p-ac)") : "") +
       (c.sOk ? ln(c.s, tr("Stop"), "var(--p-dn)") : "");
   }
-  if (!svg) svg = [["Target", 30, "var(--p-up)"], ["Entry", 75, "var(--p-ac)"], ["Stop", 120, "var(--p-dn)"]].map(([n, y, col]) => `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="5 7" opacity=".4" vector-effect="non-scaling-stroke"/><text x="590" y="${y - 5}" text-anchor="end" fill="${col}" opacity=".6" font-size="12">${tr(n)}</text>`).join("");
+  if (!svg) svg = [["Target", 30, "var(--p-up)"], ["Entry", 75, "var(--p-ac)"], ["Stop", 120, "var(--p-dn)"]].map(([n, y, col]) => {
+    labs.push(`<span class="ntl" style="top:${(y / 150) * 100}%;color:${col};opacity:.6"><bdi>${tr(n)}</bdi></span>`);
+    return `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="5 7" opacity=".4" vector-effect="non-scaling-stroke"/>`;
+  }).join("");
   const fd = d => String(d || "").replace(/:00$/, "").slice(0, 16),
     cap = $i("nt-cap");
   if (cap && !NT._hv) cap.textContent = cd && cd[0] && cd[0][4] ? `${tr("First candle")}: ${fd(cd[0][4])} · ${tr("Last")}: ${fd(cd[cd.length - 1][4])}` : "";
   const er = NTE[ntK()];
-  if (er && !cd) svg += `<text x="10" y="144" fill="var(--p-mu)" font-size="11">${tr("No candles")}: ${er === 503 ? "no server key" : er === 401 ? "sign in again" : er === 404 ? "no data for this ticker" : er === 429 ? "limit, try later" : er}</text>`;
+  if (er && !cd) labs.push(`<span class="ntl ntle"><bdi>${tr("No candles")}: ${er === 503 ? "no server key" : er === 401 ? "sign in again" : er === 404 ? "no data for this ticker" : er === 429 ? "limit, try later" : er}</bdi></span>`);
   $i("nt-ch").innerHTML = svg;
+  $i("nt-lb").innerHTML = labs.join("");
   $i("nt-wk").innerHTML = document.querySelector(".pdw") ? "" : "";
   const bub = !NT.t.trim() ? tr("Pick a ticker.") : !c.e ? tr("Enter the price.") : !c.sOk ? tr("No stop, no trade. Set the stop first.") : c.sh < 1 ? tr("The stop is too far for your risk limit.") : `${tr("Risk")} ${$f(c.realRisk)} · ${(c.realRisk / S.set.pf * 100).toFixed(2)}% ${tr("of the account")}`;
   $i("nt-wb").textContent = bub;
