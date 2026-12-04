@@ -181,6 +181,14 @@ const realz = () => S.trades.reduce((a, t) => a + (t.x != null ? pnl(t) : 0), 0)
   inv = () => S.trades.reduce((a, t) => a + (t.x == null ? cost(t) : 0), 0),
   ltInvC = () => (S.lt && Array.isArray(S.lt.h) && S.lt.h.length ? ltTot().inv : 0),
   cash = () => acct() - inv() - ltInvC();
+// The account value right now (4.12): account size + open trades at the live price
+// + long-term holdings' profit. One number for every place that shows the account total
+// (top card, Pro dashboard balance, deposits and currency). Open trades without a price count as 0.
+function acctNow() {
+  const f = S.trades.reduce((a, t) => a + (fl(t) || 0), 0),
+    L = S.lt && Array.isArray(S.lt.h) && S.lt.h.length ? ltTot() : null;
+  return acct() + f + (L ? L.pl : 0);
+}
 // The risk calculator (position size from account, risk and stop).
 function calc() {
   const A = acct(),

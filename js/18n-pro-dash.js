@@ -23,19 +23,28 @@ document.addEventListener("click", e => {
 });
 function proDash() {
   if (!document.documentElement.classList.contains("th-p")) return "";
-  const cl = S.trades.filter(t => t.x != null).sort((a, b) => (a.d < b.d ? -1 : 1)),
+  // Closed trades in the order they closed (exit date), like the monthly report (4.12).
+  const xdOf = t => t.xd || t.d,
+    cl = S.trades.filter(t => t.x != null).sort((a, b) => (xdOf(a) < xdOf(b) ? -1 : 1)),
     P = cl.map(pnl),
-    bal = acct(),
-    mo = new Date().toISOString().slice(0, 7),
-    mp = cl.filter(t => t.d.slice(0, 7) === mo).reduce((s, t) => s + pnl(t), 0),
-    mpc = S.set.pf ? (mp / S.set.pf) * 100 : 0,
+    // The balance is the account value now: open trades at the live price and long-term included,
+    // the same number as the top card (acctNow in js/04), so it moves with the prices.
+    bal = acctNow(),
+    mo = dkey(new Date()).slice(0, 7),
+    mp = cl.filter(t => xdOf(t).slice(0, 7) === mo).reduce((s, t) => s + pnl(t), 0),
+    // This month's % is on the account at the start of the month, not the starting size.
+    mb = acct() - mp,
+    mpc = mb > 0 ? (mp / mb) * 100 : 0,
     Rs = cl.map(aR).filter(x => x != null),
     avR = Rs.length ? Rs.reduce((a, b) => a + b, 0) / Rs.length : null,
     withStop = S.trades.filter(t => t.s != null).length,
     stopPc = S.trades.length ? Math.round((withStop / S.trades.length) * 100) : null;
   // The equity line: account value after each closed trade.
   let c = S.set.pf;
-  const pts = [c, ...P.map(p => (c += p))],
+  const pts = [c, ...P.map(p => (c += p))];
+  // The last point is the account now (open trades and long-term at today's prices).
+  if (Math.abs(bal - c) > 0.005) pts.push(bal);
+  const
     W = 600,
     H = 230,
     pad = 14,
@@ -71,7 +80,7 @@ function proDash() {
     pk = Math.max(pk, v);
     dd = Math.min(dd, pk ? ((v - pk) / pk) * 100 : 0);
   });
-  const mcl = cl.filter(t => t.d.slice(0, 7) === mo),
+  const mcl = cl.filter(t => xdOf(t).slice(0, 7) === mo),
     tile = (l, v, sub, cls) =>
       `<div class="card pds"><small class="pdl">${l}</small><div class="pdv ${cls || ""}" data-nt><bdi>${v}</bdi></div><small class="mut">${sub}</small></div>`,
     tiles =
@@ -252,10 +261,11 @@ function ntCalc() {
     s = ntN(NT.s),
     sOk = e != null && s != null && (L ? s < e : s > e),
     g0 = ntN(NT.g),
-    risk$ = S.set.pf * S.set.mr,
+    // Risk and size on the current account (size + closed P&L), like the risk calculator (4.12).
+    risk$ = acct() * S.set.mr,
     per = sOk ? Math.abs(e - s) : null,
     byRisk = per ? Math.floor(risk$ / per) : 0,
-    byAlloc = e ? Math.floor((S.set.pf * S.set.al) / e) : 0,
+    byAlloc = e ? Math.floor((acct() * S.set.al) / e) : 0,
     sh = sOk ? Math.max(0, Math.min(byRisk, byAlloc)) : 0,
     tg = g0 != null ? g0 : sOk ? e + (L ? 1 : -1) * per * S.set.rr : null,
     realRisk = sOk ? sh * per : 0,
@@ -267,7 +277,7 @@ function ntCalc() {
       sOk,
       sOk && realRisk <= risk$ * 1.0001,
       sOk && gOk && rr >= S.set.rr * 0.999,
-      sOk && pos <= S.set.pf * S.set.al * 1.0001
+      sOk && pos <= acct() * S.set.al * 1.0001
     ] };
 }
 function proNew() {
@@ -298,7 +308,7 @@ function proNew() {
     <div class="ntf"><button class="cta" id="nt-go" type="submit" disabled>${tr("Save trade")}</button><small id="nt-msg" class="mut"></small></div>
   </form>
   <div class="card pdk"><small class="pdl">Wick</small><div class="pdkr"><svg class="pdw" id="nt-wk" viewBox="0 0 64 100" aria-hidden="true"></svg><p class="pdbb" id="nt-wb"></p></div>
-  <div class="pdp"><span>${tr("Max risk per trade")}</span><b data-nt>${$f(S.set.pf * S.set.mr)}</b></div><div class="pdp"><span>${tr("Account")}</span><b data-nt>${$f(acct())}</b></div></div></div>`;
+  <div class="pdp"><span>${tr("Max risk per trade")}</span><b data-nt>${$f(acct() * S.set.mr)}</b></div><div class="pdp"><span>${tr("Account")}</span><b data-nt>${$f(acct())}</b></div></div></div>`;
 }
 function ntUpd() {
   const f = document.getElementById("ntf");

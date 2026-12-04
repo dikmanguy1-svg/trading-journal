@@ -492,7 +492,7 @@ function hs() {
     net = P.reduce((a, b) => a + b, 0) + (fl2 || 0);
   const LT = ltD().h.length ? ltTot() : null,
     ltv = LT ? LT.val : 0,
-    tA = acct() + (fl2 || 0) + (LT ? LT.pl : 0),
+    tA = acctNow(),
     tI = inv() + (fl2 || 0) + ltv;
   const ac = `<div class="hsa"><span>Account</span><b>${$f(tA)}</b></div><div><span>Invested</span><b>${$f(tI)} <small>${((tI / tA) * 100).toFixed(0)}%</small></b></div>${LT ? `<div><span>Long-term value</span><b>${$f(ltv)}</b></div>` : ""}<div><span>Free cash</span><b class="${cash() < 0 ? "neg" : ""}">${$f(cash())}</b></div>`;
   const tot = net + (LT ? LT.pl : 0),

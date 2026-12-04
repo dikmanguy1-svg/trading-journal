@@ -75,10 +75,7 @@ function fxName(c) {
 const fxSign = (v, c) => (v > 0 ? "+" : v < 0 ? "−" : "") + fxMoney(Math.abs(v), c);
 // The whole account now, in $ (like the top card: account + open trades + long-term).
 function fxVal() {
-  const q = S.trades.map(fl).filter(x => x != null),
-    f = q.reduce((a, b) => a + b, 0),
-    L = ltD().h.length ? ltTot() : null;
-  return acct() + f + (L ? L.pl : 0);
+  return acctNow();
 }
 // Net deposits $ (deposits minus withdrawals).
 const fxNet = () => fxD().d.reduce((s, r) => s + fxSg(r), 0);
