@@ -2,8 +2,8 @@
  * 12-login.css — part of the TradeInk styles.
  *
  * The sign-in window (js/18e-login.js), in the site design (12.11):
- * green top with the logo and title (60%), a soft cream sheet with the form (30%),
- * purple for the main button and the focus ring (10%). Fonts: Young Serif / Suez One, Figtree / Heebo.
+ * espresso top with the logo and title (60%), a soft cream sheet with the form (30%),
+ * amber for the main button and the focus ring (10%), like the Pro design and the landing (5.12). Fonts: Young Serif / Suez One, Figtree / Heebo.
  * Phone: full screen, the cream sheet rises from the bottom. Computer: a centered card.
  *
  * The css/*.css files are loaded in order by index.html. Order matters: later rules win.
@@ -21,25 +21,25 @@ body.lg-on {
 .lgov {
   position: absolute;
   inset: 0;
-  background: rgba(6, 18, 14, 0.7);
+  background: rgba(15, 10, 7, 0.74);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 .lgd {
-  --lgink: #0f2620;
-  --lgmut: rgba(15, 38, 32, 0.68);
-  --lgln: rgba(15, 38, 32, 0.16);
-  --lglv: #b8a4ff;
-  --lgpen: #5a3fc0;
+  --lgink: #1a120c;
+  --lgmut: rgba(42, 29, 20, 0.68);
+  --lgln: rgba(42, 29, 20, 0.16);
+  --lglv: #e3a857;
+  --lgpen: #8a5a1c;
   position: relative;
   width: min(440px, 100% - 32px);
   max-height: calc(100% - 32px);
   overflow: auto;
   color: #f2ebdc;
   background:
-    radial-gradient(90% 55% at 100% 0%, rgba(184, 164, 255, 0.16), rgba(184, 164, 255, 0) 70%),
+    radial-gradient(90% 55% at 100% 0%, rgba(227, 168, 87, 0.16), rgba(227, 168, 87, 0) 70%),
     radial-gradient(80% 50% at 0% 0%, rgba(242, 235, 220, 0.07), rgba(242, 235, 220, 0) 70%),
-    #0f2620;
+    #1a120c;
   border-radius: 30px;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   font-family: Figtree, Heebo, system-ui, sans-serif;
@@ -51,7 +51,7 @@ body.lg-on {
     transform: translateY(14px) scale(0.98);
   }
 }
-/* Green top: language, logo, close, title. */
+/* Espresso top: language, logo, close, title. */
 .lgtop {
   display: flex;
   align-items: center;
@@ -78,7 +78,7 @@ body.lg-on {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #b8a4ff;
+  color: #e3a857;
 }
 .lgbrand b {
   font:
@@ -86,14 +86,14 @@ body.lg-on {
     "Suez One",
     Georgia,
     serif;
-  color: #0f2620;
+  color: #1a120c;
   background: #f4efe5;
   border-radius: 10px;
   padding: 3px 10px 4px;
 }
 .lgbrand i {
   font-style: normal;
-  color: #7c5ce6;
+  color: #b87a2c;
 }
 .lgx {
   border: 0;
@@ -109,7 +109,7 @@ body.lg-on {
 .lgx:hover {
   background: rgba(242, 235, 220, 0.1);
 }
-.lgd h2 {
+:root #lgw .lgd h2 {
   font:
     400 clamp(32px, 7.5vw, 40px) / 1.08 "Young Serif",
     "Suez One",
@@ -118,7 +118,7 @@ body.lg-on {
   margin: 0 26px 6px;
   color: #f2ebdc;
 }
-.lgd h2:lang(he) {
+:root #lgw .lgd h2:lang(he) {
   font-family: "Suez One", Georgia, serif;
 }
 .lgsub {
@@ -130,7 +130,7 @@ body.lg-on {
   background: #f4efe5;
   color: var(--lgink);
   border-radius: 28px 28px 0 0;
-  border-top: 3px solid #b8a4ff;
+  border-top: 3px solid #e3a857;
   padding: 24px 24px 20px;
 }
 .lgfld {
@@ -147,8 +147,8 @@ body.lg-on {
     box-shadow 0.2s;
 }
 .lgfld:focus-within {
-  border-color: #7c5ce6;
-  box-shadow: 0 0 0 4px rgba(184, 164, 255, 0.35);
+  border-color: #b87a2c;
+  box-shadow: 0 0 0 4px rgba(227, 168, 87, 0.35);
 }
 .lgfld svg {
   width: 20px;
@@ -174,7 +174,7 @@ body.lg-on {
   outline: none;
 }
 .lgfld input::placeholder {
-  color: rgba(15, 38, 32, 0.5);
+  color: rgba(42, 29, 20, 0.5);
 }
 .lgeye {
   border: 0;
@@ -184,10 +184,10 @@ body.lg-on {
   border-radius: 8px;
 }
 .lgeye:hover {
-  background: rgba(15, 38, 32, 0.06);
+  background: rgba(42, 29, 20, 0.06);
 }
 .lgeye[aria-pressed="true"] svg {
-  stroke: #7c5ce6;
+  stroke: #b87a2c;
 }
 .lgrow {
   display: flex;
@@ -207,7 +207,7 @@ body.lg-on {
 .lgrem input {
   width: 18px;
   height: 18px;
-  accent-color: #1d7a4c;
+  accent-color: #b87a2c;
 }
 .lglink {
   border: 0;
@@ -219,7 +219,7 @@ body.lg-on {
     sans-serif;
   padding: 4px 2px;
   text-decoration: underline;
-  text-decoration-color: rgba(90, 63, 192, 0.35);
+  text-decoration-color: rgba(184, 122, 44, 0.35);
   text-underline-offset: 3px;
 }
 .lglink:hover {
@@ -236,7 +236,7 @@ body.lg-on {
 .lgmsg.ok {
   color: #1d7a4c;
 }
-/* The main button is the site's purple button. */
+/* The main button is amber, like the landing buttons. */
 .lgbtn {
   width: 100%;
   border: 0;
@@ -246,12 +246,12 @@ body.lg-on {
     700 17px Figtree,
     Heebo,
     sans-serif;
-  color: #0f2620;
-  background: #b8a4ff;
-  box-shadow: 0 10px 24px -12px rgba(90, 63, 192, 0.6);
+  color: #1a120c;
+  background: #e3a857;
+  box-shadow: 0 10px 24px -12px rgba(184, 122, 44, 0.6);
 }
 .lgbtn:hover {
-  background: #cdbfff;
+  background: #f3d197;
 }
 .lgbtn:disabled,
 .lggo:disabled {
@@ -279,7 +279,7 @@ body.lg-on {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border: 1.5px solid rgba(15, 38, 32, 0.25);
+  border: 1.5px solid rgba(42, 29, 20, 0.25);
   background: transparent;
   color: var(--lgink);
   border-radius: 999px;
@@ -290,7 +290,7 @@ body.lg-on {
     sans-serif;
 }
 .lggo:hover {
-  background: rgba(15, 38, 32, 0.05);
+  background: rgba(42, 29, 20, 0.05);
 }
 .lggo svg {
   width: 20px;
@@ -307,20 +307,20 @@ body.lg-on {
   font-size: 12.5px;
   color: var(--lgmut);
 }
-.lgfine a {
-  color: var(--lgink);
+:root #lgw .lgfine a {
+  color: #8a5a1c;
 }
 .lgd :focus-visible {
-  outline: 3px solid #7c5ce6;
+  outline: 3px solid #b87a2c;
   outline-offset: 2px;
 }
 .lgtop :focus-visible {
-  outline-color: #b8a4ff;
+  outline-color: #e3a857;
 }
 .lgfld input:focus-visible {
   outline: none;
 }
-/* Phone: full screen. Green top, the cream sheet fills the rest. */
+/* Phone: full screen. Espresso top, the cream sheet fills the rest. */
 @media (max-width: 560px) {
   .lgd {
     width: 100%;
