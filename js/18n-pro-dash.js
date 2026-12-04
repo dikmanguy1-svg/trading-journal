@@ -321,7 +321,10 @@ function ntUpd() {
   const e = c.e,
     lv = [c.tg, e, c.sOk ? c.s : null].filter(x => x != null),
     cd = ntVis();
-  if (NT.t.length > 1 && cd === undefined) ntCandles(NT.t);
+  if (NT.t.length > 0 && cd === undefined) {
+    clearTimeout(NT._tm);
+    NT._tm = setTimeout(() => ntCandles(NT.t), 450);
+  }
   let svg = "";
   if ((e && lv.length > 1) || cd) {
     const all2 = cd ? lv.concat(cd.map(k => k.slice(0, 4)).flat()) : lv;
@@ -413,13 +416,13 @@ document.addEventListener("click", e => {
   if (e0 && NT.pc > 0) NT.s = (e0 * (1 - (NT.dir === "Short" ? -1 : 1) * NT.pc / 100)).toFixed(2);
   view();
 });
-document.addEventListener("submit", e => {
+document.addEventListener("submit", async e => {
   if (e.target.id !== "ntf") return;
   e.preventDefault();
   const c = ntCalc();
   if (!(NT.t.trim() && c.e && c.sOk && c.sh > 0)) return;
   if (!tk(NT.t)) return;
-  if (dkey(new Date()) && dayLim() && !confirm(tr(dayLim()) + " " + tr("Add this trade anyway?"))) return;
+  if (dkey(new Date()) && dayLim() && !(await cf(tr(dayLim()) + " " + tr("Add this trade anyway?")))) return;
   S.trades.push({
     id: "t" + Date.now(),
     d: dkey(new Date()),
@@ -519,7 +522,14 @@ async function ntCandles(t) {
   try {
     const r = await fetch(`${CO_URL}/candles?s=${encodeURIComponent(NT.t.toUpperCase())}&i=${NT.tf || "1day"}`, { headers: { Authorization: "Bearer " + (await U.getIdToken()) } }),
       d = r.ok ? await r.json() : null;
-    if (d && Array.isArray(d.c) && d.c.length) NTC[t] = d.c;
+    if (d && Array.isArray(d.c) && d.c.length) {
+      NTC[t] = d.c;
+      const ei = document.getElementById("nt-e");
+      if (ei && !NT.e && t === ntK()) {
+        NT.e = String(+d.c[d.c.length - 1][3].toFixed(2));
+        ei.value = NT.e;
+      }
+    }
     else {
       NTE[t] = r.status;
       if (r.status === 429 || r.status >= 500) delete NTC[t];

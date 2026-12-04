@@ -112,9 +112,45 @@ function tr(s) {
   return r === m[2] ? s : m[1] + r + m[3];
 }
 // Translated confirm / prompt / alert.
-const cf = m => confirm(tr(m)),
+// They open our own styled dialog and return a Promise: use "await cf(...)" inside an async function.
+const cf = m => dlgAsk(tr(m), true),
   pr = m => prompt(tr(m)),
-  al = m => alert(tr(m));
+  al = m => dlgAsk(tr(m), false);
+function dlgAsk(msg, two) {
+  return new Promise(res => {
+    const prev = document.activeElement,
+      w = document.createElement("div");
+    w.className = "dlgw";
+    w.innerHTML = `<div class="dlg" role="alertdialog" aria-modal="true"><p></p><div class="dlb">${two ? `<button type="button" class="gh" data-r="0">${esc(tr("Cancel"))}</button>` : ""}<button type="button" class="cta" data-r="1">${esc(tr("OK"))}</button></div></div>`;
+    w.querySelector("p").textContent = msg;
+    const key = e => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        done(false);
+      } else if (e.key === "Tab") {
+        const b = [...w.querySelectorAll("button")];
+        e.preventDefault();
+        b[(b.indexOf(document.activeElement) + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+      }
+    };
+    const done = v => {
+      document.removeEventListener("keydown", key, true);
+      w.remove();
+      try {
+        if (prev && prev.focus) prev.focus();
+      } catch (e) {}
+      res(v);
+    };
+    w.addEventListener("click", e => {
+      const b = e.target.closest("button[data-r]");
+      if (b) done(b.dataset.r === "1");
+      else if (e.target === w && two) done(false);
+    });
+    document.addEventListener("keydown", key, true);
+    document.body.appendChild(w);
+    w.querySelector('button[data-r="1"]').focus();
+  });
+}
 // Translate one text node.
 function trText(n) {
   const p = n.parentElement;

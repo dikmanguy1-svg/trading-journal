@@ -171,7 +171,7 @@ async function onUser(u) {
       } else if (
         LOCAL &&
         hasData(clean(LOCAL)) &&
-        cf("Upload the journal saved on this device to your new account?")
+        (await cf("Upload the journal saved on this device to your new account?"))
       ) {
         S = carry(clean(LOCAL));
         cloudReady = true;

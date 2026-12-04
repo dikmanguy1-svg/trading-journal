@@ -870,3 +870,34 @@ details[open] > summary {
     grid-column: 1 / -1;
   }
 }
+
+/* Our own confirm / alert dialog (replaces the browser's) */
+.dlgw {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.dlg {
+  width: min(380px, 100%);
+  background: var(--paper, #fff);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6);
+}
+.dlg p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.dlb {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}

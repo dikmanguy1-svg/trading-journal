@@ -537,7 +537,7 @@ document.addEventListener(
   },
   true
 );
-document.addEventListener("click", e => {
+document.addEventListener("click", async e => {
   const b = e.target.closest("button"),
     n = e.target.closest("[data-n]");
   if (n) {
@@ -563,7 +563,7 @@ document.addEventListener("click", e => {
     S.scr = { t: "", a: Array(QS().length).fill(null) };
   } else if (a === "tj") {
     // Daily limits (js/18h): stop for today when the max loss or max trades is reached.
-    if (dayLim() && !confirm(tr(dayLim()) + " " + tr("Add this trade anyway?"))) return;
+    if (dayLim() && !(await cf(tr(dayLim()) + " " + tr("Add this trade anyway?")))) return;
     const r = calc();
     S.trades.push({
       id: "t" + Date.now(),
@@ -634,7 +634,7 @@ document.addEventListener("click", e => {
     } catch (e) {}
     return view();
   } else if (a === "ro") {
-    if (!cf("Reopen this trade? The exit price, exit type and exit reason will be cleared."))
+    if (!(await cf("Reopen this trade? The exit price, exit type and exit reason will be cleared.")))
       return;
     const t = S.trades.find(t => t.id === id);
     if (t) {
@@ -644,7 +644,7 @@ document.addEventListener("click", e => {
       t.xr = "";
     }
   } else if (a === "dl") {
-    if (!cf("Delete this trade?")) return;
+    if (!(await cf("Delete this trade?"))) return;
     S.trades = S.trades.filter(t => t.id !== id);
   } else if (a === "cl") {
     clOpen(id);
@@ -694,7 +694,7 @@ document.addEventListener("click", e => {
     if (!v || S.rules.length >= RMAX) return;
     S.rules.push({ id: "r" + Date.now().toString(36), t: v });
   } else if (a === "rdl") {
-    if (!cf("Delete this rule? Trades that were marked with it will show “deleted rule”.")) return;
+    if (!(await cf("Delete this rule? Trades that were marked with it will show “deleted rule”."))) return;
     (S.rules || []).splice(+id, 1);
   } else if (a === "trb") {
     const t = S.trades.find(x => x.id === id),
@@ -730,7 +730,7 @@ document.addEventListener("click", e => {
       toast("Pick a trader type, a style or at least one tool first");
       return;
     }
-    if ((S.qp || S.qs) && !cf("Replace your current questions with new ones?")) return;
+    if ((S.qp || S.qs) && !(await cf("Replace your current questions with new ones?"))) return;
     const dr = buildQ();
     if (dr > 0) {
       toast(
@@ -754,7 +754,7 @@ document.addEventListener("click", e => {
       fixA(id);
     }
   } else if (a === "qr") {
-    if (!cf("Restore the default questions?")) return;
+    if (!(await cf("Restore the default questions?"))) return;
     if (id === "pulse") S.qp = null;
     else S.qs = null;
     fixA(id);
@@ -883,7 +883,7 @@ document.addEventListener("change", e => {
     if (k !== "cth" && k !== "tth" && k !== "txr") view();
   }
 });
-document.addEventListener("submit", e => {
+document.addEventListener("submit", async e => {
   if (e.target.id !== "tf") return;
   e.preventDefault();
   const v = Object.fromEntries(new FormData(e.target));
@@ -892,7 +892,7 @@ document.addEventListener("submit", e => {
   if (
     v.d === dkey(new Date()) &&
     dayLim() &&
-    !confirm(tr(dayLim()) + " " + tr("Add this trade anyway?"))
+    !(await cf(tr(dayLim()) + " " + tr("Add this trade anyway?")))
   )
     return;
   S.trades.push({

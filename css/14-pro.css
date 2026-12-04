@@ -1568,3 +1568,11 @@
 .ntq.ntt button.sg.on { background: var(--p-ac) !important; color: var(--p-acx) !important; border-color: var(--p-ac) !important; }
 .ntcap { font-size: 12px; color: var(--p-mu); min-height: 18px; margin: 8px 0 0; text-align: start; }
 #nt-ch { touch-action: none; user-select: none; }
+:root.th-p:not(.ay-c) .dlg {
+  background: var(--p-nav);
+  color: var(--p-tx);
+  border-color: var(--p-line);
+}
+:root.th-p:not(.ay-c) .dlgw {
+  backdrop-filter: none;
+}

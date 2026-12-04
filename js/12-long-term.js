@@ -411,7 +411,7 @@ const ltStale = () =>
   ltD().h.filter(
     h => h.t && !(S.px && S.px[h.t] != null && S.pxT && Date.now() - S.pxT[h.t] < 18e5)
   );
-document.addEventListener("click", e => {
+document.addEventListener("click", async e => {
   const b = e.target.closest && e.target.closest("[data-l]");
   if (!b || b.tagName !== "BUTTON") return;
   const a = b.dataset.l,
@@ -445,7 +445,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (a === "hd") {
-    if (!cf("Delete this holding and its deposit log?")) return;
+    if (!(await cf("Delete this holding and its deposit log?"))) return;
     L.h = L.h.filter(x => x !== h);
     ltX = null;
   } else if (a === "da") {

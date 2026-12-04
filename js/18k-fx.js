@@ -239,7 +239,7 @@ document.addEventListener("submit", e => {
   if (n) n.focus();
 });
 // Change the rate, the home currency, the sync.
-document.addEventListener("change", e => {
+document.addEventListener("change", async e => {
   const el = e.target.closest && e.target.closest("[data-fx]");
   if (!el) return;
   const F = fxD(),
@@ -248,9 +248,9 @@ document.addEventListener("change", e => {
     if (!FXC.includes(el.value)) return;
     if (
       F.d.some(r => r.m) &&
-      !cf(
+      !(await cf(
         "Changing the home currency replaces the rates you typed with the rates of each day. Continue?"
-      )
+      ))
     ) {
       el.value = F.cur;
       return;
@@ -273,7 +273,7 @@ document.addEventListener("change", e => {
   fxLoad();
 });
 // Delete a row, or go back to the rate of that day.
-document.addEventListener("click", e => {
+document.addEventListener("click", async e => {
   const el = e.target.closest && e.target.closest("button[data-fx]");
   if (!el) return;
   const F = fxD(),
@@ -281,7 +281,7 @@ document.addEventListener("click", e => {
     i = F.d.findIndex(x => x.id === el.dataset.id);
   if (i < 0) return;
   if (k === "del") {
-    if (!cf("Delete this row?")) return;
+    if (!(await cf("Delete this row?"))) return;
     F.d.splice(i, 1);
     fxSyncAcct();
   } else if (k === "auto") ((F.d[i].m = false), (F.d[i].r = null));
