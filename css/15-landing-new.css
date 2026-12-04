@@ -1058,3 +1058,82 @@ button.lcdown {
   inset: auto;
   margin: 0 auto 40px;
 }
+
+/* Drawn by the scroll: candles, plan rows, result, traders. */
+.lc.dv {
+  height: 900vh;
+}
+.dvk {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.dvk.on {
+  opacity: 1;
+}
+.dvln text {
+  opacity: 0;
+}
+.dvr {
+  opacity: 0.18;
+  transform: translateX(-0.6em);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+[dir="rtl"] .dvr {
+  transform: translateX(0.6em);
+}
+.dvr.on {
+  opacity: 1;
+  transform: none;
+}
+.dvok,
+.dvres {
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.dvok.on,
+.dvres.on {
+  opacity: 1;
+  transform: none;
+}
+.dvok {
+  margin-top: auto;
+}
+.dvside .dvres {
+  margin-top: 0.4em;
+  border: 0;
+  padding: 0.5em 0.8em;
+  border-radius: 0.6em;
+  background: rgba(154, 215, 168, 0.12);
+}
+#dvline {
+  stroke-dashoffset: 0;
+}
+.dvtr {
+  opacity: 0;
+  transform: translateY(1em) scale(0.96);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+.dvtr.on {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .lc.dv {
+    height: 760vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc.dv {
+    height: auto;
+  }
+}
+:root.ay-m .lc.dv {
+  height: auto;
+}

@@ -1377,5 +1377,7 @@ window.HE_EXT = {
   "Biggest drop from a high": "הירידה הגדולה מהשיא",
   "Team lead": "ראש צוות",
   "Your balance with open trades and long-term holdings, live. Your journal in your pocket.":
-    "היתרה שלך עם העסקאות הפתוחות וההשקעות לטווח ארוך, בזמן אמת. היומן שלך בכיס."
+    "היתרה שלך עם העסקאות הפתוחות וההשקעות לטווח ארוך, בזמן אמת. היומן שלך בכיס.",
+  "Price runs to the target. The trade closes at +2R, and the journal remembers why you took it.":
+    "המחיר רץ ליעד. העסקה נסגרת ב-‎+2R, והיומן זוכר למה נכנסת אליה."
 };
