@@ -356,6 +356,12 @@ window.HE_EXT = {
   "risk alerts": "התראות סיכון",
   "With a stop": "עם סטופ",
   "Without a stop": "בלי סטופ",
+  "Every trade with its plan, risk and stop. For one trader, and for the whole desk.":
+    "כל עסקה עם התוכנית, הסיכון והסטופ שלה. לסוחר אחד, ולשולחן שלם.",
+  "Scroll to see the story": "גללו כדי לראות את הסיפור",
+  "Your account": "החשבון שלך",
+  "Same trades, no stops": "אותן עסקאות, בלי סטופים",
+  "You": "אתה",
   "Entry time": "שעת כניסה",
   "Exit time": "שעת יציאה",
   "Mistakes in this trade": "טעויות בעסקה הזו",
