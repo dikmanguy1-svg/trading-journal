@@ -677,7 +677,6 @@ button.lcdown {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  will-change: transform;
 }
 .dvlap {
   position: absolute;
@@ -697,7 +696,6 @@ button.lcdown {
     0 0 0 0.25em #1c1612,
     0 3em 6em rgba(0, 0, 0, 0.55),
     0 0 8em rgba(227, 168, 87, 0.12);
-  will-change: transform;
 }
 /* The lid's back: shows while it is closed. */
 .dvlid::after {
@@ -981,7 +979,6 @@ button.lcdown {
     0 2.4em 5em rgba(0, 0, 0, 0.65);
   opacity: 0;
   transform-style: preserve-3d;
-  will-change: transform, opacity;
 }
 .dvphs {
   height: 100%;
@@ -1065,7 +1062,6 @@ button.lcdown {
 }
 .dvk {
   opacity: 0;
-  transition: opacity 0.25s;
 }
 .dvk.on {
   opacity: 1;
@@ -1136,4 +1132,16 @@ button.lcdown {
 }
 :root.ay-m .lc.dv {
   height: auto;
+}
+
+/* Phones: the address bar grows and shrinks while scrolling; "svh" keeps the stage still. */
+@supports (height: 100svh) {
+  .dv .lcs {
+    height: 100svh;
+  }
+}
+/* Sharper text inside the 3D laptop. */
+.dvstage {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
 }
