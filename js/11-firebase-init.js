@@ -31,6 +31,13 @@ async function fbInit() {
       }
     };
     au.onAuthStateChanged(fbm.auth, onUser);
+    // If Firebase does not answer, stop waiting after a while and show the normal page.
+    setTimeout(() => {
+      if (AUTHP) {
+        AUTHP = false;
+        view();
+      }
+    }, 8000);
   } catch (e) {
     $("sv").textContent = "Accounts are unavailable right now.";
     $("au").hidden = true;

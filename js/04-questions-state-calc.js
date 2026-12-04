@@ -79,7 +79,23 @@ function qblock(key) {
 }
 // UI state: the open tab and a few open/closed panels.
 let setOpen = true,
-  tab = "str",
+  // Back to the same tab after a refresh (this browser tab only).
+  tab = (() => {
+    try {
+      const t = sessionStorage.getItem("tj_tab");
+      return ["str", "pulse", "dash", "scr", "calc", "nt", "jr", "mon", "wl", "scan", "news", "pf"].includes(t) ? t : "str";
+    } catch (e) {
+      return "str";
+    }
+  })(),
+  // True until Firebase tells us whether a user is logged in, if the last visit was logged in (no landing page flash on refresh).
+  AUTHP = (() => {
+    try {
+      return !!localStorage.getItem("tj_in");
+    } catch (e) {
+      return false;
+    }
+  })(),
   ref = null,
   openN = null,
   tmr = null;

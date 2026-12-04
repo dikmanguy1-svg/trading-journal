@@ -162,6 +162,14 @@ function view() {
     }
   }
   proHead();
+  try {
+    sessionStorage.setItem("tj_tab", tab);
+  } catch (e) {}
+  if (FB && !U && AUTHP) {
+    document.body.classList.remove("lo");
+    $("v").innerHTML = `<div class="card"><p class="mut">${tr("Loading your journal...")}</p></div>`;
+    return;
+  }
   document.body.classList.toggle("lo", !!(FB && !U));
   if (FB && !U) {
     $("hs").innerHTML = "";

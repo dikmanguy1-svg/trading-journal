@@ -157,12 +157,28 @@ function mkRender() {
 }
 // Runs on log in / log out: loads the user's journal or clears the screen.
 async function onUser(u) {
+  AUTHP = false;
+  try {
+    if (u) localStorage.setItem("tj_in", "1");
+    else localStorage.removeItem("tj_in");
+  } catch (e) {}
   if (u) {
     U = u;
     cloudReady = false;
     $("sv").textContent = "Loading your journal...";
     try {
-      const snap = await fbm.fs.getDoc(fbm.fs.doc(fbm.db, "users", u.uid));
+      let snap,
+        tries = 0;
+      // A short network hiccup must not look like a log out: try three times.
+      for (;;) {
+        try {
+          snap = await fbm.fs.getDoc(fbm.fs.doc(fbm.db, "users", u.uid));
+          break;
+        } catch (err) {
+          if (++tries >= 3) throw err;
+          await new Promise(r => setTimeout(r, 1500 * tries));
+        }
+      }
       if (snap.exists()) {
         const cd = JSON.parse(snap.data().data);
         S = carry(clean(cd));
