@@ -978,6 +978,11 @@
 .pdh > *,
 .pd3 > *,
 .pdh2 > * {
+  direction: ltr;
+}
+:root[dir="rtl"] .pdh > *,
+:root[dir="rtl"] .pd3 > *,
+:root[dir="rtl"] .pdh2 > * {
   direction: rtl;
 }
 :root.th-p:not(.ay-c) body:not(.lo) .hero {
@@ -1029,6 +1034,9 @@
 
 /* ---- Pro: month calendar with month buttons ---- */
 .pcal {
+  direction: ltr;
+}
+:root[dir="rtl"] .pcal {
   direction: rtl;
 }
 .pcal .ph {
@@ -1575,4 +1583,13 @@
 }
 :root.th-p:not(.ay-c) .dlgw {
   backdrop-filter: none;
+}
+
+/* legal and risk notes always visible */
+:root.th-p:not(.ay-c) body:not(.lo) main :is(p, small, .mut).keep {
+  display: block;
+  color: var(--p-mu);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 10px 0 0;
 }

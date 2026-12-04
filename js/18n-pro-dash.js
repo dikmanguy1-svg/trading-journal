@@ -95,7 +95,7 @@ function proDash() {
     mtot = Object.keys(byDay)
       .filter(k => k.slice(0, 7) === mk)
       .reduce((a, k) => a + byDay[k], 0),
-    heads = ["א", "ב", "ג", "ד", "ה", "ו", "ש"].map(d => `<span class="ph">${d}</span>`).join(""),
+    heads = (typeof LANG !== "undefined" && LANG === "he" ? ["א", "ב", "ג", "ד", "ה", "ו", "ש"] : ["S", "M", "T", "W", "T", "F", "S"]).map(d => `<span class="ph">${d}</span>`).join(""),
     blanks = Array.from({ length: first.getDay() }, () => "<div class=\"pe\"></div>").join(""),
     cal =
       heads +
@@ -443,7 +443,15 @@ document.addEventListener("submit", async e => {
   view();
 });
 // After a tab is drawn: fill the live parts of New trade.
+// Legal / risk notes stay visible: the Pro look hides explanatory sentences, but never these.
+const PRO_LEGAL = /recommend|investment advice|not advice|illustrat|delayed|educational|past performance|המלצה|ייעוץ השקעות|להמחשה|מושהים|מעוכבים|ביצועי עבר/i;
+function proLegal() {
+  document.querySelectorAll("#v p, #v small, #v .mut, #v .scleg").forEach(el => {
+    if (!el.classList.contains("keep") && PRO_LEGAL.test(el.textContent || "")) el.classList.add("keep");
+  });
+}
 function proNewAfter() {
+  proLegal();
   if (tab !== "nt") return;
   ntUpd();
   ntFace();
