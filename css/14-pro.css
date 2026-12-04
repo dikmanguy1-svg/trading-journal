@@ -1425,3 +1425,11 @@
 :root.th-p:not(.ay-c) body.lo .lsp :is(b, p > span:last-child) {
   color: var(--p-tx);
 }
+
+/* portfolio: no sentences, gold checkbox */
+:root.th-p:not(.ay-c) body:not(.lo) main :is(.ltp, .fxe, .fxn, .fxh) {
+  display: none;
+}
+:root.th-p:not(.ay-c) input[type="checkbox"] {
+  accent-color: var(--p-ac);
+}

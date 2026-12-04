@@ -200,6 +200,7 @@ window.HE_EXT = {
   "Account size from my deposits": "גודל החשבון לפי ההפקדות שלי",
   Deposit: "הפקדה",
   Withdrawal: "משיכה",
+  Type: "סוג",
   "Amount ($)": "סכום ($)",
   "Rate (optional)": "שער (לא חובה)",
   Auto: "אוטומטי",
