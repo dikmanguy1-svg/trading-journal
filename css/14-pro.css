@@ -1488,7 +1488,26 @@
     padding: 6px 12px;
   }
   :root.th-p:not(.ay-c) body:not(.lo) .tr.open .trm {
-    display: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: fixed;
+    top: auto;
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    bottom: 0;
+    min-width: 0;
+    width: min(280px, 82vw);
+    z-index: 305;
+    margin: 0;
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--p-nav);
+    border-top: 1px solid var(--p-line);
+    border-inline-end: 1px solid var(--p-line);
+    border-radius: 0;
+    box-shadow: none;
   }
   :root.th-p:not(.ay-c) body:not(.lo) main > #nav {
     display: none;
@@ -1503,7 +1522,7 @@
     width: min(280px, 82vw);
     z-index: 300;
     margin: 0;
-    padding: 70px 12px 20px;
+    padding: 70px 12px 190px;
     overflow-y: auto;
     background: var(--p-nav);
     border: 0;
