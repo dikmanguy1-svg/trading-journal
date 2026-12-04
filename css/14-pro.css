@@ -1282,3 +1282,51 @@
   border-color: var(--p-dn);
   color: #1d0608;
 }
+
+/* ---- Pro: watchlist reads like a table, not a form; status as chips; no step buttons ---- */
+:root.th-p:not(.ay-c) .wlt :is(input, select) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-weight: 600;
+}
+:root.th-p:not(.ay-c) .wlt :is(input, select):is(:hover, :focus) {
+  background: var(--p-surf2);
+  border-color: var(--p-line);
+}
+:root.th-p:not(.ay-c) .wlt input::placeholder {
+  font-weight: 400;
+}
+:root.th-p:not(.ay-c) .sg {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--p-surf2);
+  color: var(--p-mu);
+}
+:root.th-p:not(.ay-c) .sg::before {
+  display: none;
+}
+:root.th-p:not(.ay-c) .sg.g {
+  background: color-mix(in srgb, var(--p-up) 18%, transparent);
+  color: var(--p-up);
+}
+:root.th-p:not(.ay-c) .sg.r {
+  background: color-mix(in srgb, var(--p-dn) 18%, transparent);
+  color: var(--p-dn);
+}
+:root.th-p:not(.ay-c) .sg.w {
+  background: var(--p-acs);
+  color: var(--p-ac2);
+}
+:root.th-p:not(.ay-c) body:not(.lo) #v .stp {
+  display: none;
+}
+:root.th-p:not(.ay-c) .wlt :is(input, select):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(:hover):not(:focus) {
+  background: transparent;
+  border-color: transparent;
+}
