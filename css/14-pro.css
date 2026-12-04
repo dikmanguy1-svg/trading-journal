@@ -1433,3 +1433,41 @@
 :root.th-p:not(.ay-c) input[type="checkbox"] {
   accent-color: var(--p-ac);
 }
+
+/* Wick window: fully solid, readable */
+:root.th-p:not(.ay-c) .cow,
+:root.th-p:not(.ay-c) .cow * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root.th-p:not(.ay-c) .cow {
+  --card: #2b1d12;
+  --in: #3a2818;
+  background: #1c130c !important;
+  opacity: 1 !important;
+}
+:root.th-p:not(.ay-c) .cow :is(.cob, .cmsg, .cbub, [class*="bub"]) {
+  background: #2f2015;
+  color: #f6ecde;
+}
+:root.th-p:not(.ay-c) .cow :is(input, textarea) {
+  background: #3a2818;
+  color: #f6ecde;
+}
+:root.th-p:not(.ay-c) .cow .cou {
+  background: #f3d197;
+  color: #1c130c;
+}
+:root.th-p:not(.ay-c) .cow .coc,
+:root.th-p:not(.ay-c) .cow .coim {
+  background: #3a2818;
+  color: #f6ecde;
+}
+:root.th-p:not(.ay-c) .cow .cochip,
+:root.th-p:not(.ay-c) .cow .cochip * {
+  color: #2b1a08;
+}
+:root.th-p:not(.ay-c) .cow .cochip select,
+:root.th-p:not(.ay-c) .cow .cochip :is(span, b) {
+  background: transparent;
+}
