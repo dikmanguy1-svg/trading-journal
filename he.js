@@ -398,6 +398,7 @@ window.HE_EXT = {
   "Account": "חשבון",
   "Invested": "מושקע",
   "Free cash": "מזומן פנוי",
+  "Long-term": "טווח ארוך",
   "Win rate": "אחוז הצלחה",
   "Closed trades": "עסקאות סגורות",
   "Open positions": "פוזיציות פתוחות",

@@ -57,6 +57,12 @@ function proDash() {
     lx = pts.length > 1 ? X(pts.length - 1) : W - pad,
     ly = pts.length > 1 ? Y(pts[pts.length - 1]) : H / 2;
   const chart = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Account value after each closed trade" style="direction:ltr"><defs><linearGradient id="pdg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--p-ac)" stop-opacity=".42"/><stop offset="1" stop-color="var(--p-ac)" stop-opacity="0"/></linearGradient><filter id="pdf" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>${pts.length > 1 ? `<path d="${line} L${lx} ${H} L${pad} ${H} Z" fill="url(#pdg)"/>` : ""}<path d="${line}" fill="none" stroke="var(--p-ac)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".55" filter="url(#pdf)" vector-effect="non-scaling-stroke"/><path d="${line}" fill="none" stroke="var(--p-ac2)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  // What the balance is made of (4.12): free cash + open trades now + long-term now = the balance.
+  const LTb = S.lt && Array.isArray(S.lt.h) && S.lt.h.length ? ltTot() : null,
+    opV = S.trades.reduce((a, t) => a + (t.x == null ? t.e * t.sh + (fl(t) || 0) : 0), 0),
+    part = (l, v, d) =>
+      `<span class="pdpt"><small>${tr(l)}</small><b data-nt>${$f(v)}</b>${d == null || !v ? "" : `<em class="${d > 0 ? "up" : d < 0 ? "dn" : ""}" data-nt><bdi>${d >= 0 ? "+" : "-"}${$f(Math.abs(d))}</bdi></em>`}</span>`,
+    parts = `<div class="pdpts">${part("Free cash", cash())}${part("Open trades", opV, S.trades.reduce((a, t) => a + (fl(t) || 0), 0))}${LTb ? part("Long-term", LTb.val, LTb.pl) : ""}</div>`;
   const chip = (t, cls) => `<span class="pdc ${cls || ""}">${t}</span>`,
     chips =
       chip(`<bdi>${mp >= 0 ? "+" : ""}${mpc.toFixed(1)}%</bdi> ${tr("this month")}`, mp > 0 ? "up" : mp < 0 ? "dn" : "") +
@@ -130,7 +136,7 @@ function proDash() {
           .join("")
       : `<p class="mut">${tr("No open trades.")}</p>`;
   const row2 = `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><div class="pdt2"><h2>${esc(mname)}</h2><span class="pcn"><button class="gh" data-pcm="-1" aria-label="${tr("Previous month")}">&lsaquo;</button><button class="gh" data-pcm="1" aria-label="${tr("Next month")}"${pcOff >= 0 ? " disabled" : ""}>&rsaquo;</button><b class="pcs ${mtot > 0 ? "up" : mtot < 0 ? "dn" : ""}"><bdi>${mtot >= 0 ? "+" : "-"}${$f(Math.abs(mtot))}</bdi></b></span></div><div class="pcal">${cal}</div></div><div class="card"><h2>${tr("Open trades")}</h2>${ops}</div></div>`;
-  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div><div class="pdcs">${chips}</div><div class="pdch">${chart}</div></div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div>${bars}</div></div>${row2}`;
+  return `<div class="pdh"><div class="card pdb"><small class="pdl">${tr("Account balance")}</small><div class="pdn" data-nt>${$f(bal)}</div>${parts}<div class="pdcs">${chips}</div><div class="pdch">${chart}</div></div><div class="card pdk"><small class="pdl">Wick</small><div class="pdkr">${wick}<p class="pdbb">${esc(msg)}</p></div>${bars}</div></div>${row2}`;
 }
 
 // The price strip at the top of every page in the Pro look (your open trades and watchlist).
