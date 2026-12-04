@@ -1554,3 +1554,11 @@
 .pstr h2 { margin: 6px 0 12px; }
 .pstr #rules > p.mut, .pstd p.mut:not(.keep), .pstd > summary + div > p.mut { display: none; }
 .pstr #rules > h2 { font-size: 15px; }
+
+/* journal: the trade table first, forms below */
+:root.th-p[data-tab="jr"] #v { display: flex; flex-direction: column; gap: 16px; }
+:root.th-p[data-tab="jr"] #v > * { order: 5; margin: 0; }
+:root.th-p[data-tab="jr"] #v > :has(table) { order: 1; border-top: 1px solid var(--p-line); }
+:root.th-p[data-tab="jr"] #v > :has(table) tr.open, :root.th-p[data-tab="jr"] #v > :has(table) tr:first-child td { background: transparent; }
+:root.th-p[data-tab="jr"] #v table :is(tr, td, th) { background: transparent !important; }
+:root.th-p[data-tab="jr"] #v table tr { border-bottom: 1px solid var(--p-line); }
