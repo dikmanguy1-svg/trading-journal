@@ -1002,3 +1002,27 @@
 .pdbars i.no {
   background: var(--p-dn);
 }
+
+/* ---- Pro: compact journal table like the mockup (side as a chip, no reason column) ---- */
+:root.th-p:not(.ay-c) .dirc {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+:root.th-p:not(.ay-c) .dirc.lg {
+  background: color-mix(in srgb, var(--p-up) 18%, transparent);
+  color: var(--p-up);
+}
+:root.th-p:not(.ay-c) .dirc.sh {
+  background: color-mix(in srgb, var(--p-dn) 18%, transparent);
+  color: var(--p-dn);
+}
+:root.th-p:not(.ay-c) .jsimple .jt :is(th, td).rc {
+  display: none;
+}
+:root.th-p:not(.ay-c) .jsimple .jt tbody tr {
+  cursor: pointer;
+}
