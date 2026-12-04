@@ -1530,3 +1530,6 @@
 :root.th-p #nav button[data-t="news"] { order: 11; }
 :root.th-p #nav button[data-t="pf"] { order: 12; }
 :root.th-p #nav button[data-co] { order: 13; }
+.ntq { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.ntq:empty { display: none; }
+#nt-ch { width: 100%; height: 190px; display: block; margin: 8px 0 12px; }

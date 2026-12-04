@@ -278,6 +278,7 @@ function proNew() {
     ];
   return `<div class="pdh ntw"><form class="card" id="ntf" autocomplete="off">
     <div class="pdt2"><h2>${tr("New trade")} <span id="nt-tt">${esc(NT.t || "")}</span></h2><span class="ntd"><button type="button" class="yn${NT.dir === "Long" ? " on y" : ""}" data-ntd="Long">${tr("Long")}</button><button type="button" class="yn${NT.dir === "Short" ? " on n" : ""}" data-ntd="Short">${tr("Short")}</button></span></div>
+    <div class="ntq">${[...new Set([...S.wl.map(w => w.t), ...S.trades.filter(t => t.x == null).map(t => t.t)])].slice(0, 10).map(t => `<button type="button" class="sg" data-ntt="${esc(t)}">${esc(t)}</button>`).join("")}</div>
     <div class="ntr"><label>${tr("Ticker")}<input id="nt-t" value="${esc(NT.t)}" maxlength="10" style="text-transform:uppercase" required></label>
     <label>${tr("Entry")}<input id="nt-e" type="number" step="any" value="${esc(NT.e)}" required></label>
     <label>${tr("Target")}<input id="nt-g" type="number" step="any" value="${esc(NT.g)}" placeholder="${tr("Auto")}"></label>
@@ -321,11 +322,16 @@ function ntUpd() {
       Y = v => 16 + ((hi - v) / sp) * 110,
       ln = (v, nm, col) =>
         `<line x1="0" x2="600" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/><text x="590" y="${Y(v) - 5}" text-anchor="end" fill="${col}" font-size="12" style="direction:ltr">${nm} ${$f(v, 2)}</text>`;
+    const zone = (a, b, col) =>
+      `<rect x="0" width="600" y="${Math.min(Y(a), Y(b))}" height="${Math.abs(Y(a) - Y(b))}" fill="${col}" opacity=".13"/>`;
     svg =
+      (c.tg != null ? zone(c.tg, e, "var(--p-up)") : "") +
+      (c.sOk ? zone(e, c.s, "var(--p-dn)") : "") +
       (c.tg != null ? ln(c.tg, tr("Target"), "var(--p-up)") : "") +
       ln(e, tr("Entry"), "var(--p-ac)") +
       (c.sOk ? ln(c.s, tr("Stop"), "var(--p-dn)") : "");
   }
+  if (!svg) svg = [["Target", 30, "var(--p-up)"], ["Entry", 75, "var(--p-ac)"], ["Stop", 120, "var(--p-dn)"]].map(([n, y, col]) => `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="5 7" opacity=".4" vector-effect="non-scaling-stroke"/><text x="590" y="${y - 5}" text-anchor="end" fill="${col}" opacity=".6" font-size="12">${tr(n)}</text>`).join("");
   $i("nt-ch").innerHTML = svg;
   $i("nt-wk").innerHTML = document.querySelector(".pdw") ? "" : "";
   const bub = !NT.t.trim() ? tr("Pick a ticker.") : !c.e ? tr("Enter the price.") : !c.sOk ? tr("No stop, no trade. Set the stop first.") : c.sh < 1 ? tr("The stop is too far for your risk limit.") : `${tr("Risk")} ${$f(c.realRisk)} · ${(c.realRisk / S.set.pf * 100).toFixed(2)}% ${tr("of the account")}`;
@@ -415,4 +421,12 @@ document.addEventListener("click", e => {
     const t = document.querySelector(".tr.open");
     if (t) t.classList.remove("open");
   }
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-ntt]");
+  if (!b) return;
+  NT.t = b.dataset.ntt;
+  NT.e = S.px && +S.px[NT.t] > 0 ? String(S.px[NT.t]) : NT.e;
+  view();
 });
