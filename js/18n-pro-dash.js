@@ -408,3 +408,11 @@ function proNewAfter() {
   ntFace();
 }
 if (typeof TABH !== "undefined" && TABH.jr && !TABH.nt) TABH.nt = TABH.jr;
+
+// Phone: tapping a menu item closes the side drawer.
+document.addEventListener("click", e => {
+  if (e.target.closest("#nav button")) {
+    const t = document.querySelector(".tr.open");
+    if (t) t.classList.remove("open");
+  }
+});
