@@ -1364,3 +1364,64 @@
   color: var(--p-tx);
   border: 1px solid var(--p-line);
 }
+
+/* ---- Pro landing (logged out): espresso, no purple, no notebook ---- */
+:root.th-p:not(.ay-c) {
+  --lglv: var(--p-ac);
+}
+:root.th-p:not(.ay-c) svg rect[fill="#B8A4FF"] {
+  fill: var(--p-ac);
+}
+:root.th-p:not(.ay-c) body.lo .ls-hero h1 em,
+:root.th-p:not(.ay-c) body.lo .ls-k {
+  color: var(--p-ac);
+}
+:root.th-p:not(.ay-c) body.lo :is(.cta, .ls-btns .cta) {
+  background: var(--p-ac);
+  color: var(--p-acx);
+  border-color: var(--p-ac);
+}
+:root.th-p:not(.ay-c) body.lo .gh {
+  background: var(--p-surf);
+  color: var(--p-tx);
+  border: 1px solid var(--p-line);
+}
+:root.th-p:not(.ay-c) body.lo .lsp {
+  background: var(--p-nav);
+  background-image: none;
+  border: 1px solid var(--p-line);
+  border-top: 1px solid var(--p-line);
+  color: var(--p-tx);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.8);
+}
+:root.th-p:not(.ay-c) body.lo .lsp::before {
+  display: none;
+}
+:root.th-p:not(.ay-c) body.lo .lsp .lsw {
+  color: var(--p-mu);
+  font-family: inherit;
+}
+:root.th-p:not(.ay-c) body.lo .lsy {
+  color: var(--p-up);
+}
+:root.th-p:not(.ay-c) body.lo .ls-chev {
+  background: var(--p-ac);
+  color: var(--p-acx);
+}
+:root.th-p:not(.ay-c) body.lo :is(.ls-panel, .ls-card, .ls-q) {
+  border-color: var(--p-line);
+}
+:root.th-p:not(.ay-c) body.lo .ls-q.on .ls-tick,
+:root.th-p:not(.ay-c) body.lo .ls-tick {
+  border-color: var(--p-ac);
+}
+:root.th-p:not(.ay-c) body.lo .ls-q.on .ls-tick {
+  background: var(--p-ac);
+}
+:root.th-p:not(.ay-c) body.lo .lsp :is(small, span:not(.lsy)) {
+  color: var(--p-mu);
+}
+:root.th-p:not(.ay-c) body.lo .lsp :is(b, p > span:last-child) {
+  color: var(--p-tx);
+}
