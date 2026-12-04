@@ -1333,9 +1333,9 @@
 
 /* ---- Pro: menu order as in the mockup ---- */
 @media (min-width: 900px) {
-  :root.th-p #nav button[data-t="dash"] { order: 1; }
-  :root.th-p #nav button[data-t="str"] { order: 2; }
-  :root.th-p #nav button[data-t="pulse"] { order: 3; }
+  :root.th-p #nav button[data-t="dash"] { order: 3; }
+  :root.th-p #nav button[data-t="str"] { order: 1; }
+  :root.th-p #nav button[data-t="pulse"] { order: 2; }
   :root.th-p #nav button[data-t="scr"] { order: 4; }
   :root.th-p #nav button[data-t="calc"] { order: 5; }
   :root.th-p #nav button[data-t="nt"] { order: 6; }
