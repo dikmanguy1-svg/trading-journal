@@ -182,7 +182,7 @@ function view() {
       const b = $(id);
       if (b)
         b.onclick = () => {
-          const t = $("ls2");
+          const t = $("lsx") || $("ls2");
           if (t)
             scrollTo({
               top: t.getBoundingClientRect().top + scrollY,

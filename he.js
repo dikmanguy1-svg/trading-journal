@@ -335,6 +335,27 @@ window.HE_EXT = {
   "Contact details are coming soon.": "פרטי יצירת קשר יפורסמו בקרוב.",
   "Write to us": "כתבו לנו",
   "Paid plans are not on sale yet.": "התוכניות בתשלום עוד לא במכירה.",
+  "One trade, one account, one desk": "עסקה אחת, חשבון אחד, שולחן שלם",
+  "Illustration: a trade with entry, stop and target; an account curve with and without stops; a team lead screen with twelve traders.":
+    "איור: עסקה עם כניסה, סטופ ויעד; גרף חשבון עם סטופ ובלי; מסך מנהל עם שנים-עשר סוחרים.",
+  "01 · One trade": "01 · עסקה אחת",
+  "Start to finish, on paper first.": "מההתחלה ועד הסוף, קודם על הנייר.",
+  "Entry, stop and target before you buy. Size from your risk. No stop, no save.":
+    "כניסה, סטופ ויעד לפני שקונים. גודל הפוזיציה מתוך הסיכון. בלי סטופ אין שמירה.",
+  "02 · Your account": "02 · החשבון שלך",
+  "Discipline compounds.": "משמעת מצטברת.",
+  "Every trade adds up. See your account with your rules, and what it looks like without a stop.":
+    "כל עסקה מצטרפת. ראו את החשבון עם החוקים שלכם, ואיך הוא נראה בלי סטופ.",
+  "03 · The whole desk": "03 · השולחן כולו",
+  "From one trader to the whole desk.": "מסוחר אחד לשולחן שלם.",
+  "The same journal for every trader. One screen for the team lead: risk, stops and rules.":
+    "אותו יומן לכל סוחר. מסך אחד למנהל הצוות: סיכון, סטופים וחוקים.",
+  "Desk": "שולחן",
+  "traders": "סוחרים",
+  "with a stop": "עם סטופ",
+  "risk alerts": "התראות סיכון",
+  "With a stop": "עם סטופ",
+  "Without a stop": "בלי סטופ",
   "Entry time": "שעת כניסה",
   "Exit time": "שעת יציאה",
   "Mistakes in this trade": "טעויות בעסקה הזו",

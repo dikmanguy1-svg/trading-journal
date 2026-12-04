@@ -456,3 +456,164 @@ button.lndoor.lndark {
     display: none;
   }
 }
+
+/* ---- The scroll story (js/18p-scroll-story.js): one pinned stage, three acts ---- */
+.lx {
+  position: relative;
+  height: 420vh;
+}
+.lxs {
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 20px 48px;
+  box-sizing: border-box;
+  padding: 72px 0 24px;
+}
+.lxw {
+  flex: 2 1 620px;
+  min-width: 0;
+  height: min(70vh, 620px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  background:
+    radial-gradient(600px 300px at 80% 0%, rgba(227, 168, 87, 0.14), transparent 70%), #140e0a;
+  border: 1px solid rgba(246, 236, 222, 0.1);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+.lxw canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+  direction: ltr;
+}
+.lxn {
+  margin: 0;
+  padding: 0 22px 12px;
+  font-size: 12px;
+}
+.lxt {
+  flex: 1 1 320px;
+  min-width: 0;
+  position: relative;
+  min-height: 230px;
+}
+.lxa {
+  position: absolute;
+  inset: 34px 0 auto 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s,
+    transform 0.45s;
+  pointer-events: none;
+}
+.lxa.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.lxa h3 {
+  margin: 4px 0 10px;
+  font-family: "Young Serif", "Suez One", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.1;
+}
+.lxa p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--mut);
+}
+.lxa .lxk {
+  color: var(--ln-go);
+  font-weight: 700;
+  font-size: 14px;
+}
+.lxdots {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lxdots li {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(246, 236, 222, 0.2);
+  transition:
+    background 0.3s,
+    width 0.3s;
+}
+.lxdots li.on {
+  width: 40px;
+  background: var(--ln-go);
+}
+@media (max-width: 760px) {
+  .lx {
+    height: 380vh;
+  }
+  .lxs {
+    padding-top: 64px;
+    gap: 10px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .lxw {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 46vh;
+  }
+  .lxt {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 200px;
+  }
+  .lxa {
+    inset: 18px 0 auto 0;
+  }
+  .lxa p {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx {
+    height: auto;
+  }
+  .lxs {
+    position: static;
+    height: auto;
+  }
+  .lxa {
+    position: static;
+    opacity: 1;
+    transform: none;
+    margin-top: 16px;
+  }
+  .lxdots {
+    display: none;
+  }
+}
+:root.ay-m .lx {
+  height: auto;
+}
+:root.ay-m .lxs {
+  position: static;
+  height: auto;
+}
+:root.ay-m .lxa {
+  position: static;
+  opacity: 1;
+  transform: none;
+  margin-top: 16px;
+}
