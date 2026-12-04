@@ -1533,3 +1533,19 @@
 .ntq { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .ntq:empty { display: none; }
 #nt-ch { width: 100%; height: 190px; display: block; margin: 8px 0 12px; }
+
+/* daily pulse: questions + side score card */
+@media (min-width: 900px) {
+  :root.th-p:not(.ay-c) body:not(.lo)[data-x], :root.th-p[data-tab="pulse"] #v {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+    align-items: start;
+  }
+}
+#pside .pds2 { font: 400 64px/1 Georgia, serif; direction: ltr; text-align: end; margin: 14px 0 6px; }
+#pside .pds2 b { font-weight: 400; }
+#pside .pds2 { color: var(--p-tx); }
+#pside .pbar { height: 8px; border-radius: 99px; background: var(--p-surf2); margin-top: 14px; overflow: hidden; direction: ltr; }
+#pside .pbar i { display: block; height: 100%; background: var(--p-ac); border-radius: 99px; }
+:root.th-p[data-tab="pulse"] .qn, :root.th-p[data-tab="pulse"] .q > b:first-child { display: none; }

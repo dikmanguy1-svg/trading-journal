@@ -189,12 +189,16 @@ function proYN() {
   let yt = null;
   const mo = new MutationObserver(() => {
     clearTimeout(yt);
-    yt = setTimeout(proYN, 30);
+    yt = setTimeout(() => {
+      proYN();
+      proSide();
+    }, 30);
   });
   const go = () => {
     const v = document.getElementById("v");
     if (v) mo.observe(v, { childList: true, subtree: true });
     proYN();
+    proSide();
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go);
   else go();
@@ -430,3 +434,24 @@ document.addEventListener("click", e => {
   NT.e = S.px && +S.px[NT.t] > 0 ? String(S.px[NT.t]) : NT.e;
   view();
 });
+
+// Daily pulse: a side card with today's score, like the mockup.
+function proSide() {
+  const v = document.getElementById("v");
+  if (!v || !document.documentElement.classList.contains("th-p") || tab !== "pulse" || !S || !S.pulse) return;
+  const yes = S.pulse.filter(x => x === "Yes").length,
+    n = S.pulse.length,
+    ans = S.pulse.filter(x => x).length,
+    html = `<small class="pdl">${tr("Your status today")}</small><div class="pds2"><b>${yes}</b>/${n}</div><small class="mut">${ans === n ? tr("All questions answered") : tr("Answer all questions")}</small><div class="pbar"><i style="width:${n ? Math.round(yes / n * 100) : 0}%"></i></div>`;
+  let c = document.getElementById("pside");
+  if (!c) {
+    c = document.createElement("div");
+    c.id = "pside";
+    c.className = "card";
+  }
+  if (c.dataset.k !== html) {
+    c.dataset.k = html;
+    c.innerHTML = html;
+  }
+  if (c.parentNode !== v) v.appendChild(c);
+}
