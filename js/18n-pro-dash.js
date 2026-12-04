@@ -317,18 +317,31 @@ function ntUpd() {
   $i("nt-msg").textContent = !c.sOk ? tr("Cannot save without a stop") : c.sh < 1 ? tr("Size is zero: stop is too far for your risk") : "";
   // The ladder: target, entry, stop.
   const e = c.e,
-    lv = [c.tg, e, c.sOk ? c.s : null].filter(x => x != null);
+    lv = [c.tg, e, c.sOk ? c.s : null].filter(x => x != null),
+    cd = NTC[(NT.t || "").toUpperCase()];
+  if (NT.t.length > 1 && cd === undefined) ntCandles(NT.t);
   let svg = "";
   if (e && lv.length > 1) {
-    const hi = Math.max(...lv),
-      lo = Math.min(...lv),
+    const all = cd ? lv.concat(cd.flat()) : lv,
+      hi = Math.max(...all),
+      lo = Math.min(...all),
       sp = hi - lo || 1,
       Y = v => 16 + ((hi - v) / sp) * 110,
+      cw = cd ? 600 / cd.length : 0,
+      candles = cd
+        ? cd.map(([o, h, l, k], i) => {
+            const x = i * cw + cw / 2,
+              up = k >= o,
+              col = up ? "var(--p-up)" : "var(--p-dn)";
+            return `<line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.4" vector-effect="non-scaling-stroke"/><rect x="${x - cw * 0.3}" width="${cw * 0.6}" y="${Math.min(Y(o), Y(k))}" height="${Math.max(1.5, Math.abs(Y(o) - Y(k)))}" fill="${col}"/>`;
+          }).join("")
+        : "",
       ln = (v, nm, col) =>
         `<line x1="0" x2="600" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/><text x="590" y="${Y(v) - 5}" text-anchor="end" fill="${col}" font-size="12" style="direction:ltr">${nm} ${$f(v, 2)}</text>`;
     const zone = (a, b, col) =>
       `<rect x="0" width="600" y="${Math.min(Y(a), Y(b))}" height="${Math.abs(Y(a) - Y(b))}" fill="${col}" opacity=".13"/>`;
     svg =
+      candles +
       (c.tg != null ? zone(c.tg, e, "var(--p-up)") : "") +
       (c.sOk ? zone(e, c.s, "var(--p-dn)") : "") +
       (c.tg != null ? ln(c.tg, tr("Target"), "var(--p-up)") : "") +
@@ -470,4 +483,23 @@ function proStr() {
   return `<div class="pdh ntw"><div class="card pstr"><small class="pdl">${tr("Your strategy")}</small><h2>${esc(prof || sty)}${prof ? ` <span class="mut">· ${esc(sty)}</span>` : ""}</h2>${rules}</div>
   <div class="card pdk"><small class="pdl">${tr("Profile")}</small>${row(tr("Style"), esc(sty))}${row(tr("Risk per trade"), pct(S.set.mr))}${row(tr("Min reward / risk"), S.set.rr + ":1")}${row(tr("Max position size"), pct(S.set.al))}${row(tr("Tools chosen"), (st.tools || []).length + (st.custom || []).length)}</div></div>
   <details class="card pstd"${S.qp || S.qs ? "" : " open"}><summary>${tr("Edit strategy")}</summary>${form.replace('<div class="card">', "<div>")}</details>`;
+}
+
+// Daily candles for the New trade chart (Twelve Data, only when you added a free key). Cached per ticker for a day.
+const NTC = {};
+async function ntCandles(t) {
+  t = (t || "").toUpperCase();
+  if (!t || !S.td || S.tdBad || NTC[t] !== undefined) return;
+  NTC[t] = null;
+  try {
+    const r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(t)}&interval=1day&outputsize=45&apikey=${encodeURIComponent(S.td)}`),
+      d = await r.json();
+    if (d && (d.code === 401 || d.code === 403)) S.tdBad = true;
+    else if (d && Array.isArray(d.values))
+      NTC[t] = d.values.slice().reverse().map(v => [+v.open, +v.high, +v.low, +v.close]).filter(c => c.every(isFinite));
+    else delete NTC[t];
+  } catch (e) {
+    delete NTC[t];
+  }
+  ntUpd();
 }
