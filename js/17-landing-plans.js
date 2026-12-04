@@ -17,9 +17,23 @@ const LSC0 = () => LSW.includes("w-compact");
    Prices live only here (PLANP), so they are easy to change later (e.g. VAT on the shekel prices). English shows USD, Hebrew shows ILS. ym = yearly price per month. */
 // Plan prices (monthly / yearly; USD and ILS).
 const PLANP = {
-  USD: { pat: { m: 4.99, y: 44.99 }, dis: { m: 9.99, y: 89.99 }, mas: { m: 14.99, y: 134.99 } },
-  ILS: { pat: { m: 15, y: 129 }, dis: { m: 29, y: 259 }, mas: { m: 49, y: 439 } }
+  USD: {
+    pat: { m: 4.99, y: 44.99 },
+    dis: { m: 9.99, y: 89.99 },
+    mas: { m: 14.99, y: 134.99 },
+    team: { m: 14.99, y: 134.99 }
+  },
+  ILS: {
+    pat: { m: 15, y: 129 },
+    dis: { m: 29, y: 259 },
+    mas: { m: 49, y: 439 },
+    team: { m: 49, y: 439 }
+  }
 };
+// Team plan size (per trader): at least 3, up to 20. Above that: Organization.
+const PLTEAM = { min: 3, max: 20 };
+// Where teams and organizations write to us. Empty = "contact details coming soon".
+const LNMAIL = "";
 // HTML of the plans section.
 function lsPlans(he) {
   const cur = he ? "ILS" : "USD",
@@ -100,12 +114,18 @@ function lsPlans(he) {
       return he ? `חוסכים ${fm(sv)} (${pc}%)` : `Save ${fm(sv)} (${pc}%)`;
     })()}</small></p>`;
   };
-  return `<section class="plans" id="plans" aria-labelledby="plh"><h2 id="plh">Plans and pricing</h2>
+  const tp = pr.team,
+    cards = `<div class="lnpc"><article class="lnp"><h3>Individual</h3><p class="lnpp" data-nt>${he ? `מחינם ועד ${fm(pr.mas.m)} לחודש` : `Free to ${fm(pr.mas.m)} a month`}</p><p class="lnpt">Four plans for swing, day and long-term traders.</p><button type="button" class="cta" data-lngo="plind">See individual plans</button></article>
+<article class="lnp lnpd"><span class="lnpb">Early access</span><h3>Team</h3><p class="lnpp"><b data-nt>${fm(tp.m)}</b> <span>per trader / month</span></p><p class="lnpy mut sm" data-nt>${he ? `בשנתי: ${fm(tp.y)} לסוחר לשנה` : `Yearly: ${fm(tp.y)} per trader / year`}</p><p class="lnpt" data-nt>${he ? `מינימום ${PLTEAM.min} סוחרים, עד ${PLTEAM.max}.` : `At least ${PLTEAM.min} traders, up to ${PLTEAM.max}.`}</p><p class="pll">Everything in Master for each trader, plus:</p><ul><li><span>Team lead dashboard</span> ${S1}</li><li><span>Shared risk rules</span> ${S1}</li><li><span>Roles and permissions</span> ${S1}</li><li><span>Report export</span> ${S1}</li></ul><button type="button" class="cta" data-lngo="lncon">Join the waitlist</button></article>
+<article class="lnp"><h3>Organization</h3><p class="lnpp">Custom</p><p class="lnpt">Prop firms, funds, trading schools and courses, advisors and portfolio managers. More than 20 traders.</p><p class="pll">Everything in Team, plus settings for your needs.</p><button type="button" class="gh" data-lngo="lncon">Contact us</button></article></div>`;
+  return `<section class="plans" id="plans" aria-labelledby="plh"><h2 id="plh">Plans and pricing</h2>${cards}
+ <p class="lnpromo"><span>14-day free trial on every paid plan. First 50 sign-ups: 3 months free, then 50% off for as long as you stay subscribed.</span> <span class="mut">Individual plans only.</span></p>
+ <h3 class="lnh3" id="plind">Individual plans</h3>
  <div class="plsw" role="group" aria-label="Billing period"><button type="button" class="on" data-pl="m" aria-pressed="true">Monthly</button><button type="button" data-pl="y" aria-pressed="false">Yearly</button></div>
  <p class="mut sm plrn">Renewal and cancellation terms will be shown before you pay.</p>
  <div class="plg">${P.map(x => `<article class="plc${x.rec ? " rec" : ""}">${x.rec ? `<span class="plb">Recommended</span>` : ""}<h3 data-nt>${NM[x.k][he ? 1 : 0]}</h3><p class="plt">${x.t}</p>${price(x)}<button class="${x.rec ? "cta" : "gh"} plgb" type="button">Start free</button>${x.lead ? `<p class="pll">${x.lead}</p>` : ""}<ul>${x.f.map((f, i) => (Array.isArray(f) ? `<li${i > 2 ? ' class="plx"' : ""}><span>${f[0]}</span> ${S1}</li>` : `<li${i > 2 ? ' class="plx"' : ""}><span>${f}</span></li>`)).join("")}</ul></article>`).join("")}</div>
  <p class="plall"><button type="button" class="gh sm" data-pla aria-expanded="false"><span class="pl1">See all features ▾</span><span class="pl2">Show less ▴</span></button></p>
- <p class="pln mut"><span>Paid plans are not on sale yet. Planned for launch:</span> <span>a 14-day free trial on every plan.</span> <span>The first 50 people to join get 6 months free, then 50% off for as long as their subscription stays active.</span> <span>Prices and offers may change before launch. The final price, including any tax, will be shown before you pay.</span></p></section>`;
+ <p class="pln mut">${he ? `<span>המחירים כוללים מע"מ.</span> ` : ""}<span>Paid plans are not on sale yet.</span> <span>Prices and offers may change before launch. The final price, including any tax, will be shown before you pay.</span></p></section>`;
 }
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("[data-pla]");
@@ -162,30 +182,17 @@ function lsHTML() {
         ["Reason", "Breakout over the base on volume. Followed the plan."]
       ];
   return `<div class="ls-prog" id="lsp" aria-hidden="true"></div><section class="land ls ${LSW}">
-<div class="ls-ch" id="ls1"><div class="ls-stage"><div class="ls-hero" id="lsh"><div class="ls-cw"><span class="ls-coach">${coAv("calm", 138)}</span><span class="ls-bub">Did you set your stop?</span></div><h1>${he ? `תכתוב את זה.<br>קח אחריות על <em>העסקה</em>.` : `Write it down.<br>Own the <em>trade</em>.`}</h1><p class="ls-sub">Five checks before you buy. One honest note after you sell.</p><p class="ls-btns"><button class="cta" id="lsplans" type="button">See plans</button><button class="gh" id="lgb" type="button">Start free</button></p><div class="lsnb" aria-label="Three pages of a trade: plan, size, review"><div class="lsp"><div class="lspt"><b data-nt>NVDA · Long</b><small>Before: the plan</small></div><p><span class="lsy">✓</span> <span>Weekly trend is up</span></p><p><span class="lsy">✓</span> <span>Stop set before entry</span></p><p><span class="lsy">✓</span> <span>Risk 0.8% of my account</span></p><p class="lsw">Wait for the open, then go.</p></div><div class="lsp lsp2"><div class="lspt"><b>Size it</b><small>During: the risk</small></div><p><span>Entry · Stop</span> <b data-nt>$187.40 · $182.40</b></p><p><span>Buy</span> <b data-nt>50</b></p><p><span>If the stop hits</span> <b class="neg" data-nt>−$250</b></p><p class="lsw">Small enough to sleep well.</p></div><div class="lsp lsp3"><div class="lspt"><b>Looking back</b><small>After: the note</small></div><p><span>Result</span> <b class="pos" data-nt>+$612 · 2.4R</b></p><p><span>Rules kept</span> <b data-nt>5 / 5</b></p><p class="lsw">Sold at target. Didn't move my stop.</p><p class="lsw">Proud of this one.</p></div></div><div class="ls-cards" aria-hidden="true"><div class="ls-card"><small>P&amp;L this month</small><b class="pos" data-nt>+$1,240</b><span class="mut">+4.1% · 9 <span>trades</span></span></div><div class="ls-card ls-cc"><small>Your edge</small><svg viewBox="0 0 160 60" width="100%" height="56">${[
-    [8, 40, 46, 30, 26],
-    [26, 32, 40, 24, 20],
-    [44, 36, 44, 26, 30],
-    [62, 22, 30, 16, 12],
-    [80, 28, 34, 18, 14],
-    [98, 14, 22, 8, 4],
-    [116, 18, 24, 10, 6],
-    [134, 6, 14, 2, 0]
-  ]
-    .map(([x, o, l, c, h], i) => {
-      const up = c < o;
-      return `<line x1="${x + 5}" x2="${x + 5}" y1="${h}" y2="${l}" stroke="${up ? "var(--g)" : "var(--r)"}" stroke-width="1.6"/><rect x="${x}" y="${Math.min(o, c)}" width="10" height="${Math.max(3, Math.abs(o - c))}" rx="2" fill="${up ? "var(--g)" : "var(--r)"}"/>`;
-    })
-    .join(
-      ""
-    )}</svg></div><div class="ls-card"><small>Before you buy</small><span class="ls-ck">✓ <span>Trend on my side</span></span><span class="ls-ck">✓ <span>Stop is set</span></span><span class="ls-ck">✓ <span>Risk under 1%</span></span></div></div><p class="mut sm"><span>Example figures, not real results.</span> <span>Free to start. Your journal is private: other users cannot see it.</span></p></div><div class="ls-hint" id="lshi"><button type="button" class="ls-chev" id="lschev" aria-label="Scroll to see how it works"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="ls-peek" aria-hidden="true"><div class="ls-q on"><span class="ls-tick"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="#1a1400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Is the overall market trend on my side?</span></div></div></div></div>
+<div class="ls-ch" id="ls1"><div class="ls-stage"><div class="ls-hero lnhero" id="lsh"><div class="lnh-tx"><p class="lnkick">Professional trading journal · for traders and teams</p><h1>${he ? `משמעת שאפשר למדוד.<br>לכל סוחר, ולכל <em>השולחן</em>.` : `Discipline you can measure.<br>For every trader, and the whole <em>desk</em>.`}</h1><p class="ls-sub">Every trade with its plan, risk and stop. A private trader gets a coach. A team lead gets one view of every trader.</p><p class="ls-btns"><button class="cta" id="lsplans" type="button">See plans</button><button class="gh" id="lgb" type="button">Start free</button><button class="gh" type="button" data-lngo="lnteam">For teams and organizations</button></p><p class="mut sm"><span>Free to start. Your journal is private: other users cannot see it.</span> <span>Not investment advice.</span></p></div>
+<div class="lnbal" aria-label="Example: account balance card"><div class="lnbt"><span>Account balance</span><span>Example</span></div><div class="lnbn" data-nt>$10,920</div><div class="lnbp"><span><small>Free cash</small><b data-nt>$9,800</b></span><span><small>Open trades</small><b data-nt>$1,120</b></span><span><small>Long-term</small><b data-nt>$0</b></span></div><svg viewBox="0 0 400 110" aria-hidden="true"><path d="M0 96 L60 86 L120 90 L180 66 L240 70 L300 44 L360 38 L400 20" fill="none" stroke="#b5711f" stroke-width="3" stroke-linejoin="round"/></svg><div class="lnbc"><span class="lnup"><span data-nt>+2.9%</span> <span>this month</span></span><span class="lnst"><span>Stop on</span> <span data-nt>100%</span> <span>of trades</span></span></div></div></div><div class="ls-hint" id="lshi"><button type="button" class="ls-chev" id="lschev" aria-label="Scroll to see how it works"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="ls-peek" aria-hidden="true"><div class="ls-q on"><span class="ls-tick"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" fill="none" stroke="#1a1400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Is the overall market trend on my side?</span></div></div></div></div>
+<section class="lnwho" id="lnwho" aria-labelledby="lnwh"><h2 id="lnwh">What do you want to do?</h2><p class="mut">The same journal, and what each person needs to see.</p><div class="lndr"><button type="button" class="lndoor" data-lngo="plans"><span class="lnk2">I trade</span><b>Run my trading seriously</b><span class="lnd-t">Journal, risk calculator, stop on every trade, reports, long-term portfolio and an AI coach.</span><span class="lnchips"><span>Swing</span><span>Day trading</span><span>Long-term</span></span></button><button type="button" class="lndoor lndark" data-lngo="lnteam"><span class="lnk2">I run a team or an organization</span><b>See every trader in one place</b><span class="lnd-t">Trading teams and small funds, prop firms, trading schools, advisors and portfolio managers.</span><span class="lnchips"><span>Early access</span></span></button></div></section>
 <div class="ls-steps"><div class="ls-ch" id="ls2"><div class="ls-stage"><div class="ls-grid"><div class="ls-tx"><div class="ls-k">Before you buy</div><h2>Five checks.<br>Every time.</h2><p class="ls-lead">A short daily pulse keeps the plan in front of you, before you press buy.</p></div>
 <div class="ls-panel ls-pn">${Q.map(q => `<div class="ls-q">${tick}<span>${q}</span></div>`).join("")}<div class="ls-st" id="lsst" data-nt aria-hidden="true"></div></div></div></div></div>
 <div class="ls-ch" id="ls3"><div class="ls-stage"><div class="ls-grid"><div class="ls-tx"><div class="ls-k">After you sell</div><h2>One honest note.</h2><p class="ls-lead">Log the trade and the reason. The journal does the math, so you see what really works.</p></div>
 <div class="ls-panel ls-pn"><div class="ls-f" data-nt>${F.map((f, i) => `<div class="ls-fld${i === 6 ? " ls-wide" : ""}"><span class="ls-l">${f[0]}</span><div data-v="${esc(f[1])}"${i === 5 ? ' class="pos"' : ""} aria-label="${esc(f[0] + ": " + f[1])}"></div></div>`).join("")}</div></div></div></div></div>
 <div class="ls-ch" id="ls4"><div class="ls-stage"><div class="ls-grid"><div class="ls-tx"><div class="ls-k">Over time</div><h2>Progress starts the day you start tracking.</h2><p class="ls-lead">Every entry adds to the picture: win rate, average R, your best setups.</p></div>
 <div class="ls-panel ls-pn">${lsChart()}<div class="ls-ax" aria-hidden="true"><span>Day 1</span><span>Today</span></div><p class="mut sm">Illustration, not real results.</p></div></div></div></div>
-</div>${lsPlans(he)}
+</div><section class="lnteam" id="lnteam" aria-labelledby="lnth"><div class="lntw"><div class="lnt-tx"><span class="lnpb">Early access</span><h2 id="lnth">For the whole desk</h2><p>One team lead screen: who risks too much, who trades without a stop, and who keeps the rules. Shared risk rules and a report for every trader.</p><button type="button" class="cta" data-lngo="lncon">Join the waitlist</button></div><div class="lnt-tb"><div class="wrap"><table><caption class="vh">Example team overview</caption><thead><tr><th>Trader</th><th>This month</th><th>Stop</th><th>Rules broken</th></tr></thead><tbody><tr><td>Trader A</td><td class="pos" data-nt>+3.1%</td><td data-nt>100%</td><td data-nt>0</td></tr><tr><td>Trader B</td><td class="neg" data-nt>−1.4%</td><td data-nt>82%</td><td class="neg" data-nt>3</td></tr><tr><td>Trader C</td><td class="pos" data-nt>+0.6%</td><td data-nt>100%</td><td data-nt>1</td></tr></tbody></table></div><p class="mut sm">Example figures. The team lead screen is coming soon.</p></div></div></section>${lsPlans(he)}
+<section class="lncon" id="lncon" aria-labelledby="lnch"><h2 id="lnch">Teams and organizations</h2><p>Early access for teams opens soon. Tell us about your team and we will be in touch.</p>${LNMAIL ? `<p><a class="cta" href="mailto:${esc(LNMAIL)}?subject=TradeInk%20teams">Write to us</a> <span data-nt>${esc(LNMAIL)}</span></p>` : `<p class="mut">Contact details are coming soon.</p>`}</section>
 ${WLON ? `<form id="wl" class="card wl" novalidate><h2>Not ready yet? Join the waitlist</h2><p class="mut">Leave your email and we will keep you posted about new features and launch offers.</p><label class="vh" for="wle">Email</label><input type="email" id="wle" maxlength="254" autocomplete="email" placeholder="you@example.com"><label class="chk"><input type="checkbox" id="wlc"> I agree to receive updates and offers about TradeInk by email. I can unsubscribe at any time.</label><button class="cta" type="submit">Join the waitlist</button><p id="wlm" class="mut sm" role="status"></p></form>` : ""}</section>`;
 }
 // Landing animation timers and durations.
@@ -416,3 +423,17 @@ addEventListener(
   { passive: true }
 );
 addEventListener("resize", () => lsFrame());
+
+// New landing parts (4.12): scroll to a part of the page (individual plans, the team contact).
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-lngo]");
+  if (!b) return;
+  const t = $(b.dataset.lngo);
+  if (!t) return;
+  scrollTo({
+    top: t.getBoundingClientRect().top + scrollY - 70,
+    behavior: lsRM() ? "auto" : "smooth"
+  });
+  const f = t.querySelector("a, button");
+  if (f) setTimeout(() => f.focus({ preventScroll: true }), 400);
+});
