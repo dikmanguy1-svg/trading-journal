@@ -134,8 +134,14 @@ function view() {
       bt = t =>
         `<button class="${tab === t[0] ? "on" : "gh"}${N.more.includes(t) ? " nm" : ""}" data-t="${t[0]}"${tab === t[0] ? ' aria-current="page"' : ""}>${t[1]}</button>`,
       showM = NAVM || N.more.some(t => t[0] === tab);
+    // Pro look: "New trade" sits in the menu between the risk calculator and the journal.
+    const NMAIN = N.main.slice();
+    if (document.documentElement.classList.contains("th-p") && !NMAIN.some(t => t[0] === "nt")) {
+      const ji = NMAIN.findIndex(t => t[0] === "jr");
+      NMAIN.splice(ji < 0 ? NMAIN.length : ji, 0, ["nt", "New trade"]);
+    }
     $("nav").innerHTML =
-      N.main.map(bt).join("") +
+      NMAIN.map(bt).join("") +
       (N.more.length
         ? `<button class="gh nmb" data-a="nmore" aria-expanded="${showM}">${showM ? "Less ▴" : "More ▾"}</button>` +
           (showM ? N.more.map(bt).join("") : "")
@@ -385,6 +391,7 @@ function view() {
     // The month calendar first (js/18g), then the table of all months.
     h = proMon() + monHTML() + h;
   }
+  if (tab === "nt") h = proNew();
   if (tab === "wl") {
     const sig = w => {
       const e = num(w.e),
@@ -426,6 +433,7 @@ function view() {
       h += `<div class="stp">${pv ? `<button class="gh" data-t="${pv[0]}"><small class="ar">&larr;</small> <small>Back</small> <b>${pv[1]}</b></button>` : "<span></span>"}${nx ? `<button class="cta" data-t="${nx[0]}"><small>Next page</small> <b>${nx[1]}</b> <small class="ar">&rarr;</small></button>` : ""}</div>`;
   }
   $("v").innerHTML = h;
+  if (typeof proNewAfter === "function") proNewAfter();
   if (tab === "scan") scanAfter();
   hs();
   gamify();

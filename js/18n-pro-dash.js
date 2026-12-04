@@ -236,3 +236,175 @@ function proMon() {
     note = wr == null ? tr("No trades yet.") : `${tr("Win rate")} ${wr}% · ${cl.length} ${tr("closed trades")}`;
   return `<div class="pd3">${tiles}</div><div class="pdh2"><div class="card"><h2>${tr("Profit by weekday")}</h2>${bars}</div><div class="card"><h2>${tr("Wick's summary")}</h2><p class="pdbb">${esc(note)}</p></div></div>`;
 }
+
+/* ---- New trade tab (Pro look): stop first. Ticker, entry, a stop slider, size and risk worked out
+   from your settings, a live checklist, Wick's note. Saves the same trade the journal form saves,
+   and only with a stop. ---- */
+let NT = { t: "", dir: "Long", e: "", s: "", g: "", pc: 0, th: "" };
+const ntN = v => (v === "" || v == null || isNaN(+v) ? null : +v);
+function ntCalc() {
+  const e = ntN(NT.e),
+    L = NT.dir !== "Short",
+    s = ntN(NT.s),
+    sOk = e != null && s != null && (L ? s < e : s > e),
+    g0 = ntN(NT.g),
+    risk$ = S.set.pf * S.set.mr,
+    per = sOk ? Math.abs(e - s) : null,
+    byRisk = per ? Math.floor(risk$ / per) : 0,
+    byAlloc = e ? Math.floor((S.set.pf * S.set.al) / e) : 0,
+    sh = sOk ? Math.max(0, Math.min(byRisk, byAlloc)) : 0,
+    tg = g0 != null ? g0 : sOk ? e + (L ? 1 : -1) * per * S.set.rr : null,
+    realRisk = sOk ? sh * per : 0,
+    pos = e ? sh * e : 0,
+    rr = sOk && tg != null && per ? Math.abs(tg - e) / per : null,
+    gOk = sOk && tg != null && (L ? tg > e : tg < e);
+  return { e, s, sOk, tg, sh, realRisk, pos, rr, gOk, risk$, L, per,
+    ck: [
+      sOk,
+      sOk && realRisk <= risk$ * 1.0001,
+      sOk && gOk && rr >= S.set.rr * 0.999,
+      sOk && pos <= S.set.pf * S.set.al * 1.0001
+    ] };
+}
+function proNew() {
+  if (!document.documentElement.classList.contains("th-p")) return "";
+  const c = ntCalc(),
+    lbl = (k, v, id) => `<div class="ntb"><small>${tr(k)}</small><b id="${id}" data-nt>${v}</b></div>`,
+    ck = [
+      tr("Stop set before entry"),
+      `${tr("Risk within")} ${(S.set.mr * 100).toFixed(S.set.mr * 100 % 1 ? 1 : 0)}% ${tr("of the account")}`,
+      `${tr("Reward / risk at least")} ${S.set.rr}:1`,
+      `${tr("Position up to")} ${Math.round(S.set.al * 100)}% ${tr("of the account")}`
+    ];
+  return `<div class="pdh ntw"><form class="card" id="ntf" autocomplete="off">
+    <div class="pdt2"><h2>${tr("New trade")} <span id="nt-tt">${esc(NT.t || "")}</span></h2><span class="ntd"><button type="button" class="yn${NT.dir === "Long" ? " on y" : ""}" data-ntd="Long">${tr("Long")}</button><button type="button" class="yn${NT.dir === "Short" ? " on n" : ""}" data-ntd="Short">${tr("Short")}</button></span></div>
+    <div class="ntr"><label>${tr("Ticker")}<input id="nt-t" value="${esc(NT.t)}" maxlength="10" style="text-transform:uppercase" required></label>
+    <label>${tr("Entry")}<input id="nt-e" type="number" step="any" value="${esc(NT.e)}" required></label>
+    <label>${tr("Target")}<input id="nt-g" type="number" step="any" value="${esc(NT.g)}" placeholder="${tr("Auto")}"></label>
+    <label>${tr("Stop")}<input id="nt-s" type="number" step="any" value="${esc(NT.s)}" required></label></div>
+    <div class="ntl"><span>${tr("Stop distance")}</span><b id="nt-sv"></b></div>
+    <input id="nt-sl" class="ntsl" type="range" min="0" max="15" step="0.1" value="${NT.pc}" aria-label="${tr("Stop distance")}">
+    <svg id="nt-ch" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="ntg">${lbl("Shares", "–", "nt-sh")}${lbl("Position size", "–", "nt-ps")}${lbl("Risk", "–", "nt-rk")}${lbl("Reward / risk", "–", "nt-rr")}</div>
+    <ul class="ntc">${ck.map((x, i) => `<li id="nt-c${i}"><i></i>${x}</li>`).join("")}</ul>
+    <label>${tr("Reason for entry")}<textarea id="nt-th" rows="2">${esc(NT.th)}</textarea></label>
+    <div class="ntf"><button class="cta" id="nt-go" type="submit" disabled>${tr("Save trade")}</button><small id="nt-msg" class="mut"></small></div>
+  </form>
+  <div class="card pdk"><small class="pdl">Wick</small><div class="pdkr"><svg class="pdw" id="nt-wk" viewBox="0 0 64 100" aria-hidden="true"></svg><p class="pdbb" id="nt-wb"></p></div>
+  <div class="pdp"><span>${tr("Max risk per trade")}</span><b data-nt>${$f(S.set.pf * S.set.mr)}</b></div><div class="pdp"><span>${tr("Account")}</span><b data-nt>${$f(acct())}</b></div></div></div>`;
+}
+function ntUpd() {
+  const f = document.getElementById("ntf");
+  if (!f) return;
+  const c = ntCalc(),
+    $i = id => document.getElementById(id),
+    sg = $i("nt-sv"),
+    pc = +NT.pc;
+  sg.textContent = c.sOk ? `${$f(c.s, 2)} (${(Math.abs(c.e - c.s) / c.e * 100).toFixed(1)}%)` : tr("Not set");
+  $i("nt-tt").textContent = NT.t.toUpperCase();
+  $i("nt-sh").textContent = c.sOk ? c.sh : "–";
+  $i("nt-ps").textContent = c.sOk ? $f(c.pos) : "–";
+  $i("nt-rk").textContent = c.sOk ? $f(c.realRisk) : "–";
+  $i("nt-rr").textContent = c.rr != null && c.gOk ? c.rr.toFixed(1) + ":1" : "–";
+  c.ck.forEach((v, i) => ($i("nt-c" + i).className = v ? "y" : "n"));
+  const ok = !!(NT.t.trim() && c.e && c.sOk && c.sh > 0);
+  $i("nt-go").disabled = !ok;
+  $i("nt-msg").textContent = !c.sOk ? tr("Cannot save without a stop") : c.sh < 1 ? tr("Size is zero: stop is too far for your risk") : "";
+  // The ladder: target, entry, stop.
+  const e = c.e,
+    lv = [c.tg, e, c.sOk ? c.s : null].filter(x => x != null);
+  let svg = "";
+  if (e && lv.length > 1) {
+    const hi = Math.max(...lv),
+      lo = Math.min(...lv),
+      sp = hi - lo || 1,
+      Y = v => 16 + ((hi - v) / sp) * 110,
+      ln = (v, nm, col) =>
+        `<line x1="0" x2="600" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/><text x="590" y="${Y(v) - 5}" text-anchor="end" fill="${col}" font-size="12" style="direction:ltr">${nm} ${$f(v, 2)}</text>`;
+    svg =
+      (c.tg != null ? ln(c.tg, tr("Target"), "var(--p-up)") : "") +
+      ln(e, tr("Entry"), "var(--p-ac)") +
+      (c.sOk ? ln(c.s, tr("Stop"), "var(--p-dn)") : "");
+  }
+  $i("nt-ch").innerHTML = svg;
+  $i("nt-wk").innerHTML = document.querySelector(".pdw") ? "" : "";
+  const bub = !NT.t.trim() ? tr("Pick a ticker.") : !c.e ? tr("Enter the price.") : !c.sOk ? tr("No stop, no trade. Set the stop first.") : c.sh < 1 ? tr("The stop is too far for your risk limit.") : `${tr("Risk")} ${$f(c.realRisk)} · ${(c.realRisk / S.set.pf * 100).toFixed(2)}% ${tr("of the account")}`;
+  $i("nt-wb").textContent = bub;
+}
+function ntFace() {
+  const w = document.getElementById("nt-wk");
+  if (!w) return;
+  const c = ntCalc(),
+    mouth = c.sOk ? "M22 58q10 9 20 0" : "M22 62q10 -6 20 0";
+  w.innerHTML = `<path d="M32 4v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/><rect x="8" y="16" width="48" height="66" rx="20" fill="var(--p-ac)"/><circle cx="23" cy="44" r="4" fill="var(--p-acx)"/><circle cx="41" cy="44" r="4" fill="var(--p-acx)"/><path d="${mouth}" stroke="var(--p-acx)" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 82v14" stroke="var(--p-ac)" stroke-width="4" stroke-linecap="round"/>`;
+}
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (!t.closest || !t.closest("#ntf")) return;
+  const id = t.id;
+  if (id === "nt-t") {
+    NT.t = t.value.toUpperCase().replace(/[^A-Z.\-]/g, "");
+    if (!NT.e && S.px && +S.px[NT.t] > 0) {
+      NT.e = String(S.px[NT.t]);
+      document.getElementById("nt-e").value = NT.e;
+    }
+  } else if (id === "nt-e") NT.e = t.value;
+  else if (id === "nt-g") NT.g = t.value;
+  else if (id === "nt-th") NT.th = t.value;
+  else if (id === "nt-s") {
+    NT.s = t.value;
+    const c = ntCalc();
+    NT.pc = c.sOk ? Math.min(15, +(Math.abs(c.e - c.s) / c.e * 100).toFixed(1)) : 0;
+    document.getElementById("nt-sl").value = NT.pc;
+  } else if (id === "nt-sl") {
+    NT.pc = +t.value;
+    const e = ntN(NT.e);
+    if (e && NT.pc > 0) {
+      NT.s = (e * (1 - (NT.dir === "Short" ? -1 : 1) * NT.pc / 100)).toFixed(2);
+    } else NT.s = "";
+    document.getElementById("nt-s").value = NT.s;
+  }
+  ntUpd();
+  ntFace();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-ntd]");
+  if (!b) return;
+  NT.dir = b.dataset.ntd;
+  const e0 = ntN(NT.e);
+  if (e0 && NT.pc > 0) NT.s = (e0 * (1 - (NT.dir === "Short" ? -1 : 1) * NT.pc / 100)).toFixed(2);
+  view();
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "ntf") return;
+  e.preventDefault();
+  const c = ntCalc();
+  if (!(NT.t.trim() && c.e && c.sOk && c.sh > 0)) return;
+  if (!tk(NT.t)) return;
+  if (dkey(new Date()) && dayLim() && !confirm(tr(dayLim()) + " " + tr("Add this trade anyway?"))) return;
+  S.trades.push({
+    id: "t" + Date.now(),
+    d: dkey(new Date()),
+    t: tk(NT.t),
+    dir: NT.dir,
+    e: c.e,
+    s: c.s,
+    tg: ntN(NT.g) != null ? ntN(NT.g) : +c.tg.toFixed(2),
+    sh: c.sh,
+    m: null,
+    th: NT.th,
+    x: null
+  });
+  if (typeof scrDone === "function" && scrDone()) scrNew();
+  NT = { t: "", dir: "Long", e: "", s: "", g: "", pc: 0, th: "" };
+  save();
+  tab = "jr";
+  view();
+});
+// After a tab is drawn: fill the live parts of New trade.
+function proNewAfter() {
+  if (tab !== "nt") return;
+  ntUpd();
+  ntFace();
+}
+if (typeof TABH !== "undefined" && TABH.jr && !TABH.nt) TABH.nt = TABH.jr;
