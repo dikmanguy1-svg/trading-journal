@@ -629,11 +629,17 @@ function coRender() {
     if (b) b.focus();
     return;
   }
+  // Plan check (js/14b-plan.js) takes over the window while it is open.
+  if (typeof PC !== "undefined" && PC.open && pcOn()) {
+    d.innerHTML = head + pcBody();
+    pcAfter();
+    return;
+  }
   const msgs = coMsgs.map(coBubble).join("");
   d.innerHTML =
     head +
     `<div class="cobody" id="colist" aria-live="polite">${msgs}${coMsgs.length < 2 ? `<div class="coqk"><button class="gh sm" data-co="qk" data-v="Where am I not following my plan?">Where am I not following my plan?</button><button class="gh sm" data-co="q10">Review my last 10 trades</button><button class="gh sm" data-co="at">Analyze a chart</button></div>` : ""}${coBusy ? `<div class="comsg coa cowb"><span class="coav">${coAv("calm", 30)}</span><p class="cowait" role="status">Wick is checking your trades…</p></div>` : ""}</div>
-<div class="cofoot">${coErr ? `<p class="coerr" role="alert">${coErr}</p>` : ""}${coChips()}
+<div class="cofoot">${coErr ? `<p class="coerr" role="alert">${coErr}</p>` : ""}${typeof pcOn === "function" && pcOn() ? `<p class="pcopen"><button class="gh sm" data-pca="open" data-nt>${pcL("Plan check: test my numbers against my rules", "בדיקת תוכנית: בדוק את המספרים שלי מול הכללים שלי")}</button></p>` : ""}${coChips()}
 ${coImg ? `<div class="coim"><img src="${coImg.url}" alt=""><span data-nt>${esc(coImg.name)} · ${coImg.size < 1e6 ? Math.max(1, Math.round(coImg.size / 1e3)) + "KB" : (coImg.size / 1e6).toFixed(1) + "MB"}</span><button class="coib" data-co="rmi" aria-label="Remove image">${CO_SVG.x}</button></div>` : ""}
 <div class="coin"><button class="coib coup" data-co="at" aria-label="Upload a chart">${CO_SVG.im}</button><label class="covh" for="coq">Question for Wick</label><input id="coq" type="text" maxlength="1000" autocomplete="off" placeholder="Ask Wick…"><button class="coib cosend" data-co="go" aria-label="Send"${coBusy ? " disabled" : ""}>${CO_SVG.go}</button></div>
 <input type="file" id="cof" accept="image/png,image/jpeg,image/webp" hidden>
@@ -706,6 +712,7 @@ function coShow(v, tid) {
     coTid = null;
     coScope = "d30";
     coOff = {};
+    if (typeof PC !== "undefined") PC.open = false;
   }
   coOpen = v;
   coRender();

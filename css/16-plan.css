@@ -1,0 +1,103 @@
+/* 16-plan.css — Plan check inside Wick's window (js/14b-plan.js). Neutral look: no colors that grade the plan. */
+.pcopen {
+  margin: 0 0 6px;
+}
+.pcbody .pcbox h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.pcbody .pcbox h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+}
+.pcbody .sm {
+  font-size: 13px;
+}
+.pcgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.pcf {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+}
+.pcf input {
+  width: 100%;
+  min-width: 0;
+}
+.pcwarn,
+.pclegal {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.pccv {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.pcok {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.pctab {
+  width: 100%;
+  min-width: 0;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.pctab th,
+.pctab td {
+  text-align: start;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.pctab td {
+  text-align: end;
+}
+.pcrows,
+.pchist,
+.pcwarnl {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pcrow {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 6px 0;
+}
+.pcrt {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.pcst {
+  font-size: 13px;
+}
+.pcwhy {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.pchist li,
+.pcwarnl li {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.pcres .bk {
+  flex-wrap: wrap;
+}
